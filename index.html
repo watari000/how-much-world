@@ -1,6 +1,14 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXJXJRSG4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JXJXJRSG4C');
+  </script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HOW MUCH, WORLD? — 世界の物価サバイバル</title>
@@ -1367,6 +1375,9 @@ ${cause}
     const getCurrencyKey = () => (lang === "ja" ? "jpy" : "usd");
     const formatNum = (n) => Number(n).toLocaleString("en-US");
     const formatMoney = (n, targetLang = lang) => `${I18N[targetLang].symbol}${formatNum(n)}`;
+    function trackEvent(name, params) {
+      if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+    }
 
     const WAIT_DANCES = ["dance-front", "dance-butt", "dance-bounce", "dance-groove"];
     const ALL_POSES = ["pose-thinking", "pose-correct", "pose-close", "pose-wrong", "pose-bored", ...WAIT_DANCES.map(d => `pose-${d}`)];
@@ -1523,7 +1534,7 @@ ${cause}
       if (resultScreen.classList.contains("active")) renderResultText(lastIsClear, q, lastGuess);
     }
 
-    langToggle.addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; playTick(); applyLanguage(true); });
+    langToggle.addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; playTick(); applyLanguage(true); trackEvent("lang_switch", { to: lang }); });
     sfxToggle.addEventListener("click", () => {
       sfxEnabled = !sfxEnabled;
       updateSfxButton();
@@ -1628,6 +1639,7 @@ ${cause}
       lastIsClear = isClear; lastGuess = guess;
       renderResultText(isClear, q, guess);
       showScreen(resultScreen);
+      trackEvent("game_complete", { cleared: isClear, stage: isClear ? 10 : currentIndex, hp: hp, lang: lang });
     }
 
     function startGame() {
@@ -1638,6 +1650,7 @@ ${cause}
       updateHpUI();
       showScreen(playScreen);
       loadQuestion(currentIndex);
+      trackEvent("game_start", { lang: lang });
     }
 
     document.getElementById("start-btn").addEventListener("click", startGame);
@@ -1884,17 +1897,20 @@ ${cause}
 
     document.getElementById("share-btn").addEventListener("click", () => {
       playLockIn();
+      trackEvent("share_click", { method: "x", lang: lang });
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(GAME_URL)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("share-line-btn").addEventListener("click", () => {
       playLockIn();
+      trackEvent("share_click", { method: "line", lang: lang });
       const lineText = `${lastShareText}\n${GAME_URL}`;
       window.open(`https://line.me/R/share?text=${encodeURIComponent(lineText)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
       playLockIn();
+      trackEvent("share_click", { method: "copy", lang: lang });
       const fullText = `${lastShareText}\n${GAME_URL}`;
       await copyTextSafe(fullText);
       showShareToast(I18N[lang].toastCopied);
@@ -1902,6 +1918,7 @@ ${cause}
 
     document.getElementById("share-ig-btn").addEventListener("click", async () => {
       playLockIn();
+      trackEvent("share_click", { method: "instagram", lang: lang });
       const t = I18N[lang];
       const fullText = `${lastShareText}\n${GAME_URL}`;
       await copyTextSafe(fullText);
