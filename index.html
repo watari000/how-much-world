@@ -2,17 +2,21 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>HOW MUCH, WORLD? — 世界の物価サバイバル</title>
   <meta name="description" content="誤差がそのままダメージになる、世界各国の物価サバイバル。スライダーで値段を予想して生き残れ。" />
-  <meta name="theme-color" content="#070709" />
+  <meta name="theme-color" content="#f6f2ea" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070709'/%3E%3Crect x='4' y='4' width='56' height='56' rx='11' fill='none' stroke='%23ccff00' stroke-width='3'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='800' text-anchor='middle' fill='%23ccff00'%3E%3F%3C/text%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="images/monkey_sheet.jpg" />
+  <link rel="preload" as="image" href="images/monkey_wait_front.jpg" />
+  <link rel="preload" as="image" href="images/monkey_wait_butt.jpg" />
+  <link rel="preload" as="image" href="images/monkey_wait_bounce.jpg" />
+  <link rel="preload" as="image" href="images/monkey_wait_groove.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
 
   <!-- OGP -->
   <meta property="og:site_name" content="HOW MUCH, WORLD?" />
@@ -30,207 +34,478 @@
 
   <style>
     :root {
-      --bg-base: #070709;
-      --bg-panel: rgba(20, 20, 25, 0.72);
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --text-primary: #f4f4f5;
-      --text-muted: #8e8e98;
-      --accent-lime: #ccff00;
-      --accent-lime-dim: rgba(204, 255, 0, 0.14);
-      --accent-red: #ff3355;
-      --accent-red-dim: rgba(255, 51, 85, 0.16);
-      --font-display: "Space Grotesk", "Noto Sans JP", sans-serif;
-      --font-mono: "JetBrains Mono", "Space Grotesk", monospace;
-      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+      --desk-bg: #ebe4d7;
+      --paper: #f6f2ea;
+      --paper-card: #ffffff;
+      --paper-tint: #eee8dc;
+      --rule: #d5ccbc;
+      --rule-strong: #b9ae9a;
+      --ink: #1c1917;
+      --ink-secondary: #57534e;
+      --ink-muted: #78716c;
+      --green: #14533c;
+      --green-dark: #0d3a29;
+      --green-soft: #e4efe9;
+      --red: #b93829;
+      --red-soft: #f9e8e5;
+      --amber: #b45309;
+      --font-serif: "Fraunces", "Noto Sans JP", Georgia, serif;
+      --font-mono: "IBM Plex Mono", monospace;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
       font-family: var(--font-sans);
-      background-color: var(--bg-base);
-      color: var(--text-primary);
+      background-color: var(--paper);
+      color: var(--ink);
+      min-height: 100dvh;
       display: flex;
       justify-content: center;
       align-items: center;
-      min-height: 100dvh;
       overflow: hidden;
-      background-image:
-        radial-gradient(circle at 50% -10%, rgba(204, 255, 0, 0.08), transparent 45%),
-        radial-gradient(circle at 80% 100%, rgba(255, 51, 85, 0.06), transparent 40%);
+      font-feature-settings: "palt" 1;
+    }
+
+    /* Desktop 2-column magazine spread */
+    .stage-layout {
+      width: 100%;
+      height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .desktop-rail {
+      display: none;
     }
 
     .app-shell {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       height: 100dvh;
+      background-color: var(--paper);
       position: relative;
       display: flex;
       flex-direction: column;
-      overflow: hidden;
-      border-left: 1px solid rgba(255, 255, 255, 0.05);
-      border-right: 1px solid rgba(255, 255, 255, 0.05);
+      overflow-x: hidden;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (min-width: 900px) {
+      body {
+        background-color: var(--desk-bg);
+        background-image: radial-gradient(rgba(28, 25, 23, 0.08) 1px, transparent 1px);
+        background-size: 22px 22px;
+        padding: 24px;
+      }
+      .stage-layout {
+        max-width: 960px;
+        height: auto;
+        justify-content: center;
+        align-items: center;
+        gap: 56px;
+      }
+      .desktop-rail {
+        display: flex;
+        flex-direction: column;
+        width: 340px;
+        flex-shrink: 0;
+        gap: 24px;
+        color: var(--ink);
+      }
+      .rail-issue {
+        font-family: var(--font-mono);
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.12em;
+        color: var(--green);
+        border-bottom: 1.5px solid var(--ink);
+        padding-bottom: 8px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .rail-title {
+        font-family: var(--font-serif);
+        font-size: 2.55rem;
+        font-weight: 800;
+        line-height: 0.98;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+      }
+      .rail-title span {
+        display: block;
+        color: var(--green);
+      }
+      .rail-jp {
+        font-size: 0.98rem;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: -12px;
+      }
+      .rail-desc {
+        font-size: 0.9rem;
+        line-height: 1.85;
+        color: var(--ink-secondary);
+      }
+      .rail-specs {
+        border-top: 1px solid var(--rule-strong);
+        border-bottom: 1px solid var(--rule-strong);
+        padding: 14px 0;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 0.82rem;
+      }
+      .rail-spec-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+      }
+      .rail-spec-row span {
+        color: var(--ink-muted);
+      }
+      .rail-spec-row strong {
+        font-family: var(--font-mono);
+        font-weight: 700;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+      .rail-nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 18px;
+        font-size: 0.82rem;
+        font-weight: 700;
+      }
+      .rail-nav a {
+        color: var(--ink-secondary);
+        text-decoration: none;
+        border-bottom: 1px solid transparent;
+        padding-bottom: 1px;
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+      .rail-nav a:hover {
+        color: var(--green);
+        border-bottom-color: var(--green);
+      }
+      .rail-copy {
+        font-family: var(--font-mono);
+        font-size: 0.68rem;
+        color: var(--ink-muted);
+      }
+      .app-shell {
+        width: 420px;
+        max-width: 420px;
+        height: min(760px, calc(100dvh - 48px));
+        border-radius: 20px;
+        border: 1.5px solid var(--rule-strong);
+        box-shadow:
+          0 22px 50px rgba(28, 25, 23, 0.12),
+          0 3px 10px rgba(28, 25, 23, 0.05);
+      }
+      #title-screen .micro-nav {
+        display: none;
+      }
     }
 
     .top-controls {
       position: absolute;
       top: 12px;
-      right: 16px;
+      right: 14px;
       z-index: 60;
       display: flex;
       gap: 6px;
     }
-    .pill-btn {
-      font-family: var(--font-mono);
-      font-size: 0.62rem;
+    .back-btn {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 60;
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--accent-lime);
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border-subtle);
-      padding: 4px 10px;
+      color: var(--ink-secondary);
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 6px 8px;
+      min-height: 36px;
       border-radius: 999px;
       cursor: pointer;
+      display: none;
     }
-    .pill-btn.muted { color: var(--text-muted); }
+    .back-btn:hover { color: var(--ink); background: var(--paper-tint); }
+    .back-btn.visible { display: inline-flex; align-items: center; }
+    .pill-btn {
+      font-family: var(--font-sans);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      padding: 6px 12px;
+      min-height: 36px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .pill-btn:hover {
+      border-color: var(--ink);
+    }
+    .pill-btn.muted {
+      color: var(--ink-muted);
+      background: var(--paper-tint);
+      border-color: var(--rule);
+    }
+    button:focus-visible, a:focus-visible, input[type="range"]:focus-visible {
+      outline: 2.5px solid var(--green);
+      outline-offset: 2px;
+    }
 
     .mascot-box {
-      width: 104px;
-      height: 104px;
-      border-radius: 22px;
+      width: 108px;
+      height: 108px;
+      border-radius: 0;
       overflow: hidden;
-      border: 2px solid rgba(255, 255, 255, 0.16);
-      background-color: #fbf3ec;
+      border: none;
+      background-color: transparent;
       background-image: url("images/monkey_sheet.jpg");
       background-repeat: no-repeat;
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      mix-blend-mode: multiply;
+      filter: brightness(1.06) contrast(1.06);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
     .mascot-box.hero-mascot {
-      width: 132px;
-      height: 132px;
-      margin: 0 auto 6px;
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 2px;
+      border-radius: 0;
+      border: none;
     }
-    .pose-thinking { background-size: 320% 210%; background-position: 6% 20%; animation: breathe 2.4s ease-in-out infinite; }
-    .pose-correct  { background-size: 320% 210%; background-position: 50% 20%; animation: clapBounce 0.45s ease-in-out infinite; }
-    .pose-close    { background-size: 320% 210%; background-position: 94% 20%; animation: sway 1.2s ease-in-out infinite; }
-    .pose-wrong    { background-size: 320% 210%; background-position: 22% 96%; animation: buzzShake 0.22s linear 4; }
-    .pose-bored    { background-size: 320% 210%; background-position: 79% 96%; animation: scratchWiggle 0.9s ease-in-out infinite; }
+    .pose-thinking { background-size: 320% 240%; background-position: 6.5% 27%; animation: breathe 2.6s ease-in-out infinite; }
+    .pose-correct  { background-size: 320% 240%; background-position: 50% 27%; animation: clapBounce 0.45s ease-in-out infinite; }
+    .pose-close    { background-size: 320% 240%; background-position: 94% 27%; animation: sway 1.2s ease-in-out infinite; }
+    .pose-wrong    { background-size: 310% 232.5%; background-position: 28% 97.5%; animation: buzzShake 0.22s linear 4; }
+    .pose-bored    { background-size: 310% 232.5%; background-position: 73% 97.5%; transform-origin: 50% 88%; animation: buttWiggle 0.62s ease-in-out infinite; }
+    .pose-dance-front,
+    .pose-dance-butt,
+    .pose-dance-bounce,
+    .pose-dance-groove {
+      background-size: contain;
+      background-position: center bottom;
+      filter: brightness(1.03) contrast(1.03);
+      transform-origin: 50% 88%;
+    }
+    .pose-dance-front  { background-image: url("images/monkey_wait_front.jpg");  animation: frontHipDance 0.68s ease-in-out infinite; }
+    .pose-dance-butt   { background-image: url("images/monkey_wait_butt.jpg");   animation: buttWiggle 0.6s ease-in-out infinite; }
+    .pose-dance-bounce { background-image: url("images/monkey_wait_bounce.jpg"); animation: happyBounce 0.58s ease-in-out infinite; }
+    .pose-dance-groove { background-image: url("images/monkey_wait_groove.jpg"); animation: grooveSway 0.85s ease-in-out infinite; }
 
-    @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-    @keyframes clapBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.04); } }
+    @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+    @keyframes clapBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
     @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
-    @keyframes buzzShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
-    @keyframes scratchWiggle { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2px); } }
+    @keyframes buzzShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+    @keyframes buttWiggle {
+      0%, 100% { transform: rotate(-5deg) translateX(-3px) translateY(0); }
+      25% { transform: rotate(0deg) translateX(0) translateY(-3px); }
+      50% { transform: rotate(5deg) translateX(3px) translateY(0); }
+      75% { transform: rotate(0deg) translateX(0) translateY(-3px); }
+    }
+    @keyframes frontHipDance {
+      0%, 100% { transform: rotate(-4.5deg) translateX(-4px) translateY(0); }
+      25% { transform: rotate(0deg) translateX(0) translateY(-4px) scale(1.02, 0.98); }
+      50% { transform: rotate(4.5deg) translateX(4px) translateY(0); }
+      75% { transform: rotate(0deg) translateX(0) translateY(-4px) scale(1.02, 0.98); }
+    }
+    @keyframes happyBounce {
+      0%, 100% { transform: translateY(0) rotate(-2deg) scale(1.02, 0.97); }
+      50% { transform: translateY(-7px) rotate(2deg) scale(0.98, 1.03); }
+    }
+    @keyframes grooveSway {
+      0%, 100% { transform: rotate(-4deg) translateY(0); }
+      50% { transform: rotate(4deg) translateY(-3px); }
+    }
 
     @keyframes shake {
       0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
+      20% { transform: translateX(-5px); }
+      40% { transform: translateX(5px); }
+      60% { transform: translateX(-3px); }
+      80% { transform: translateX(3px); }
     }
-    .shake { animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+    .shake { animation: shake 0.32s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
 
     @keyframes popIn {
-      0% { transform: scale(0.42); opacity: 0; }
-      55% { transform: scale(1.12); opacity: 1; }
-      78% { transform: scale(0.96); opacity: 1; }
+      0% { transform: scale(0.5); opacity: 0; }
+      58% { transform: scale(1.08); opacity: 1; }
       100% { transform: scale(1); opacity: 1; }
     }
-    .pop-in { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .pop-in { animation: popIn 0.38s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 
     .damage-flash {
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle, rgba(255, 51, 85, 0.35), rgba(255, 51, 85, 0.05));
+      background: rgba(185, 56, 41, 0.14);
       opacity: 0;
       pointer-events: none;
       z-index: 50;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.22s ease;
     }
     .damage-flash.show { opacity: 1; }
 
     .screen { display: none; width: 100%; height: 100%; flex-direction: column; position: relative; z-index: 2; }
     .screen.active { display: flex; }
 
-    #title-screen { justify-content: space-between; padding: 44px 26px 28px; }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--accent-lime); }
-    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-lime); box-shadow: 0 0 10px var(--accent-lime); }
-    .hero-block { margin: auto 0; display: flex; flex-direction: column; gap: 14px; text-align: center; }
-    .hero-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; color: #fff; }
-    .hero-title span { display: block; color: var(--accent-lime); }
-    .hero-jp { font-size: 1rem; font-weight: 900; letter-spacing: 0.08em; }
-    .hero-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin: 0 auto; max-width: 310px; }
-    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 12px 0; gap: 10px; }
-    .spec-item small { display: block; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 3px; }
-    .spec-item strong { font-family: var(--font-mono); font-size: 0.88rem; }
-    .title-footer { display: flex; flex-direction: column; gap: 10px; }
+    /* TITLE SCREEN */
+    #title-screen { justify-content: space-between; padding: 20px 24px 18px; background-color: var(--paper); }
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--green);
+      padding-top: 6px;
+      padding-right: 168px;
+    }
+    .hero-block { margin: auto 0; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 2.45rem;
+      font-weight: 800;
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+    .hero-title span { display: block; color: var(--green); }
+    .hero-jp { font-size: 1rem; font-weight: 900; letter-spacing: 0.05em; color: var(--ink); }
+    .hero-desc { font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.72; margin: 0 auto; max-width: 340px; }
+    .hero-desc strong { color: var(--red); font-weight: 700; }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1px solid var(--rule-strong);
+      padding: 11px 0;
+      margin-top: 4px;
+    }
+    .spec-item { border-right: 1px solid var(--rule); padding: 0 4px; }
+    .spec-item:last-child { border-right: none; }
+    .spec-item small { display: block; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    .spec-item strong { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .title-footer { display: flex; flex-direction: column; gap: 9px; }
 
     .btn-editorial {
       width: 100%;
-      padding: 16px 20px;
-      border-radius: 14px;
-      border: none;
-      background: var(--accent-lime);
-      color: #070709;
-      font-family: var(--font-display);
+      padding: 15px 20px;
+      border-radius: 10px;
+      border: 1.5px solid var(--green-dark);
+      background: var(--green);
+      color: #ffffff;
+      font-family: var(--font-sans);
       font-size: 1rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: 0.03em;
       cursor: pointer;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      box-shadow: 0 0 28px rgba(204, 255, 0, 0.22);
+      box-shadow: 0 3px 0 var(--green-dark);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease;
     }
-    .btn-editorial:active { transform: scale(0.985); }
-    .btn-editorial.next-mode { background: #f4f4f5; box-shadow: 0 0 20px rgba(255, 255, 255, 0.12); }
-    .btn-editorial.danger-mode { background: var(--accent-red); color: #fff; box-shadow: 0 0 24px rgba(255, 51, 85, 0.3); }
-    .tiny-meta { font-family: var(--font-mono); font-size: 0.62rem; color: #52525b; text-align: center; }
+    .btn-editorial:hover { background: #186247; }
+    .btn-editorial:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--green-dark); }
+    .btn-editorial.next-mode { background: var(--ink); border-color: #000; box-shadow: 0 3px 0 #000; color: #fff; }
+    .btn-editorial.next-mode:hover { background: #292524; }
+    .btn-editorial.danger-mode { background: var(--red); border-color: #8a261b; box-shadow: 0 3px 0 #8a261b; color: #fff; }
+    .btn-editorial.danger-mode:hover { background: #a53022; }
 
-    .zone-top { flex: 1.8; padding: 44px 20px 4px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .tiny-meta { font-size: 0.72rem; color: var(--ink-muted); text-align: center; }
+    .micro-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font-size: 0.78rem; color: var(--ink-muted); padding-top: 2px; }
+    .micro-nav a { color: var(--ink-secondary); text-decoration: none; font-weight: 600; padding: 2px 0; }
+    .micro-nav a:hover { color: var(--green); text-decoration: underline; }
+    .micro-nav .sep { color: var(--rule-strong); }
+    .result-guide-link { font-size: 0.8rem; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 4px 8px; }
+    .result-guide-link:hover { color: var(--green); }
+
+    /* PLAY SCREEN */
+    .zone-top { flex: 0 0 auto; padding: 54px 20px 6px; display: flex; flex-direction: column; justify-content: center; gap: 6px; }
     .hud-row { display: flex; justify-content: space-between; align-items: flex-end; }
-    .hud-stage { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.1em; }
-    .hud-stage strong { color: var(--text-primary); font-size: 1rem; }
-    .hud-hp { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 800; color: var(--accent-lime); line-height: 1; }
-    .hud-hp span { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; margin-left: 3px; }
-    .hp-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; position: relative; }
-    .hp-trail { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--accent-red); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s; }
-    .hp-fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--accent-lime); box-shadow: 0 0 12px var(--accent-lime); transition: width 0.2s ease-out, background-color 0.25s ease; }
+    .hud-stage { font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; color: var(--ink-secondary); }
+    .hud-stage strong { font-family: var(--font-mono); color: var(--ink); font-size: 1.08rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hud-hp { font-family: var(--font-mono); font-size: 1.32rem; font-weight: 700; color: var(--green); line-height: 1; font-variant-numeric: tabular-nums; }
+    .hud-hp span { font-family: var(--font-sans); font-size: 0.74rem; color: var(--ink-secondary); font-weight: 700; margin-right: 4px; }
+    .hp-track { width: 100%; height: 9px; background: var(--paper-tint); border: 1px solid var(--rule-strong); border-radius: 999px; overflow: hidden; position: relative; }
+    .hp-trail { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--red); opacity: 0.6; transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.14s; }
+    .hp-fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--green); transition: width 0.2s ease-out, background-color 0.25s ease; }
 
-    .zone-mid { flex: 4.4; padding: 6px 20px; display: flex; align-items: center; }
+    .zone-mid { flex: 1 1 auto; min-height: 0; padding: 8px 20px; display: flex; align-items: stretch; }
     .ticket-card {
       width: 100%;
-      height: 100%;
-      background: var(--bg-panel);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 16px 18px;
+      flex: 1 1 auto;
+      min-height: 0;
+      background: var(--paper-card);
+      border: 1.5px solid var(--rule-strong);
+      border-radius: 14px;
+      padding: 14px 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 4px 0 var(--paper-tint);
     }
-    .ticket-top { display: flex; justify-content: space-between; align-items: center; }
-    .loc-chip { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); padding: 4px 10px; border-radius: 999px; }
-    .loc-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.14em; }
+    .ticket-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: var(--green);
+      border-radius: 12px 12px 0 0;
+    }
+    .ticket-top {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      background: var(--green-soft);
+      border: 1px solid rgba(20, 83, 60, 0.22);
+      border-radius: 10px;
+      padding: 9px 12px;
+      margin-top: 2px;
+    }
+    .loc-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      line-height: 1.2;
+    }
+    .loc-chip {
+      font-size: 1.16rem;
+      font-weight: 900;
+      color: var(--green);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+    .loc-code { font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--ink-secondary); }
 
-    .ticket-center { display: flex; align-items: center; gap: 14px; margin: auto 0; }
-    .item-info { flex: 1; text-align: left; display: flex; flex-direction: column; gap: 6px; }
-    .item-emoji { font-size: 1.9rem; line-height: 1; }
-    .item-title { font-size: 1.12rem; font-weight: 900; line-height: 1.3; }
-    .mascot-caption { font-size: 0.7rem; color: var(--accent-lime); font-weight: 700; min-height: 1em; }
+    .ticket-center { display: flex; align-items: center; gap: 12px; margin: auto 0; min-height: 0; }
+    .item-info { flex: 1; text-align: left; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .item-emoji { font-size: 1.7rem; line-height: 1; }
+    .item-title { font-size: 1.08rem; font-weight: 900; line-height: 1.35; color: var(--ink); }
+    .mascot-caption { font-size: 0.72rem; color: var(--ink-muted); font-weight: 500; min-height: 1.1em; }
 
-    .ticket-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-subtle); padding-top: 10px; }
-    .ref-label { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.06em; }
-    .ref-price { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; }
+    .ticket-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--rule-strong); padding-top: 8px; }
+    .ref-label { font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700; color: var(--ink-secondary); }
+    .ref-price { font-family: var(--font-mono); font-size: 0.96rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
 
     .feedback-overlay {
       display: none;
@@ -238,127 +513,285 @@
       justify-content: center;
       align-items: center;
       text-align: center;
-      gap: 6px;
+      gap: 8px;
       width: 100%;
       height: 100%;
+      padding-top: 4px;
     }
     .fb-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
-    .fb-pill { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.05em; }
-    .fb-pill.dmg { color: var(--accent-red); background: var(--accent-red-dim); border: 1px solid rgba(255, 51, 85, 0.45); }
-    .fb-pill.heal { color: var(--accent-lime); background: var(--accent-lime-dim); border: 1px solid rgba(204, 255, 0, 0.45); }
+    .fb-pill {
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+    }
+    .fb-pill.dmg { color: var(--red); background: var(--red-soft); border: 1.5px solid var(--red); }
+    .fb-pill.heal { color: var(--green); background: var(--green-soft); border: 1.5px solid var(--green); }
     .actual-hero { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-    .actual-caption { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; color: var(--text-muted); }
-    .actual-big { font-family: var(--font-mono); font-size: 2.5rem; font-weight: 800; color: var(--accent-lime); line-height: 1; letter-spacing: -0.04em; text-shadow: 0 0 24px rgba(204, 255, 0, 0.35); }
-    .actual-big span { font-size: 1.25rem; margin-right: 2px; }
-    .fb-praise { font-size: 0.78rem; font-weight: 700; color: var(--accent-lime); line-height: 1.3; }
-    .fb-note { font-size: 0.74rem; color: #a1a1aa; line-height: 1.4; }
+    .actual-caption { font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; color: var(--ink-secondary); }
+    .actual-big { font-family: var(--font-mono); font-size: 2.35rem; font-weight: 700; color: var(--ink); line-height: 1.05; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .actual-big span { font-size: 1.2rem; margin-right: 2px; color: var(--green); }
+    .fb-praise { font-size: 0.84rem; font-weight: 700; color: var(--green); line-height: 1.38; }
+    .fb-note { font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.5; }
 
-    .zone-bottom { flex: 3.8; padding: 10px 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .zone-bottom {
+      flex: 0 0 auto;
+      padding: 6px 20px max(20px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .guess-readout { text-align: center; }
-    .guess-caption { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
-    .guess-value { font-family: var(--font-mono); font-size: 2.55rem; font-weight: 800; color: #fff; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.05; }
-    .guess-value span { font-size: 1.25rem; color: var(--accent-lime); margin-right: 3px; font-weight: 700; }
+    .guess-caption { font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700; color: var(--ink-secondary); }
+    .guess-hint { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+    .guess-value { font-family: var(--font-mono); font-size: 2.5rem; font-weight: 700; color: var(--ink); letter-spacing: -0.035em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+    .guess-value span { font-size: 1.25rem; color: var(--green); margin-right: 3px; font-weight: 600; }
 
-    .slider-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .slider-wrap { display: flex; flex-direction: column; gap: 7px; }
     .slider-row { display: flex; align-items: center; gap: 12px; }
-    .step-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: #fff; font-family: var(--font-mono); font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+    .step-btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1.5px solid var(--rule-strong);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background-color 0.1s ease, border-color 0.1s ease;
+    }
+    .step-btn:hover { border-color: var(--ink); }
+    .step-btn:active { background: var(--paper-tint); }
     input[type="range"] {
       -webkit-appearance: none;
       width: 100%;
-      height: 6px;
+      height: 8px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.14);
+      background: var(--rule);
       outline: none;
-      background-image: linear-gradient(var(--accent-lime), var(--accent-lime));
+      background-image: linear-gradient(var(--green), var(--green));
       background-size: 50% 100%;
       background-repeat: no-repeat;
     }
     input[type="range"]::-webkit-slider-thumb {
       -webkit-appearance: none;
-      width: 28px;
-      height: 28px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: #070709;
-      border: 3px solid var(--accent-lime);
-      box-shadow: 0 0 14px rgba(204, 255, 0, 0.5);
+      background: var(--paper-card);
+      border: 3px solid var(--green);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.24);
       cursor: pointer;
     }
-    .slider-bounds { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; color: #52525b; padding: 0 54px; }
+    input[type="range"]::-moz-range-thumb {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--paper-card);
+      border: 3px solid var(--green);
+      box-shadow: 0 2px 6px rgba(28, 25, 23, 0.24);
+      cursor: pointer;
+    }
+    .slider-bounds { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-secondary); padding: 0 58px; font-variant-numeric: tabular-nums; }
 
-    #result-screen { justify-content: center; align-items: center; padding: 42px 20px 18px; gap: 12px; }
+    /* RESULT SCREEN — RECEIPT / PASSPORT STAMP POSTER */
+    #result-screen { justify-content: center; align-items: center; padding: 54px 20px 16px; gap: 11px; }
     .poster-card {
       width: 100%;
-      max-width: 360px;
+      max-width: 356px;
       aspect-ratio: 4 / 5;
-      background: #f4f4f5;
-      color: #09090b;
-      border-radius: 20px;
+      background: #fffdf9;
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      border-radius: 12px;
       padding: 18px 18px 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       position: relative;
-      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 6px 0 var(--paper-tint), 0 14px 32px rgba(28, 25, 23, 0.10);
       overflow: hidden;
     }
-    .poster-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent-red); }
-    .poster-card.clear-card::after { background: #16a34a; }
-    .poster-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #09090b; padding-bottom: 10px; }
-    .poster-status-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-red); }
-    .poster-card.clear-card .poster-status-tag { color: #16a34a; }
-    .poster-score { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; margin-top: 3px; }
-    .poster-mascot { width: 68px; height: 68px; border-radius: 16px; border: 2px solid #09090b; }
-    .poster-killer-label { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; color: #71717a; letter-spacing: 0.12em; }
-    .poster-killer-name { font-size: 0.92rem; font-weight: 900; }
-    .poster-cause { font-size: 0.9rem; font-weight: 900; line-height: 1.38; background: #e4e4e7; padding: 9px 11px; border-radius: 10px; }
-    .praise-line { font-size: 0.74rem; font-weight: 700; color: #15803d; background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.25); border-radius: 8px; padding: 6px 10px; line-height: 1.35; }
+    .poster-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--red); }
+    .poster-card.clear-card::after { background: var(--green); }
+    .poster-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1.5px solid var(--ink); padding-bottom: 10px; }
+    .poster-status-tag {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--red);
+      border: 1.5px solid var(--red);
+      padding: 2px 8px;
+      border-radius: 3px;
+      transform: rotate(-1.5deg);
+    }
+    .poster-card.clear-card .poster-status-tag { color: var(--green); border-color: var(--green); }
+    .poster-score { font-family: var(--font-serif); font-size: 2.15rem; font-weight: 800; line-height: 1; letter-spacing: -0.03em; margin-top: 6px; font-variant-numeric: tabular-nums; }
+    .poster-mascot { width: 76px; height: 76px; border-radius: 0; border: none; }
+    .poster-killer-label { font-family: var(--font-sans); font-size: 0.7rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
+    .poster-killer-name { font-size: 0.94rem; font-weight: 900; color: var(--ink); }
+    .poster-cause { font-size: 0.88rem; font-weight: 700; line-height: 1.48; background: var(--paper-tint); border-left: 3px solid var(--red); padding: 8px 11px; border-radius: 0 6px 6px 0; color: var(--ink); }
+    .poster-card.clear-card .poster-cause { border-left-color: var(--green); }
+    .praise-line { font-size: 0.78rem; font-weight: 700; color: var(--green); background: var(--green-soft); border: 1px solid rgba(20, 83, 60, 0.25); border-radius: 6px; padding: 6px 10px; line-height: 1.42; }
     .poster-data { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-    .poster-stat { border: 1px solid #d4d4d8; border-radius: 10px; padding: 6px 9px; }
-    .poster-stat small { display: block; font-family: var(--font-mono); font-size: 0.56rem; color: #71717a; }
-    .poster-stat strong { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 800; }
-    .poster-footer { display: flex; justify-content: space-between; border-top: 1px dashed #a1a1aa; padding-top: 8px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: #52525b; }
-    .result-actions { width: 100%; max-width: 360px; display: flex; gap: 10px; }
-    .btn-x { flex: 2; padding: 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: #fff; color: #09090b; font-size: 0.86rem; font-weight: 900; cursor: pointer; }
-    .btn-retry { flex: 1; padding: 13px; border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .poster-stat { border: 1px solid var(--rule-strong); background: var(--paper); border-radius: 6px; padding: 6px 10px; }
+    .poster-stat small { display: block; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); }
+    .poster-stat strong { font-family: var(--font-mono); font-size: 1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .poster-footer { display: flex; justify-content: space-between; border-top: 1px dashed var(--rule-strong); padding-top: 8px; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; color: var(--ink-secondary); }
+    .share-toast {
+      min-height: 1.2em;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--green);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .share-toast.show { opacity: 1; }
+    .share-row { width: 100%; max-width: 356px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .btn-share {
+      padding: 10px 6px;
+      border-radius: 8px;
+      border: none;
+      color: #fff;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 4px;
+      min-height: 42px;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+    .btn-share:active { transform: translateY(1px); }
+    .btn-share:hover { opacity: 0.92; }
+    .btn-x { background: var(--ink); }
+    .btn-line { background: #06a752; }
+    .btn-ig { background: #b8326a; }
+    .result-actions { width: 100%; max-width: 356px; display: flex; gap: 8px; }
+    .btn-copy { flex: 1; padding: 10px 8px; min-height: 42px; border-radius: 8px; border: 1.5px solid var(--rule-strong); background: var(--paper-card); color: var(--ink-secondary); font-family: var(--font-sans); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-copy:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-retry { flex: 1.3; padding: 10px 10px; min-height: 42px; border-radius: 8px; border: 1.5px solid var(--green-dark); background: var(--green); color: #fff; font-family: var(--font-sans); font-size: 0.84rem; font-weight: 700; cursor: pointer; box-shadow: 0 2px 0 var(--green-dark); }
+    .btn-retry:hover { background: #186247; }
+    .btn-retry:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-dark); }
+
+    /* Compact viewport tuning (iPhone SE / short browser viewports) */
+    @media (max-height: 700px) {
+      #title-screen { padding: 14px 20px max(14px, env(safe-area-inset-bottom)); }
+      .mascot-box.hero-mascot { width: 118px; height: 118px; }
+      .hero-title { font-size: 2.05rem; }
+      .hero-block { gap: 8px; }
+      .hero-desc { font-size: 0.82rem; line-height: 1.55; }
+      .spec-grid { padding: 8px 0; }
+      .zone-top { padding: 48px 16px 4px; gap: 4px; }
+      .zone-mid { padding: 5px 16px; }
+      .ticket-card { padding: 12px 13px 9px; }
+      .ticket-top { padding: 7px 10px; }
+      .loc-chip { font-size: 1.02rem; }
+      .mascot-box { width: 88px; height: 88px; }
+      .item-emoji { font-size: 1.45rem; }
+      .item-title { font-size: 0.98rem; }
+      .ticket-bottom { padding-top: 6px; }
+      .zone-bottom { padding: 4px 16px max(14px, env(safe-area-inset-bottom)); gap: 7px; }
+      .guess-value { font-size: 2.15rem; }
+      .guess-hint { display: none; }
+      .step-btn { width: 42px; height: 42px; }
+      .slider-bounds { padding: 0 54px; font-size: 0.7rem; }
+      .btn-editorial { padding: 12px 16px; font-size: 0.94rem; }
+      .actual-big { font-size: 2rem; }
+      #result-screen { padding: 48px 16px max(12px, env(safe-area-inset-bottom)); gap: 6px; }
+      .poster-card { padding: 12px 14px 9px; max-width: 288px; }
+      .poster-mascot { width: 56px; height: 56px; }
+      .poster-score { font-size: 1.65rem; }
+      .poster-killer-name { font-size: 0.84rem; }
+      .poster-cause { font-size: 0.76rem; padding: 5px 8px; line-height: 1.38; }
+      .praise-line { font-size: 0.68rem; padding: 4px 8px; line-height: 1.34; }
+      .share-row, .result-actions { max-width: 288px; gap: 6px; }
+      .btn-share, .btn-copy, .btn-retry { min-height: 36px; padding: 7px 6px; font-size: 0.74rem; }
+      .result-guide-link { font-size: 0.74rem; padding: 2px 6px; }
+    }
   </style>
 </head>
 <body>
-  <div class="app-shell" id="app-shell">
-    <div class="top-controls">
-      <button class="pill-btn" id="lang-toggle">EN ($)</button>
-      <button class="pill-btn" id="sfx-toggle">SFX: ON</button>
-    </div>
-    <div class="damage-flash" id="damage-flash"></div>
+  <div class="stage-layout">
+    <aside class="desktop-rail" id="desktop-rail" aria-label="サイト案内">
+      <div class="rail-issue">
+        <span id="rail-eyebrow">世界の物価クイズ</span>
+        <span>2026</span>
+      </div>
+      <div class="rail-title">HOW MUCH,<span>WORLD?</span></div>
+      <p class="rail-jp" id="rail-jp">世界の物価サバイバル</p>
+      <p class="rail-desc" id="rail-desc">
+        水1本からワンルームの家賃まで。<br />
+        世界30都市の価格から10問を予想して、ズレのダメージから生き残るクイズゲームです。
+      </p>
+      <div class="rail-specs">
+        <div class="rail-spec-row"><span id="rail-spec1-l">はじめの体力（ライフ）</span><strong id="rail-spec1-v">100</strong></div>
+        <div class="rail-spec-row"><span id="rail-spec2-l">収録問題 / 1回の出題</span><strong id="rail-spec2-v">100問 → 10問</strong></div>
+        <div class="rail-spec-row"><span id="rail-spec3-l">近いと回復（ズレ15%以内）</span><strong id="rail-spec3-v">+10 回復</strong></div>
+        <div class="rail-spec-row"><span id="rail-spec4-l">為替の目安</span><strong id="rail-spec4-v">1ドル = 150円</strong></div>
+      </div>
+      <nav class="rail-nav" aria-label="関連ページ">
+        <a href="how-to-play.html" id="rail-nav-howto">遊び方・ルール</a>
+        <a href="prices/index.html" id="rail-nav-prices">世界の物価解説</a>
+        <a href="contact.html" id="rail-nav-contact">お問い合わせ</a>
+        <a href="privacy.html" id="rail-nav-privacy">プライバシーポリシー</a>
+        <a href="terms.html" id="rail-nav-terms">利用規約・免責事項</a>
+      </nav>
+      <p class="rail-copy">&copy; 2026 Saru Studio</p>
+    </aside>
 
-    <section id="title-screen" class="screen active">
-      <div class="eyebrow"><span class="eyebrow-dot"></span>GLOBAL PRICE QUIZ / 2026</div>
+    <div class="app-shell" id="app-shell">
+      <button class="back-btn" id="back-title-btn" type="button" aria-label="最初の画面に戻る">← 戻る</button>
+      <div class="top-controls">
+        <button class="pill-btn" id="lang-toggle" type="button" aria-label="表示言語と通貨を切り替える">English ($)</button>
+        <button class="pill-btn" id="sfx-toggle" type="button" aria-pressed="true" aria-label="効果音のオン・オフを切り替える">音あり</button>
+      </div>
+      <div class="damage-flash" id="damage-flash"></div>
+
+      <section id="title-screen" class="screen active">
+        <div class="eyebrow" id="eyebrow-text">世界の物価クイズ</div>
 
       <div class="hero-block">
         <div class="mascot-box hero-mascot pose-thinking"></div>
         <h1 class="hero-title">HOW MUCH,<span>WORLD?</span></h1>
         <p class="hero-jp" id="hero-sub">世界の物価サバイバル</p>
         <p class="hero-desc" id="hero-desc">
-          各国のリアルな物価をスライダーで予想せよ。<br />
-          現地の価格との<strong>誤差率</strong>が、そのままあなたのライフを削り取る。
+          世界のモノやサービスの値段を予想しよう。<br />
+          正解との<strong>ズレ</strong>が大きいほど、ライフが減ります。
         </p>
         <div class="spec-grid">
-          <div class="spec-item"><small>STAGES</small><strong>10</strong></div>
-          <div class="spec-item"><small>MAX DMG</small><strong>-40 HP</strong></div>
-          <div class="spec-item"><small>NEAR PIN</small><strong>+10 HP</strong></div>
+          <div class="spec-item"><small id="spec-pool-label">問題数</small><strong>100 → 10</strong></div>
+          <div class="spec-item"><small id="spec-dmg-label">最大ダメージ</small><strong>-40</strong></div>
+          <div class="spec-item"><small id="spec-heal-label">近いと回復</small><strong>+10</strong></div>
         </div>
       </div>
 
       <div class="title-footer">
-        <button class="btn-editorial" id="start-btn"><span id="start-label">PLAY NOW</span><span>→</span></button>
-        <p class="tiny-meta" id="title-meta">ESTIMATED URBAN PRICES IN JPY (2026)</p>
+        <button class="btn-editorial" id="start-btn" type="button"><span id="start-label">ゲームを始める</span><span>→</span></button>
+        <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
+        <nav class="micro-nav" aria-label="サイト情報">
+          <a href="how-to-play.html" id="nav-howto">遊び方</a><span class="sep">·</span>
+          <a href="prices/index.html" id="nav-prices">物価解説</a><span class="sep">·</span>
+          <a href="contact.html" id="nav-contact">お問い合わせ</a><span class="sep">·</span>
+          <a href="privacy.html" id="nav-privacy">プライバシー</a><span class="sep">·</span>
+          <a href="terms.html" id="nav-terms">利用規約</a>
+        </nav>
       </div>
     </section>
 
     <section id="play-screen" class="screen">
       <div class="zone-top">
         <div class="hud-row">
-          <div class="hud-stage">STAGE <strong id="stage-num">01</strong> / 10</div>
-          <div class="hud-hp" id="hp-text">100<span>HP</span></div>
+          <div class="hud-stage" id="hud-stage">第 <strong id="stage-num">1</strong> 問 / 全10問</div>
+          <div class="hud-hp" id="hp-text"><span>ライフ</span>100</div>
         </div>
         <div class="hp-track">
           <div class="hp-trail" id="hp-trail"></div>
@@ -370,29 +803,32 @@
         <div class="ticket-card">
           <div id="question-view" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
             <div class="ticket-top">
-              <div class="loc-chip" id="country-badge">🇹🇭 バンコク</div>
-              <div class="loc-code" id="loc-code">BKK</div>
+              <div class="loc-meta-row">
+                <span id="loc-heading">国・地域</span>
+                <span class="loc-code" id="loc-code">飲食・フード</span>
+              </div>
+              <div class="loc-chip" id="country-badge">🇹🇭 タイ・バンコク</div>
             </div>
             <div class="ticket-center">
-              <div class="mascot-box pose-thinking" id="play-mascot"></div>
+              <div class="mascot-box pose-dance-front" id="play-mascot"></div>
               <div class="item-info">
                 <div class="item-emoji" id="item-emoji">💧</div>
                 <div class="item-title" id="item-name">コンビニの500mlの水 1本</div>
-                <div class="mascot-caption" id="mascot-caption">かんがえ中…</div>
+                <div class="mascot-caption" id="mascot-caption">うーん、いくらかな…</div>
               </div>
             </div>
             <div class="ticket-bottom">
-              <span class="ref-label" id="ref-label">JAPAN REF.</span>
+              <span class="ref-label" id="ref-label">日本の目安</span>
               <span class="ref-price" id="japan-hint">約110円</span>
             </div>
           </div>
 
           <div class="feedback-overlay" id="feedback-view">
-            <div class="fb-pill dmg" id="fb-pill">ERROR 50% / -25 HP</div>
+            <div class="fb-pill dmg" id="fb-pill">ズレ 50% → -25 ライフ</div>
             <div class="fb-row">
               <div class="mascot-box pose-wrong" id="fb-mascot"></div>
               <div class="actual-hero" id="actual-hero">
-                <span class="actual-caption">ACTUAL PRICE</span>
+                <span class="actual-caption" id="actual-caption">正解の目安価格</span>
                 <div class="actual-big"><span id="fb-symbol">¥</span><b id="fb-answer">200</b></div>
               </div>
             </div>
@@ -404,15 +840,16 @@
 
       <div class="zone-bottom">
         <div class="guess-readout">
-          <div class="guess-caption" id="guess-caption">Estimated Price (JPY)</div>
+          <div class="guess-caption" id="guess-caption">あなたの予想（円）</div>
           <div class="guess-value"><span id="guess-symbol">¥</span><b id="guess-amount">110</b></div>
+          <div class="guess-hint" id="guess-hint">バーを動かすか、− / ＋ で調整</div>
         </div>
 
         <div class="slider-wrap">
           <div class="slider-row">
-            <button class="step-btn" id="minus-btn">−</button>
-            <input type="range" id="price-slider" min="10" max="300" step="10" value="110" />
-            <button class="step-btn" id="plus-btn">+</button>
+            <button class="step-btn" id="minus-btn" type="button" aria-label="予想金額を下げる">−</button>
+            <input type="range" id="price-slider" min="10" max="300" step="10" value="110" aria-label="予想金額スライダー" />
+            <button class="step-btn" id="plus-btn" type="button" aria-label="予想金額を上げる">+</button>
           </div>
           <div class="slider-bounds">
             <span id="min-label">¥10</span>
@@ -420,8 +857,8 @@
           </div>
         </div>
 
-        <button class="btn-editorial" id="submit-btn">
-          <span id="submit-label">LOCK IN PRICE</span><span>→</span>
+        <button class="btn-editorial" id="submit-btn" type="button">
+          <span id="submit-label">この金額で決定！</span><span>→</span>
         </button>
       </div>
     </section>
@@ -430,14 +867,14 @@
       <div class="poster-card" id="poster-card">
         <div class="poster-header">
           <div>
-            <div class="poster-status-tag" id="poster-status">BANKRUPT / 破産</div>
-            <div class="poster-score" id="poster-score">04 / 10</div>
+            <div class="poster-status-tag" id="poster-status">ライフ0・破産</div>
+            <div class="poster-score" id="poster-score">4 / 10</div>
           </div>
           <div class="mascot-box poster-mascot pose-wrong" id="poster-mascot"></div>
         </div>
 
         <div>
-          <div class="poster-killer-label" id="poster-killer-label">FATAL ITEM</div>
+          <div class="poster-killer-label" id="poster-killer-label">破産した問題</div>
           <div class="poster-killer-name" id="poster-killer-name">🇨🇭 チューリッヒ・ビッグマック</div>
         </div>
 
@@ -445,8 +882,8 @@
         <div class="praise-line" id="poster-praise"></div>
 
         <div class="poster-data" id="poster-data">
-          <div class="poster-stat"><small>YOUR GUESS</small><strong id="res-guess">¥500</strong></div>
-          <div class="poster-stat"><small>ACTUAL PRICE</small><strong id="res-answer">¥1,350</strong></div>
+          <div class="poster-stat"><small id="res-guess-label">あなたの予想</small><strong id="res-guess">¥500</strong></div>
+          <div class="poster-stat"><small id="res-answer-label">正解の目安</small><strong id="res-answer">¥1,350</strong></div>
         </div>
 
         <div class="poster-footer">
@@ -455,12 +892,21 @@
         </div>
       </div>
 
-      <div class="result-actions">
-        <button class="btn-x" id="share-btn">𝕏 で結果をシェア</button>
-        <button class="btn-retry" id="retry-btn">RETRY</button>
+      <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
+      <div class="share-row">
+        <button class="btn-share btn-x" id="share-btn" type="button">𝕏 で共有</button>
+        <button class="btn-share btn-line" id="share-line-btn" type="button">LINE</button>
+        <button class="btn-share btn-ig" id="share-ig-btn" type="button">Instagram</button>
       </div>
+      <div class="result-actions">
+        <button class="btn-copy" id="copy-btn" type="button">結果をコピー</button>
+        <button class="btn-retry" id="retry-btn" type="button">もう一度遊ぶ</button>
+      </div>
+      <a class="result-guide-link" href="prices/index.html" id="result-guide-link">出題された世界の物価解説を見る →</a>
     </section>
   </div>
+  </div>
+  <audio id="bgm-audio" src="audio/bgm.mp3" loop preload="metadata"></audio>
 
   <script>
     const MAX_HP = 100;
@@ -472,30 +918,85 @@
     const USD_RATE = 150;
     const GAME_URL = "https://saru-studio.com/how-much-world/";
 
-    let lang = (navigator.language || "ja").startsWith("ja") ? "ja" : "en";
+    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    let lang = browserLang.toLowerCase().startsWith("ja") ? "ja" : "en";
 
     const I18N = {
       ja: {
-        toggleLabel: "EN ($)",
+        docTitle: "HOW MUCH, WORLD? — 世界の物価サバイバル",
+        toggleLabel: "English ($)",
+        soundOn: "音あり",
+        soundOff: "音なし",
+        backBtn: "← 戻る",
+        ariaBack: "最初の画面に戻る",
+        ariaLang: "表示言語と通貨を切り替える",
+        ariaSfx: "効果音のオン・オフを切り替える",
+        ariaMinus: "予想金額を下げる",
+        ariaPlus: "予想金額を上げる",
+        ariaSlider: "予想金額スライダー",
+        railDesc: "水1本からワンルームの家賃まで。<br />世界100問の価格から10問を予想して、ズレのダメージから生き残るクイズゲームです。",
+        railSpec1L: "はじめの体力（ライフ）",
+        railSpec1V: "100",
+        railSpec2L: "収録問題 / 1回の出題",
+        railSpec2V: "100問 → 10問",
+        railSpec3L: "近いと回復（ズレ15%以内）",
+        railSpec3V: "+10 回復",
+        railSpec4L: "為替の目安",
+        railSpec4V: "1ドル = 150円",
+        railNavHowto: "遊び方・ルール",
+        railNavPrices: "世界の物価解説",
+        railNavContact: "お問い合わせ",
+        railNavPrivacy: "プライバシーポリシー",
+        railNavTerms: "利用規約・免責事項",
+        eyebrow: "世界の物価クイズ",
         symbol: "¥",
-        guessCaption: "Estimated Price (JPY)",
-        titleMeta: "ESTIMATED URBAN PRICES IN JPY (2026)",
+        guessCaption: "あなたの予想（円）",
+        guessHint: "バーを動かすか、− / ＋ で調整",
+        titleMeta: "※ 2026年ごろの各都市の参考価格（円）です",
         heroSub: "世界の物価サバイバル",
-        heroDesc: "各国のリアルな物価をスライダーで予想せよ。<br />現地の価格との<strong>誤差率</strong>が、そのままあなたのライフを削り取る。",
-        thinking: "かんがえ中…",
-        bored: "退屈だなぁ…ポリポリ",
-        startBtn: "PLAY NOW",
-        refLabel: "JAPAN REF.",
-        submitLock: "LOCK IN PRICE",
-        submitNext: "NEXT COUNTRY",
-        submitResult: "SEE RESULT",
-        submitDeath: "SEE CAUSE OF DEATH",
-        shareBtn: "𝕏 で結果をシェア",
-        statusClear: "SURVIVED / 生還",
-        statusDead: "BANKRUPT / 破産",
+        heroDesc: "世界のモノやサービスの値段を予想しよう。<br />正解との<strong>ズレ</strong>が大きいほど、ライフが減ります。",
+        specPool: "問題数",
+        specDmg: "最大ダメージ",
+        specHeal: "近いと回復",
+        stageLabel: (n) => `第 <strong>${n}</strong> 問 / 全10問`,
+        hpPrefix: "ライフ",
+        thinking: "うーん、いくらかな…",
+        bored: "うーん、いくらかな…",
+        startBtn: "ゲームを始める",
+        refLabel: "日本の目安",
+        locHeading: "国・地域",
+        catFood: "飲食・フード",
+        catService: "交通・サービス",
+        catRent: "ホテル・家賃",
+        actualCaption: "正解の目安価格",
+        fbHeal: (err, heal) => `おしい！（ズレ ${err}%）→ +${heal} 回復`,
+        fbDmg: (err, dmg) => `ズレ ${err}% → -${dmg} ライフ`,
+        submitLock: "この金額で決定！",
+        submitNext: "次の問題へ進む",
+        submitResult: "結果を見る",
+        submitDeath: "破産の結果を見る",
+        shareBtn: "𝕏 で共有",
+        shareLineBtn: "LINE",
+        shareIgBtn: "Instagram",
+        copyBtn: "結果をコピー",
+        toastCopied: "結果とURLをコピーしました！",
+        toastIgSaved: "画像を保存＆文章をコピーしました！Instagramで投稿してね",
+        toastIgCopyOnly: "結果とURLをコピーしました！画面をスクショしてInstagramへ投稿してね",
+        retryBtn: "もう一度遊ぶ",
+        resGuessLabel: "あなたの予想",
+        resAnswerLabel: "正解の目安",
+        remainingHpLabel: (v) => `残りライフ ${v}`,
+        navHowto: "遊び方",
+        navPrices: "物価解説",
+        navContact: "お問い合わせ",
+        navPrivacy: "プライバシー",
+        navTerms: "利用規約",
+        resultGuideLink: "出題された世界の物価解説を見る →",
+        statusClear: "全問クリア！",
+        statusDead: "ライフ0・破産",
         killerClearTitle: "全10問クリア達成",
         killerClearDesc: "あなたの金銭感覚は本物です。世界のどこに放り出されても生き残れます。",
-        fatalLabel: "FATAL ITEM / 致命傷",
+        fatalLabel: "破産した問題",
         tagClear: "#歩く為替レート",
         tagLowFood: "#平成の民",
         tagLowService: "#円安被害者",
@@ -517,35 +1018,90 @@
           return "初見でこの難易度は手強いですが、チャレンジ自体がナイスです！";
         },
         shareClear: (hp) => `【HOW MUCH, WORLD?】
-全10問クリア生還！（残HP ${hp}）
+全10問クリア！（残りライフ ${hp}）
 称号：歩く為替レート
 #HowMuchWorld`,
         shareDead: (cleared, place, item, cause) => `【HOW MUCH, WORLD?】
 ${cleared}問突破で破産！
-死因：${place}の${item}で、${cause}
+破産した問題：${place}の${item}
+${cause}
 #HowMuchWorld`
       },
       en: {
-        toggleLabel: "JP (¥)",
+        docTitle: "HOW MUCH, WORLD? — Global Price Survival Quiz",
+        toggleLabel: "日本語 (¥)",
+        soundOn: "Sound: ON",
+        soundOff: "Sound: OFF",
+        backBtn: "← Back",
+        ariaBack: "Back to title screen",
+        ariaLang: "Switch language and currency",
+        ariaSfx: "Toggle sound effects",
+        ariaMinus: "Decrease your guess",
+        ariaPlus: "Increase your guess",
+        ariaSlider: "Price guess slider",
+        railDesc: "From bottled water to studio rent.<br />Guess 10 random prices from 100 global questions and survive the error damage.",
+        railSpec1L: "Starting life",
+        railSpec1V: "100",
+        railSpec2L: "Pool / per run",
+        railSpec2V: "100 → 10",
+        railSpec3L: "Close bonus (within 15%)",
+        railSpec3V: "+10 LIFE",
+        railSpec4L: "FX reference",
+        railSpec4V: "$1 = ¥150",
+        railNavHowto: "How to Play (JP)",
+        railNavPrices: "Price Guide (JP)",
+        railNavContact: "Contact (JP)",
+        railNavPrivacy: "Privacy (JP)",
+        railNavTerms: "Terms (JP)",
+        eyebrow: "GLOBAL PRICE QUIZ",
         symbol: "$",
-        guessCaption: "Estimated Price (USD)",
-        titleMeta: "ESTIMATED URBAN PRICES IN USD (2026)",
+        guessCaption: "Your Guess (USD)",
+        guessHint: "Drag the bar or tap − / +",
+        titleMeta: "Estimated 2026 city prices in USD",
         heroSub: "Global Price Survival Quiz",
-        heroDesc: "Guess real-world prices in USD using the slider.<br />Your <strong>error rate</strong> drains your HP directly.",
-        thinking: "Thinking...",
-        bored: "So bored... *scratch*",
+        heroDesc: "Guess real-world prices in USD.<br />Bigger <strong>error</strong> drains more of your life.",
+        specPool: "QUESTIONS",
+        specDmg: "MAX DMG",
+        specHeal: "CLOSE HEAL",
+        stageLabel: (n) => `QUESTION <strong>${n}</strong> / 10`,
+        hpPrefix: "LIFE",
+        thinking: "Hmm... how much?",
+        bored: "Hmm... how much?",
         startBtn: "PLAY NOW",
         refLabel: "US REF.",
+        locHeading: "LOCATION",
+        catFood: "Food & Drink",
+        catService: "Transit & Service",
+        catRent: "Stay & Rent",
+        actualCaption: "ACTUAL PRICE (EST.)",
+        fbHeal: (err, heal) => `CLOSE! (${err}% off) → +${heal} LIFE`,
+        fbDmg: (err, dmg) => `${err}% off → -${dmg} LIFE`,
         submitLock: "LOCK IN PRICE",
         submitNext: "NEXT COUNTRY",
         submitResult: "SEE RESULT",
-        submitDeath: "SEE CAUSE OF DEATH",
+        submitDeath: "SEE RESULT",
         shareBtn: "Share on 𝕏",
-        statusClear: "SURVIVED",
+        shareLineBtn: "LINE",
+        shareIgBtn: "Instagram",
+        copyBtn: "Copy Text",
+        toastCopied: "Copied result & link!",
+        toastIgSaved: "Saved image & copied text! Ready for Instagram.",
+        toastIgCopyOnly: "Copied result & link! Screenshot the card for Instagram.",
+        retryBtn: "PLAY AGAIN",
+        resGuessLabel: "YOUR GUESS",
+        resAnswerLabel: "ACTUAL PRICE",
+        remainingHpLabel: (v) => `LIFE LEFT: ${v}`,
+        navHowto: "How to Play",
+        navPrices: "Price Guide",
+        navContact: "Contact",
+        navPrivacy: "Privacy",
+        navTerms: "Terms",
+        resultGuideLink: "Read the global price breakdown →",
+        statusClear: "CLEARED!",
         statusDead: "BANKRUPT",
-        killerClearTitle: "Cleared all 10 stages",
+        killerClearTitle: "Cleared all 10 questions",
         killerClearDesc: "Your money sense is razor sharp. You can survive anywhere on Earth.",
-        fatalLabel: "FATAL ITEM",
+        fatalLabel: "FINAL QUESTION",
         tagClear: "#LivingFXRate",
         tagLowFood: "#90sPriceMindset",
         tagLowService: "#InflationVictim",
@@ -567,31 +1123,163 @@ ${cleared}問突破で破産！
           return "Brutal first run, but jumping in was already a bold move!";
         },
         shareClear: (hp) => `[HOW MUCH, WORLD?]
-Survived all 10 stages! (HP: ${hp})
+Cleared all 10 questions! (Life left: ${hp})
 Title: Living FX Rate
 #HowMuchWorld`,
         shareDead: (cleared, place, item, cause) => `[HOW MUCH, WORLD?]
 Bankrupt at ${cleared}/10!
-Fatal item: ${item} in ${place}.
+Final question: ${item} in ${place}.
 ${cause}
 #HowMuchWorld`
       }
     };
 
-    const QUESTIONS = [
-      { code: "BKK", emoji: "💧", category: "food", country: { ja: "🇹🇭 タイ・バンコク", en: "🇹🇭 Bangkok, Thailand" }, item: { ja: "コンビニの500mlの水 1本", en: "500ml bottled water" }, refPrice: { ja: "約110円", en: "~$2" }, comment: { ja: "コンビニの水はかなりお手頃。", en: "Convenience store water is very affordable." }, jpy: { price: 50, defaultGuess: 110, min: 10, max: 300, step: 10 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 5, step: 1 } },
-      { code: "SGN", emoji: "🍜", category: "food", country: { ja: "🇻🇳 ベトナム・ホーチミン", en: "🇻🇳 Ho Chi Minh" }, item: { ja: "屋台のフォー 1杯", en: "Bowl of street pho" }, refPrice: { ja: "約1,000円", en: "~$12" }, comment: { ja: "ローカル屋台なら今もかなりリーズナブル。", en: "Local street stalls remain super reasonable." }, jpy: { price: 300, defaultGuess: 1000, min: 50, max: 1500, step: 50 }, usd: { price: 2, defaultGuess: 10, min: 1, max: 15, step: 1 } },
-      { code: "BER", emoji: "🍺", category: "food", country: { ja: "🇩🇪 ドイツ・ベルリン", en: "🇩🇪 Berlin, Germany" }, item: { ja: "スーパーの500mlビール", en: "500ml store beer" }, refPrice: { ja: "約250円", en: "~$3" }, comment: { ja: "スーパーのビールは水と同じくらい安いことも。", en: "Supermarket beer can rival the price of water." }, jpy: { price: 200, defaultGuess: 250, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 8, step: 1 } },
-      { code: "SEL", emoji: "🚕", category: "service", country: { ja: "🇰🇷 韓国・ソウル", en: "🇰🇷 Seoul, South Korea" }, item: { ja: "タクシーの初乗り運賃", en: "Taxi base fare" }, refPrice: { ja: "約500円", en: "~$4" }, comment: { ja: "近年値上がりし、日本とかなり近い水準に。", en: "Recent hikes brought it close to major Asian cities." }, jpy: { price: 550, defaultGuess: 500, min: 100, max: 2000, step: 50 }, usd: { price: 4, defaultGuess: 5, min: 1, max: 15, step: 1 } },
-      { code: "LHR", emoji: "☕", category: "food", country: { ja: "🇬🇧 イギリス・ロンドン", en: "🇬🇧 London, UK" }, item: { ja: "街のカフェのラテ 1杯", en: "Cafe latte (regular)" }, refPrice: { ja: "約450円", en: "~$5" }, comment: { ja: "円安と物価高で毎日のコーヒーも贅沢品に。", en: "A daily coffee quickly becomes a small luxury." }, jpy: { price: 850, defaultGuess: 450, min: 200, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 5, min: 2, max: 15, step: 1 } },
-      { code: "ZRH", emoji: "🍔", category: "food", country: { ja: "🇨🇭 スイス・チューリッヒ", en: "🇨🇭 Zurich, Switzerland" }, item: { ja: "ビッグマック単品 1個", en: "Big Mac (a la carte)" }, refPrice: { ja: "約480円", en: "~$6" }, comment: { ja: "世界最高峰の物価を象徴する定番メニュー。", en: "The classic benchmark for sky-high living costs." }, jpy: { price: 1350, defaultGuess: 500, min: 300, max: 3000, step: 50 }, usd: { price: 9, defaultGuess: 6, min: 2, max: 20, step: 1 } },
-      { code: "OSL", emoji: "🎬", category: "service", country: { ja: "🇳🇴 ノルウェー・オスロ", en: "🇳🇴 Oslo, Norway" }, item: { ja: "映画館の大人チケット", en: "Adult movie ticket" }, refPrice: { ja: "約2,000円", en: "~$15" }, comment: { ja: "北欧は娯楽費もしっかり高め。", en: "Entertainment in the Nordics carries a steep tag." }, jpy: { price: 2500, defaultGuess: 2000, min: 500, max: 5000, step: 100 }, usd: { price: 17, defaultGuess: 15, min: 5, max: 35, step: 1 } },
-      { code: "JFK", emoji: "🍥", category: "food", country: { ja: "🇺🇸 ニューヨーク", en: "🇺🇸 New York, USA" }, item: { ja: "ラーメン1杯（税・チップ込）", en: "Ramen (tax + tip)" }, refPrice: { ja: "約1,000円", en: "~$18" }, comment: { ja: "税金＋チップまで合わせると驚きの価格に。", en: "Tax and tip push the total way higher than expected." }, jpy: { price: 3800, defaultGuess: 1000, min: 500, max: 7000, step: 100 }, usd: { price: 25, defaultGuess: 18, min: 5, max: 45, step: 1 } },
-      { code: "SYD", emoji: "💇", category: "service", country: { ja: "🇦🇺 シドニー", en: "🇦🇺 Sydney, Australia" }, item: { ja: "美容院の男性カット代", en: "Men's haircut" }, refPrice: { ja: "約4,000円", en: "~$35" }, comment: { ja: "人件費が高い国ほどサービス料が跳ね上がる。", en: "High labor costs make personal services pricey." }, jpy: { price: 6500, defaultGuess: 4000, min: 1000, max: 15000, step: 500 }, usd: { price: 43, defaultGuess: 35, min: 10, max: 100, step: 1 } },
-      { code: "SFO", emoji: "🏙️", category: "rent", country: { ja: "🇺🇸 サンフランシスコ", en: "🇺🇸 San Francisco" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "日本感覚で家賃を調べると目玉が飛び出るエリア。", en: "A single studio here easily rivals a luxury home elsewhere." }, jpy: { price: 420000, defaultGuess: 80000, min: 50000, max: 800000, step: 10000 }, usd: { price: 2800, defaultGuess: 1800, min: 500, max: 5500, step: 100 } }
+    const QUESTION_POOL = [
+      // Tier 1: 身近な飲食・日用品・ローカル飯（34問 → ランダム3問出題）
+      { tier: 1, code: "BKK", emoji: "💧", category: "food", country: { ja: "🇹🇭 タイ・バンコク", en: "🇹🇭 Bangkok, Thailand" }, item: { ja: "コンビニの500mlの水 1本", en: "500ml bottled water" }, refPrice: { ja: "約110円", en: "~$2" }, comment: { ja: "コンビニの水はかなりお手頃。", en: "Convenience store water is very affordable." }, jpy: { price: 50, defaultGuess: 110, min: 10, max: 300, step: 10 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 5, step: 1 } },
+      { tier: 1, code: "SGN", emoji: "🍜", category: "food", country: { ja: "🇻🇳 ベトナム・ホーチミン", en: "🇻🇳 Ho Chi Minh, Vietnam" }, item: { ja: "屋台のフォー 1杯", en: "Bowl of street pho" }, refPrice: { ja: "約1,000円", en: "~$12" }, comment: { ja: "ローカル屋台なら今もかなりリーズナブル。", en: "Local street stalls remain super reasonable." }, jpy: { price: 300, defaultGuess: 1000, min: 50, max: 1500, step: 50 }, usd: { price: 2, defaultGuess: 10, min: 1, max: 15, step: 1 } },
+      { tier: 1, code: "BER", emoji: "🍺", category: "food", country: { ja: "🇩🇪 ドイツ・ベルリン", en: "🇩🇪 Berlin, Germany" }, item: { ja: "スーパーの500mlビール", en: "500ml store beer" }, refPrice: { ja: "約250円", en: "~$3" }, comment: { ja: "スーパーのビールは水と同じくらい安いことも。", en: "Supermarket beer can rival the price of water." }, jpy: { price: 200, defaultGuess: 250, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "TPE", emoji: "🧋", category: "food", country: { ja: "🇹🇼 台湾・台北", en: "🇹🇼 Taipei, Taiwan" }, item: { ja: "タピオカミルクティー 1杯", en: "Bubble milk tea" }, refPrice: { ja: "約600円", en: "~$5" }, comment: { ja: "本場では毎日のドリンク感覚で手頃に買える。", en: "In Taipei it's an everyday affordable drink." }, jpy: { price: 300, defaultGuess: 500, min: 100, max: 1000, step: 50 }, usd: { price: 2, defaultGuess: 5, min: 1, max: 10, step: 1 } },
+      { tier: 1, code: "KUL", emoji: "🍛", category: "food", country: { ja: "🇲🇾 マレーシア・クアラルンプール", en: "🇲🇾 Kuala Lumpur, Malaysia" }, item: { ja: "食堂のナシゴレン 1皿", en: "Local nasi goreng" }, refPrice: { ja: "約900円", en: "~$12" }, comment: { ja: "ローカル食堂は旅行者の強い味方。", en: "Local eateries keep daily meals very cheap." }, jpy: { price: 250, defaultGuess: 700, min: 50, max: 1500, step: 50 }, usd: { price: 2, defaultGuess: 8, min: 1, max: 15, step: 1 } },
+      { tier: 1, code: "MEX", emoji: "🌮", category: "food", country: { ja: "🇲🇽 メキシコ・メキシコシティ", en: "🇲🇽 Mexico City, Mexico" }, item: { ja: "屋台のタコス 1個", en: "Single street taco" }, refPrice: { ja: "約350円", en: "~$4" }, comment: { ja: "街角の屋台なら小銭感覚で何個も食べられる。", en: "Street-corner tacos are still pocket-change food." }, jpy: { price: 150, defaultGuess: 350, min: 50, max: 800, step: 50 }, usd: { price: 1, defaultGuess: 4, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "IST", emoji: "🥖", category: "food", country: { ja: "🇹🇷 トルコ・イスタンブール", en: "🇹🇷 Istanbul, Turkey" }, item: { ja: "屋台のサバサンド 1本", en: "Street fish sandwich" }, refPrice: { ja: "約700円", en: "~$8" }, comment: { ja: "インフレが続くトルコでも屋台はまだ手頃。", en: "Despite inflation, street eats stay fairly accessible." }, jpy: { price: 450, defaultGuess: 700, min: 100, max: 1500, step: 50 }, usd: { price: 3, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "MNL", emoji: "🍗", category: "food", country: { ja: "🇵🇭 フィリピン・マニラ", en: "🇵🇭 Manila, Philippines" }, item: { ja: "定番ファストフードのチキンセット", en: "Fast-food chicken meal" }, refPrice: { ja: "約850円", en: "~$9" }, comment: { ja: "現地チェーンのセットは日本の約半額水準。", en: "Local chains run roughly half the price of Japan." }, jpy: { price: 400, defaultGuess: 750, min: 100, max: 1500, step: 50 }, usd: { price: 3, defaultGuess: 7, min: 1, max: 14, step: 1 } },
+      { tier: 1, code: "BCN", emoji: "🥐", category: "food", country: { ja: "🇪🇸 スペイン・バルセロナ", en: "🇪🇸 Barcelona, Spain" }, item: { ja: "街のパン屋のクロワッサン", en: "Bakery croissant" }, refPrice: { ja: "約280円", en: "~$4" }, comment: { ja: "欧州でもベーカリー単品のパンは意外と日本に近い。", en: "Bakery staples in Spain remain surprisingly close to Japan." }, jpy: { price: 300, defaultGuess: 400, min: 100, max: 900, step: 50 }, usd: { price: 2, defaultGuess: 4, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "SIN", emoji: "🍚", category: "food", country: { ja: "🇸🇬 シンガポール・中心部", en: "🇸🇬 Singapore" }, item: { ja: "ホーカーのチキンライス 1皿", en: "Hawker chicken rice" }, refPrice: { ja: "約950円", en: "~$14" }, comment: { ja: "高物価都市でも屋台街だけは別世界の安さ。", en: "Even in a pricey city, hawker centers keep lunch cheap." }, jpy: { price: 650, defaultGuess: 1000, min: 200, max: 2000, step: 50 }, usd: { price: 4, defaultGuess: 10, min: 2, max: 18, step: 1 } },
+      { tier: 1, code: "CNX", emoji: "🥭", category: "food", country: { ja: "🇹🇭 タイ・チェンマイ", en: "🇹🇭 Chiang Mai, Thailand" }, item: { ja: "屋台のマンゴーもち米", en: "Mango sticky rice" }, refPrice: { ja: "約700円", en: "~$8" }, comment: { ja: "北部はバンコクよりさらにローカル価格。", en: "Northern Thailand keeps street desserts very affordable." }, jpy: { price: 300, defaultGuess: 600, min: 100, max: 1200, step: 50 }, usd: { price: 2, defaultGuess: 6, min: 1, max: 10, step: 1 } },
+      { tier: 1, code: "HAN", emoji: "🥪", category: "food", country: { ja: "🇻🇳 ベトナム・ハノイ", en: "🇻🇳 Hanoi, Vietnam" }, item: { ja: "路上のバインミー 1本", en: "Street banh mi" }, refPrice: { ja: "約650円", en: "~$9" }, comment: { ja: "焼きたてフランスパンに具だくさんでこの値段。", en: "Crispy baguette packed with fillings for pocket change." }, jpy: { price: 200, defaultGuess: 550, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "DPS", emoji: "🥥", category: "food", country: { ja: "🇮🇩 インドネシア・バリ", en: "🇮🇩 Bali, Indonesia" }, item: { ja: "ワルンのナシチャンプル", en: "Warung nasi campur" }, refPrice: { ja: "約950円", en: "~$12" }, comment: { ja: "観光客向け店を外せばぐっと手頃。", en: "Local warungs serve hearty plates at very low prices." }, jpy: { price: 350, defaultGuess: 800, min: 100, max: 1800, step: 50 }, usd: { price: 2, defaultGuess: 8, min: 1, max: 15, step: 1 } },
+      { tier: 1, code: "JKT", emoji: "🥤", category: "food", country: { ja: "🇮🇩 インドネシア・ジャカルタ", en: "🇮🇩 Jakarta, Indonesia" }, item: { ja: "コンビニの500mlコーラ", en: "500ml bottled cola" }, refPrice: { ja: "約160円", en: "~$3" }, comment: { ja: "炭酸飲料は日本より少し安め。", en: "Bottled soda costs noticeably less than in Japan." }, jpy: { price: 80, defaultGuess: 150, min: 20, max: 350, step: 10 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 5, step: 1 } },
+      { tier: 1, code: "DEL", emoji: "🫓", category: "food", country: { ja: "🇮🇳 インド・ニューデリー", en: "🇮🇳 New Delhi, India" }, item: { ja: "ローカル食堂のカレー定食", en: "Local thali set" }, refPrice: { ja: "約1,000円", en: "~$14" }, comment: { ja: "地元向けの食堂なら満足感たっぷりの価格。", en: "Local eateries serve filling thalis at rock-bottom prices." }, jpy: { price: 250, defaultGuess: 750, min: 50, max: 1600, step: 50 }, usd: { price: 2, defaultGuess: 9, min: 1, max: 18, step: 1 } },
+      { tier: 1, code: "BOM", emoji: "☕", category: "food", country: { ja: "🇮🇳 インド・ムンバイ", en: "🇮🇳 Mumbai, India" }, item: { ja: "屋台のマサラチャイ 1杯", en: "Street masala chai" }, refPrice: { ja: "約400円", en: "~$4" }, comment: { ja: "街角のチャイは日常のエネルギー源。", en: "Roadside chai is an iconic bargain pick-me-up." }, jpy: { price: 50, defaultGuess: 250, min: 20, max: 600, step: 10 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 6, step: 1 } },
+      { tier: 1, code: "KHH", emoji: "🥟", category: "food", country: { ja: "🇹🇼 台湾・高雄", en: "🇹🇼 Kaohsiung, Taiwan" }, item: { ja: "屋台のルーロー飯（小）", en: "Small braised pork rice" }, refPrice: { ja: "約550円", en: "~$8" }, comment: { ja: "南部は台北以上に財布にやさしい。", en: "Southern Taiwan offers even friendlier street-food prices." }, jpy: { price: 200, defaultGuess: 450, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 5, min: 1, max: 10, step: 1 } },
+      { tier: 1, code: "PEN", emoji: "🍜", category: "food", country: { ja: "🇲🇾 マレーシア・ペナン", en: "🇲🇾 Penang, Malaysia" }, item: { ja: "屋台の焼きそば（チャークイティオ）", en: "Street char kway teow" }, refPrice: { ja: "約800円", en: "~$12" }, comment: { ja: "グルメの島は味もコスパも最強クラス。", en: "Malaysia's food capital stays famously affordable." }, jpy: { price: 300, defaultGuess: 700, min: 100, max: 1500, step: 50 }, usd: { price: 2, defaultGuess: 7, min: 1, max: 14, step: 1 } },
+      { tier: 1, code: "CEB", emoji: "💧", category: "food", country: { ja: "🇵🇭 フィリピン・セブ", en: "🇵🇭 Cebu, Philippines" }, item: { ja: "スーパーの1Lの水 1本", en: "1L bottled water" }, refPrice: { ja: "約140円", en: "~$2" }, comment: { ja: "南国リゾートでもスーパーの飲料は安い。", en: "Supermarket essentials stay cheap even near resorts." }, jpy: { price: 70, defaultGuess: 150, min: 20, max: 350, step: 10 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 5, step: 1 } },
+      { tier: 1, code: "SHA", emoji: "🥟", category: "food", country: { ja: "🇨🇳 中国・上海", en: "🇨🇳 Shanghai, China" }, item: { ja: "地元店の焼き小籠包 4個", en: "4 pan-fried soup buns" }, refPrice: { ja: "約600円", en: "~$8" }, comment: { ja: "大都市でもローカル朝食は驚くほどお手頃。", en: "Neighborhood breakfast shops remain remarkably affordable." }, jpy: { price: 250, defaultGuess: 550, min: 50, max: 1200, step: 50 }, usd: { price: 2, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "PEK", emoji: "🚇", category: "service", country: { ja: "🇨🇳 中国・北京", en: "🇨🇳 Beijing, China" }, item: { ja: "地下鉄の初乗り運賃", en: "Subway base fare" }, refPrice: { ja: "約180円", en: "~$3" }, comment: { ja: "公共交通の安さは世界トップクラス。", en: "Beijing's metro ranks among the cheapest in the world." }, jpy: { price: 60, defaultGuess: 180, min: 20, max: 500, step: 20 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 6, step: 1 } },
+      { tier: 1, code: "PUS", emoji: "🐟", category: "food", country: { ja: "🇰🇷 韓国・釜山", en: "🇰🇷 Busan, South Korea" }, item: { ja: "屋台のトッポッキ 1皿", en: "Street tteokbokki" }, refPrice: { ja: "約500円", en: "~$6" }, comment: { ja: "港町の市場屋台ならまだ気軽に楽しめる。", en: "Market stalls keep classic spicy snacks approachable." }, jpy: { price: 450, defaultGuess: 500, min: 150, max: 1200, step: 50 }, usd: { price: 3, defaultGuess: 5, min: 1, max: 10, step: 1 } },
+      { tier: 1, code: "LIS", emoji: "🧁", category: "food", country: { ja: "🇵🇹 ポルトガル・リスボン", en: "🇵🇹 Lisbon, Portugal" }, item: { ja: "名物のエッグタルト 1個", en: "Pastel de nata (1 pc)" }, refPrice: { ja: "約320円", en: "~$4" }, comment: { ja: "西欧の中でもポルトガルのおやつは親しみやすい。", en: "Lisbon's signature pastry is still gentle on wallets." }, jpy: { price: 250, defaultGuess: 450, min: 100, max: 900, step: 50 }, usd: { price: 2, defaultGuess: 4, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "NAP", emoji: "☕", category: "food", country: { ja: "🇮🇹 イタリア・ナポリ", en: "🇮🇹 Naples, Italy" }, item: { ja: "バールの立飲エスプレッソ", en: "Standing espresso" }, refPrice: { ja: "約350円", en: "~$4" }, comment: { ja: "発祥の地では今も日常価格の1杯。", en: "In espresso's hometown, it remains a quick bargain." }, jpy: { price: 200, defaultGuess: 400, min: 80, max: 900, step: 20 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 7, step: 1 } },
+      { tier: 1, code: "PRG", emoji: "🍺", category: "food", country: { ja: "🇨🇿 チェコ・プラハ", en: "🇨🇿 Prague, Czechia" }, item: { ja: "パブの生ビール 500ml", en: "Pub draft beer (500ml)" }, refPrice: { ja: "約600円", en: "~$7" }, comment: { ja: "ビール消費量世界一の国はパブでも安い。", en: "The world's beer capital keeps pint prices low." }, jpy: { price: 450, defaultGuess: 750, min: 150, max: 1600, step: 50 }, usd: { price: 3, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "BUD", emoji: "🥐", category: "food", country: { ja: "🇭🇺 ハンガリー・ブダペスト", en: "🇭🇺 Budapest, Hungary" }, item: { ja: "パン屋のデニッシュ 1個", en: "Bakery pastry" }, refPrice: { ja: "約300円", en: "~$4" }, comment: { ja: "中欧のベーカリーは日本と近く買いやすい。", en: "Central European bakeries feel familiar in price." }, jpy: { price: 250, defaultGuess: 450, min: 100, max: 1000, step: 50 }, usd: { price: 2, defaultGuess: 4, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "WAW", emoji: "🥟", category: "food", country: { ja: "🇵🇱 ポーランド・ワルシャワ", en: "🇵🇱 Warsaw, Poland" }, item: { ja: "食堂のピエロギ 1皿", en: "Plate of pierogi" }, refPrice: { ja: "約950円", en: "~$13" }, comment: { ja: "地元のミルクバーなら今もボリューム満点で安い。", en: "Traditional milk bars keep classic meals modest." }, jpy: { price: 750, defaultGuess: 1000, min: 250, max: 2200, step: 50 }, usd: { price: 5, defaultGuess: 9, min: 2, max: 18, step: 1 } },
+      { tier: 1, code: "ATH", emoji: "🥙", category: "food", country: { ja: "🇬🇷 ギリシャ・アテネ", en: "🇬🇷 Athens, Greece" }, item: { ja: "街角のギロス（ピタパン）", en: "Street gyros wrap" }, refPrice: { ja: "約800円", en: "~$11" }, comment: { ja: "欧州旅行でコスパ抜群の定番ファストフード。", en: "A beloved budget staple across Athens." }, jpy: { price: 600, defaultGuess: 900, min: 200, max: 1800, step: 50 }, usd: { price: 4, defaultGuess: 8, min: 2, max: 16, step: 1 } },
+      { tier: 1, code: "CAI", emoji: "🥙", category: "food", country: { ja: "🇪🇬 エジプト・カイロ", en: "🇪🇬 Cairo, Egypt" }, item: { ja: "国民食コシャリ 1杯", en: "Bowl of koshary" }, refPrice: { ja: "約800円", en: "~$10" }, comment: { ja: "炭水化物たっぷりの国民食は圧倒的お手頃さ。", en: "Egypt's iconic comfort dish is astonishingly cheap." }, jpy: { price: 150, defaultGuess: 550, min: 50, max: 1200, step: 50 }, usd: { price: 1, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "RAK", emoji: "🍊", category: "food", country: { ja: "🇲🇦 モロッコ・マラケシュ", en: "🇲🇦 Marrakech, Morocco" }, item: { ja: "屋台の搾りたてオレンジジュース", en: "Fresh orange juice" }, refPrice: { ja: "約500円", en: "~$6" }, comment: { ja: "名物広場のジュースは旅の定番ごほうび。", en: "Fresh-squeezed juice in the square costs very little." }, jpy: { price: 150, defaultGuess: 450, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 5, min: 1, max: 10, step: 1 } },
+      { tier: 1, code: "BOG", emoji: "☕", category: "food", country: { ja: "🇨🇴 コロンビア・ボゴタ", en: "🇨🇴 Bogota, Colombia" }, item: { ja: "街のコーヒーショップのドリップ", en: "Local drip coffee" }, refPrice: { ja: "約380円", en: "~$4" }, comment: { ja: "コーヒー産出国ならではのうれしい日常価格。", en: "Enjoying coffee in a grower country stays very gentle." }, jpy: { price: 200, defaultGuess: 400, min: 50, max: 900, step: 50 }, usd: { price: 1, defaultGuess: 4, min: 1, max: 8, step: 1 } },
+      { tier: 1, code: "LIM", emoji: "🍋", category: "food", country: { ja: "🇵🇪 ペルー・リマ", en: "🇵🇪 Lima, Peru" }, item: { ja: "地元食堂のランチ定食（メニュー）", en: "Local lunch set (menu)" }, refPrice: { ja: "約1,000円", en: "~$14" }, comment: { ja: "スープとメイン付きの昼定食はコスパ最高。", en: "Two-course weekday lunches are a great local deal." }, jpy: { price: 600, defaultGuess: 1100, min: 200, max: 2400, step: 50 }, usd: { price: 4, defaultGuess: 10, min: 2, max: 18, step: 1 } },
+      { tier: 1, code: "GIG", emoji: "🥤", category: "food", country: { ja: "🇧🇷 ブラジル・リオ", en: "🇧🇷 Rio de Janeiro, Brazil" }, item: { ja: "ビーチのココナッツジュース", en: "Beach coconut water" }, refPrice: { ja: "約600円", en: "~$6" }, comment: { ja: "ビーチの屋台で丸ごと飲む南国価格。", en: "A fresh coconut right on the beach is still cheap." }, jpy: { price: 300, defaultGuess: 600, min: 100, max: 1200, step: 50 }, usd: { price: 2, defaultGuess: 6, min: 1, max: 12, step: 1 } },
+      { tier: 1, code: "CPT", emoji: "☕", category: "food", country: { ja: "🇿🇦 南アフリカ・ケープタウン", en: "🇿🇦 Cape Town, South Africa" }, item: { ja: "カフェのカプチーノ 1杯", en: "Cafe cappuccino" }, refPrice: { ja: "約450円", en: "~$5" }, comment: { ja: "おしゃれなカフェでも日本より少し安め。", en: "Stylish cafes run slightly below Japan's prices." }, jpy: { price: 350, defaultGuess: 550, min: 100, max: 1200, step: 50 }, usd: { price: 2, defaultGuess: 5, min: 1, max: 10, step: 1 } },
+
+      // Tier 2: 外食・交通・カフェ・娯楽（33問 → ランダム4問出題）
+      { tier: 2, code: "SEL", emoji: "🚕", category: "service", country: { ja: "🇰🇷 韓国・ソウル", en: "🇰🇷 Seoul, South Korea" }, item: { ja: "タクシーの初乗り運賃", en: "Taxi base fare" }, refPrice: { ja: "約500円", en: "~$4" }, comment: { ja: "近年値上がりし、日本とかなり近い水準に。", en: "Recent hikes brought it close to major Asian cities." }, jpy: { price: 550, defaultGuess: 500, min: 100, max: 2000, step: 50 }, usd: { price: 4, defaultGuess: 5, min: 1, max: 15, step: 1 } },
+      { tier: 2, code: "LHR", emoji: "☕", category: "food", country: { ja: "🇬🇧 イギリス・ロンドン", en: "🇬🇧 London, UK" }, item: { ja: "街のカフェのラテ 1杯", en: "Cafe latte (regular)" }, refPrice: { ja: "約450円", en: "~$5" }, comment: { ja: "円安と物価高で毎日のコーヒーも贅沢品に。", en: "A daily coffee quickly becomes a small luxury." }, jpy: { price: 850, defaultGuess: 450, min: 200, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 5, min: 2, max: 15, step: 1 } },
+      { tier: 2, code: "ZRH", emoji: "🍔", category: "food", country: { ja: "🇨🇭 スイス・チューリッヒ", en: "🇨🇭 Zurich, Switzerland" }, item: { ja: "ビッグマック単品 1個", en: "Big Mac (a la carte)" }, refPrice: { ja: "約480円", en: "~$6" }, comment: { ja: "世界最高峰の物価を象徴する定番メニュー。", en: "The classic benchmark for sky-high living costs." }, jpy: { price: 1350, defaultGuess: 500, min: 300, max: 3000, step: 50 }, usd: { price: 9, defaultGuess: 6, min: 2, max: 20, step: 1 } },
+      { tier: 2, code: "OSL", emoji: "🎬", category: "service", country: { ja: "🇳🇴 ノルウェー・オスロ", en: "🇳🇴 Oslo, Norway" }, item: { ja: "映画館の大人チケット", en: "Adult movie ticket" }, refPrice: { ja: "約2,000円", en: "~$15" }, comment: { ja: "北欧は娯楽費もしっかり高め。", en: "Entertainment in the Nordics carries a steep tag." }, jpy: { price: 2500, defaultGuess: 2000, min: 500, max: 5000, step: 100 }, usd: { price: 17, defaultGuess: 15, min: 5, max: 35, step: 1 } },
+      { tier: 2, code: "FCO", emoji: "🍨", category: "food", country: { ja: "🇮🇹 イタリア・ローマ", en: "🇮🇹 Rome, Italy" }, item: { ja: "ジェラート（カップ2種）", en: "Gelato (2-scoop cup)" }, refPrice: { ja: "約550円", en: "~$6" }, comment: { ja: "観光エリア中心部だと少しずつ値上がり傾向。", en: "Central spots near landmarks nudge prices upward." }, jpy: { price: 650, defaultGuess: 550, min: 200, max: 1500, step: 50 }, usd: { price: 4, defaultGuess: 6, min: 2, max: 12, step: 1 } },
+      { tier: 2, code: "CDG", emoji: "🚇", category: "service", country: { ja: "🇫🇷 フランス・パリ", en: "🇫🇷 Paris, France" }, item: { ja: "地下鉄メトロ 1回券", en: "Single Metro ticket" }, refPrice: { ja: "約210円", en: "~$3" }, comment: { ja: "均一料金への改定で旅行者には少し割高に。", en: "Unified fares make short hops pricier than Japan." }, jpy: { price: 400, defaultGuess: 250, min: 100, max: 1000, step: 50 }, usd: { price: 3, defaultGuess: 3, min: 1, max: 8, step: 1 } },
+      { tier: 2, code: "HKG", emoji: "🥢", category: "food", country: { ja: "🇭🇰 香港・市街地", en: "🇭🇰 Hong Kong" }, item: { ja: "茶餐廳（食堂）のランチ", en: "Cha chaan teng lunch" }, refPrice: { ja: "約1,000円", en: "~$15" }, comment: { ja: "かつての安さはなく、日本と並ぶかやや高め。", en: "No longer bargain-bin—now comparable to or above Japan." }, jpy: { price: 1100, defaultGuess: 800, min: 300, max: 2500, step: 50 }, usd: { price: 7, defaultGuess: 10, min: 3, max: 20, step: 1 } },
+      { tier: 2, code: "DXB", emoji: "🥤", category: "food", country: { ja: "🇦🇪 UAE・ドバイ", en: "🇦🇪 Dubai, UAE" }, item: { ja: "カフェのトールラテ 1杯", en: "Tall cafe latte" }, refPrice: { ja: "約490円", en: "~$6" }, comment: { ja: "モール内のカフェは東京の約1.8倍の水準。", en: "Mall coffee runs roughly double Japan's chains." }, jpy: { price: 900, defaultGuess: 550, min: 200, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 6, min: 2, max: 14, step: 1 } },
+      { tier: 2, code: "YVR", emoji: "🥪", category: "food", country: { ja: "🇨🇦 カナダ・バンクーバー", en: "🇨🇦 Vancouver, Canada" }, item: { ja: "ベーカリーのサンドイッチ", en: "Bakery sandwich" }, refPrice: { ja: "約450円", en: "~$10" }, comment: { ja: "軽食でもしっかり外食価格になる北米の現実。", en: "Even a grab-and-go sandwich costs a full meal price." }, jpy: { price: 1800, defaultGuess: 800, min: 300, max: 3500, step: 100 }, usd: { price: 12, defaultGuess: 9, min: 3, max: 24, step: 1 } },
+      { tier: 2, code: "HNL", emoji: "🥣", category: "food", country: { ja: "🇺🇸 アメリカ・ホノルル", en: "🇺🇸 Honolulu, Hawaii" }, item: { ja: "アサイボウル 1個", en: "Acai bowl" }, refPrice: { ja: "約1,200円", en: "~$12" }, comment: { ja: "リゾート価格＋円安で朝食からなかなかの破壊力。", en: "Resort demand puts breakfast firmly in splurge territory." }, jpy: { price: 2400, defaultGuess: 1400, min: 500, max: 4500, step: 100 }, usd: { price: 16, defaultGuess: 12, min: 5, max: 30, step: 1 } },
+      { tier: 2, code: "MEL", emoji: "☕", category: "food", country: { ja: "🇦🇺 オーストラリア・メルボルン", en: "🇦🇺 Melbourne, Australia" }, item: { ja: "カフェのフラットホワイト", en: "Flat white coffee" }, refPrice: { ja: "約480円", en: "~$5" }, comment: { ja: "コーヒー文化の聖地は質も高いが価格も高め。", en: "World-class coffee culture comes with Aussie pricing." }, jpy: { price: 650, defaultGuess: 550, min: 200, max: 1400, step: 50 }, usd: { price: 4, defaultGuess: 5, min: 2, max: 10, step: 1 } },
+      { tier: 2, code: "AKL", emoji: "🐟", category: "food", country: { ja: "🇳🇿 ニュージーランド・オークランド", en: "🇳🇿 Auckland, New Zealand" }, item: { ja: "フィッシュ＆チップス 1人前", en: "Fish & chips serving" }, refPrice: { ja: "約950円", en: "~$14" }, comment: { ja: "テイクアウト定番でも円換算するとしっかり高め。", en: "Even classic takeout feels pricier in yen." }, jpy: { price: 1500, defaultGuess: 1100, min: 400, max: 3200, step: 100 }, usd: { price: 10, defaultGuess: 12, min: 4, max: 22, step: 1 } },
+      { tier: 2, code: "MAD", emoji: "🍻", category: "food", country: { ja: "🇪🇸 スペイン・マドリード", en: "🇪🇸 Madrid, Spain" }, item: { ja: "バルの生ビール 1杯", en: "Bar draft beer" }, refPrice: { ja: "約600円", en: "~$7" }, comment: { ja: "バル文化の街は中心部でも日本に近い安心感。", en: "Neighborhood bars keep a glass of beer reasonable." }, jpy: { price: 650, defaultGuess: 650, min: 200, max: 1500, step: 50 }, usd: { price: 4, defaultGuess: 7, min: 2, max: 12, step: 1 } },
+      { tier: 2, code: "MXP", emoji: "🍕", category: "food", country: { ja: "🇮🇹 イタリア・ミラノ", en: "🇮🇹 Milan, Italy" }, item: { ja: "ピッツェリアのマルゲリータ", en: "Margherita pizza" }, refPrice: { ja: "約1,400円", en: "~$18" }, comment: { ja: "北イタリアの大都市は外食がややお高め。", en: "Northern Italy's fashion capital prices dining higher." }, jpy: { price: 2100, defaultGuess: 1600, min: 600, max: 4500, step: 100 }, usd: { price: 14, defaultGuess: 16, min: 5, max: 30, step: 1 } },
+      { tier: 2, code: "MUC", emoji: "🥨", category: "food", country: { ja: "🇩🇪 ドイツ・ミュンヘン", en: "🇩🇪 Munich, Germany" }, item: { ja: "ビアホールのビール 1L", en: "1L beer hall stein" }, refPrice: { ja: "約1,200円", en: "~$14" }, comment: { ja: "ジョッキ1リットルで頼むと迫力もお値段も倍増。", en: "A full liter mug packs both volume and price." }, jpy: { price: 1900, defaultGuess: 1300, min: 500, max: 4000, step: 100 }, usd: { price: 13, defaultGuess: 12, min: 5, max: 28, step: 1 } },
+      { tier: 2, code: "VIE", emoji: "🍰", category: "food", country: { ja: "🇦🇹 オーストリア・ウィーン", en: "🇦🇹 Vienna, Austria" }, item: { ja: "老舗カフェのケーキ 1個", en: "Traditional cafe cake" }, refPrice: { ja: "約650円", en: "~$8" }, comment: { ja: "歴史あるカフェの空間代込みの価格。", en: "Historic coffeehouse charm comes with higher tabs." }, jpy: { price: 1100, defaultGuess: 800, min: 300, max: 2400, step: 50 }, usd: { price: 7, defaultGuess: 8, min: 3, max: 16, step: 1 } },
+      { tier: 2, code: "BRU", emoji: "🧇", category: "food", country: { ja: "🇧🇪 ベルギー・ブリュッセル", en: "🇧🇪 Brussels, Belgium" }, item: { ja: "街角のベルギーワッフル（トッピング込）", en: "Belgian waffle w/ topping" }, refPrice: { ja: "約550円", en: "~$7" }, comment: { ja: "観光地のトッピング付きは意外としっかりする。", en: "Loaded tourist-square waffles climb fast." }, jpy: { price: 950, defaultGuess: 650, min: 250, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 7, min: 2, max: 14, step: 1 } },
+      { tier: 2, code: "ARN", emoji: "☕", category: "food", country: { ja: "🇸🇪 スウェーデン・ストックホルム", en: "🇸🇪 Stockholm, Sweden" }, item: { ja: "フィーカ（ラテ＋シナモンロール）", en: "Latte + cinnamon bun" }, refPrice: { ja: "約850円", en: "~$10" }, comment: { ja: "北欧のカフェ休憩は日本のランチ並み。", en: "A classic Swedish coffee break rivals a full lunch." }, jpy: { price: 1500, defaultGuess: 1000, min: 400, max: 3200, step: 100 }, usd: { price: 10, defaultGuess: 10, min: 4, max: 22, step: 1 } },
+      { tier: 2, code: "HEL", emoji: "🚌", category: "service", country: { ja: "🇫🇮 フィンランド・ヘルシンキ", en: "🇫🇮 Helsinki, Finland" }, item: { ja: "市電・バスの1回券", en: "Single transit ticket" }, refPrice: { ja: "約220円", en: "~$3" }, comment: { ja: "北欧の公共交通は短距離でも高めに感じやすい。", en: "Nordic transit costs noticeably more per ride." }, jpy: { price: 550, defaultGuess: 350, min: 150, max: 1200, step: 50 }, usd: { price: 4, defaultGuess: 3, min: 1, max: 9, step: 1 } },
+      { tier: 2, code: "MAN", emoji: "🍔", category: "food", country: { ja: "🇬🇧 イギリス・マンチェスター", en: "🇬🇧 Manchester, UK" }, item: { ja: "ファストフードのセット", en: "Fast-food combo meal" }, refPrice: { ja: "約800円", en: "~$10" }, comment: { ja: "ロンドンより安くても日本と比べると割高。", en: "Cheaper than London, yet still above Japan." }, jpy: { price: 1500, defaultGuess: 1000, min: 400, max: 3000, step: 100 }, usd: { price: 10, defaultGuess: 10, min: 4, max: 22, step: 1 } },
+      { tier: 2, code: "EDI", emoji: "🎬", category: "service", country: { ja: "🇬🇧 イギリス・エディンバラ", en: "🇬🇧 Edinburgh, UK" }, item: { ja: "映画館の大人チケット", en: "Adult movie ticket" }, refPrice: { ja: "約2,000円", en: "~$15" }, comment: { ja: "イギリスの映画館は日本の水準に近いことが多い。", en: "Cinema tickets sit fairly close to Japan's pricing." }, jpy: { price: 2200, defaultGuess: 2000, min: 600, max: 4500, step: 100 }, usd: { price: 15, defaultGuess: 16, min: 6, max: 32, step: 1 } },
+      { tier: 2, code: "ORD", emoji: "🌭", category: "food", country: { ja: "🇺🇸 アメリカ・シカゴ", en: "🇺🇸 Chicago, USA" }, item: { ja: "名物ホットドッグ＋飲み物", en: "Hot dog + drink" }, refPrice: { ja: "約650円", en: "~$8" }, comment: { ja: "軽食のつもりで頼むと千円超えは当たり前。", en: "Even a casual dog and soda easily tops $10." }, jpy: { price: 1650, defaultGuess: 950, min: 400, max: 3400, step: 50 }, usd: { price: 11, defaultGuess: 9, min: 4, max: 24, step: 1 } },
+      { tier: 2, code: "SEA", emoji: "☕", category: "food", country: { ja: "🇺🇸 アメリカ・シアトル", en: "🇺🇸 Seattle, USA" }, item: { ja: "カフェのトールラテ（税込）", en: "Tall cafe latte (w/ tax)" }, refPrice: { ja: "約490円", en: "~$6" }, comment: { ja: "スタバ発祥地でも円安だと1杯が重たい。", en: "In the home of major coffee chains, lattes aren't cheap." }, jpy: { price: 950, defaultGuess: 650, min: 250, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 6, min: 2, max: 14, step: 1 } },
+      { tier: 2, code: "MIA", emoji: "🍹", category: "food", country: { ja: "🇺🇸 アメリカ・マイアミ", en: "🇺🇸 Miami, USA" }, item: { ja: "カフェのスムージー 1杯", en: "Cafe smoothie" }, refPrice: { ja: "約600円", en: "~$8" }, comment: { ja: "ビーチ都市のヘルシー系ドリンクは強気価格。", en: "Coastal resort vibes push smoothie prices skyward." }, jpy: { price: 1500, defaultGuess: 900, min: 400, max: 3000, step: 100 }, usd: { price: 10, defaultGuess: 9, min: 4, max: 22, step: 1 } },
+      { tier: 2, code: "LAS", emoji: "🍔", category: "food", country: { ja: "🇺🇸 アメリカ・ラスベガス", en: "🇺🇸 Las Vegas, USA" }, item: { ja: "大通りのハンバーガー単品", en: "Strip burger (a la carte)" }, refPrice: { ja: "約800円", en: "~$12" }, comment: { ja: "観光エリアのど真ん中は強気の価格設定。", en: "Prime tourist strip pricing adds a hefty premium." }, jpy: { price: 2200, defaultGuess: 1300, min: 500, max: 4500, step: 100 }, usd: { price: 15, defaultGuess: 12, min: 5, max: 30, step: 1 } },
+      { tier: 2, code: "YUL", emoji: "🥯", category: "food", country: { ja: "🇨🇦 カナダ・モントリオール", en: "🇨🇦 Montreal, Canada" }, item: { ja: "カフェのベーグル＋コーヒー", en: "Bagel + coffee" }, refPrice: { ja: "約700円", en: "~$9" }, comment: { ja: "朝食セットでもカナダの主要都市は少し高め。", en: "Even a simple bagel breakfast adds up quickly." }, jpy: { price: 1200, defaultGuess: 900, min: 300, max: 2600, step: 100 }, usd: { price: 8, defaultGuess: 9, min: 3, max: 18, step: 1 } },
+      { tier: 2, code: "DOH", emoji: "🚇", category: "service", country: { ja: "🇶🇦 カタール・ドーハ", en: "🇶🇦 Doha, Qatar" }, item: { ja: "地下鉄メトロの1日乗車券", en: "Metro day pass" }, refPrice: { ja: "約800円", en: "~$8" }, comment: { ja: "近代的な地下鉄なのに運賃は意外とリーズナブル。", en: "A sleek modern metro with surprisingly low fares." }, jpy: { price: 300, defaultGuess: 750, min: 100, max: 1600, step: 50 }, usd: { price: 2, defaultGuess: 6, min: 1, max: 14, step: 1 } },
+      { tier: 2, code: "TLV", emoji: "🥙", category: "food", country: { ja: "🇮🇱 イスラエル・テルアビブ", en: "🇮🇱 Tel Aviv, Israel" }, item: { ja: "街角のファラフェルサンド", en: "Street falafel pita" }, refPrice: { ja: "約800円", en: "~$11" }, comment: { ja: "中東屈指の高物価都市では屋台でもお高め。", en: "One of the region's priciest cities lifts street eats." }, jpy: { price: 1400, defaultGuess: 950, min: 400, max: 3000, step: 100 }, usd: { price: 9, defaultGuess: 10, min: 4, max: 20, step: 1 } },
+      { tier: 2, code: "MFM", emoji: "🥧", category: "food", country: { ja: "🇲🇴 マカオ・市街地", en: "🇲🇴 Macau" }, item: { ja: "カフェのドリンク＋エッグタルト", en: "Drink + egg tart" }, refPrice: { ja: "約750円", en: "~$9" }, comment: { ja: "観光エリアのカフェはおやつでもやや高め。", en: "Tourist cafe stops sit slightly above Japan." }, jpy: { price: 1050, defaultGuess: 800, min: 300, max: 2200, step: 50 }, usd: { price: 7, defaultGuess: 8, min: 3, max: 16, step: 1 } },
+      { tier: 2, code: "SCL", emoji: "🚇", category: "service", country: { ja: "🇨🇱 チリ・サンティアゴ", en: "🇨🇱 Santiago, Chile" }, item: { ja: "地下鉄の片道運賃", en: "Single metro ride" }, refPrice: { ja: "約200円", en: "~$3" }, comment: { ja: "南米の中ではインフラが整い運賃も比較的手頃。", en: "Clean, reliable transit at a fairly low fare." }, jpy: { price: 150, defaultGuess: 220, min: 50, max: 500, step: 10 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 6, step: 1 } },
+      { tier: 2, code: "EZE", emoji: "🥩", category: "food", country: { ja: "🇦🇷 アルゼンチン・ブエノスアイレス", en: "🇦🇷 Buenos Aires, Argentina" }, item: { ja: "レストランのステーキ 1皿", en: "Steakhouse plate" }, refPrice: { ja: "約2,800円", en: "~$30" }, comment: { ja: "牛肉大国らしく質に対する満足度が高い。", en: "Famous beef culture delivers serious value per plate." }, jpy: { price: 3200, defaultGuess: 2600, min: 800, max: 6500, step: 100 }, usd: { price: 21, defaultGuess: 26, min: 8, max: 45, step: 1 } },
+      { tier: 2, code: "GRU", emoji: "🍱", category: "food", country: { ja: "🇧🇷 ブラジル・サンパウロ", en: "🇧🇷 Sao Paulo, Brazil" }, item: { ja: "ビジネス街の量り売りランチ", en: "Pay-by-weight lunch" }, refPrice: { ja: "約1,000円", en: "~$15" }, comment: { ja: "南米最大の経済都市は平日ランチも高めになりやすい。", en: "Business-district buffets add up faster than expected." }, jpy: { price: 1400, defaultGuess: 1000, min: 400, max: 3000, step: 100 }, usd: { price: 9, defaultGuess: 12, min: 4, max: 22, step: 1 } },
+      { tier: 2, code: "BNE", emoji: "🎬", category: "service", country: { ja: "🇦🇺 オーストラリア・ブリスベン", en: "🇦🇺 Brisbane, Australia" }, item: { ja: "映画館の大人チケット", en: "Adult movie ticket" }, refPrice: { ja: "約2,000円", en: "~$15" }, comment: { ja: "シドニーと同じくサービス・娯楽費は少し強気。", en: "Entertainment runs slightly higher than in Japan." }, jpy: { price: 2400, defaultGuess: 2000, min: 600, max: 4800, step: 100 }, usd: { price: 16, defaultGuess: 15, min: 6, max: 32, step: 1 } },
+
+      // Tier 3: 高額外食・サービス・ホテル・家賃（33問 → ランダム3問出題）
+      { tier: 3, code: "JFK", emoji: "🍥", category: "food", country: { ja: "🇺🇸 アメリカ・ニューヨーク", en: "🇺🇸 New York, USA" }, item: { ja: "ラーメン1杯（税・チップ込）", en: "Ramen (tax + tip)" }, refPrice: { ja: "約1,000円", en: "~$18" }, comment: { ja: "税金＋チップまで合わせると驚きの価格に。", en: "Tax and tip push the total way higher than expected." }, jpy: { price: 3800, defaultGuess: 1000, min: 500, max: 7000, step: 100 }, usd: { price: 25, defaultGuess: 18, min: 5, max: 45, step: 1 } },
+      { tier: 3, code: "SYD", emoji: "💇", category: "service", country: { ja: "🇦🇺 オーストラリア・シドニー", en: "🇦🇺 Sydney, Australia" }, item: { ja: "美容院の男性カット代", en: "Men's haircut" }, refPrice: { ja: "約4,000円", en: "~$35" }, comment: { ja: "人件費が高い国ほどサービス料が跳ね上がる。", en: "High labor costs make personal services pricey." }, jpy: { price: 6500, defaultGuess: 4000, min: 1000, max: 15000, step: 500 }, usd: { price: 43, defaultGuess: 35, min: 10, max: 100, step: 1 } },
+      { tier: 3, code: "SFO", emoji: "🏙️", category: "rent", country: { ja: "🇺🇸 アメリカ・サンフランシスコ", en: "🇺🇸 San Francisco, USA" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "日本感覚で家賃を調べると目玉が飛び出るエリア。", en: "A single studio here easily rivals a luxury home elsewhere." }, jpy: { price: 420000, defaultGuess: 80000, min: 50000, max: 800000, step: 10000 }, usd: { price: 2800, defaultGuess: 1800, min: 500, max: 5500, step: 100 } },
+      { tier: 3, code: "KEF", emoji: "🍲", category: "food", country: { ja: "🇮🇸 アイスランド・レイキャビク", en: "🇮🇸 Reykjavik, Iceland" }, item: { ja: "レストランのラムスープ 1杯", en: "Restaurant lamb soup" }, refPrice: { ja: "約1,200円", en: "~$14" }, comment: { ja: "島国×高賃金の組み合わせでスープ1杯でも堂々の価格。", en: "Island logistics plus high wages lift even humble soup." }, jpy: { price: 3500, defaultGuess: 1800, min: 500, max: 6500, step: 100 }, usd: { price: 23, defaultGuess: 16, min: 5, max: 45, step: 1 } },
+      { tier: 3, code: "CPH", emoji: "🍽️", category: "food", country: { ja: "🇩🇰 デンマーク・コペンハーゲン", en: "🇩🇰 Copenhagen, Denmark" }, item: { ja: "カフェのランチセット", en: "Cafe lunch set" }, refPrice: { ja: "約1,200円", en: "~$16" }, comment: { ja: "北欧の外食は高い消費税と人件費がダイレクトに乗る。", en: "High VAT and wages make dining out a serious budget item." }, jpy: { price: 3300, defaultGuess: 1800, min: 500, max: 6500, step: 100 }, usd: { price: 22, defaultGuess: 16, min: 5, max: 45, step: 1 } },
+      { tier: 3, code: "GVA", emoji: "🧀", category: "food", country: { ja: "🇨🇭 スイス・ジュネーブ", en: "🇨🇭 Geneva, Switzerland" }, item: { ja: "チーズフォンデュ 1人前", en: "Cheese fondue (per person)" }, refPrice: { ja: "約2,500円", en: "~$28" }, comment: { ja: "名物料理をレストランで食べるとお会計に震えることも。", en: "Iconic local dishes come with iconic Swiss bills." }, jpy: { price: 6000, defaultGuess: 3500, min: 1000, max: 12000, step: 500 }, usd: { price: 40, defaultGuess: 28, min: 10, max: 80, step: 1 } },
+      { tier: 3, code: "LAX", emoji: "🚗", category: "service", country: { ja: "🇺🇸 アメリカ・ロサンゼルス", en: "🇺🇸 Los Angeles, USA" }, item: { ja: "空港→市内の配車（Uber等）", en: "Airport-to-city rideshare" }, refPrice: { ja: "約4,500円", en: "~$35" }, comment: { ja: "距離＋チップ＋混雑料金で想像以上に跳ね上がる。", en: "Distance, tip, and surge pricing quickly add up." }, jpy: { price: 9500, defaultGuess: 5000, min: 1500, max: 20000, step: 500 }, usd: { price: 63, defaultGuess: 40, min: 15, max: 130, step: 1 } },
+      { tier: 3, code: "AMS", emoji: "🏨", category: "rent", country: { ja: "🇳🇱 オランダ・アムステルダム", en: "🇳🇱 Amsterdam, Netherlands" }, item: { ja: "中心部の普通ホテル 1泊", en: "Mid-range hotel (1 night)" }, refPrice: { ja: "約15,000円", en: "~$180" }, comment: { ja: "欧州人気都市の宿代は観光シーズン外でも高止まり。", en: "Popular European hubs stay pricey even off-peak." }, jpy: { price: 38000, defaultGuess: 20000, min: 5000, max: 80000, step: 1000 }, usd: { price: 250, defaultGuess: 160, min: 50, max: 500, step: 10 } },
+      { tier: 3, code: "YYZ", emoji: "🏢", category: "rent", country: { ja: "🇨🇦 カナダ・トロント", en: "🇨🇦 Toronto, Canada" }, item: { ja: "都会のワンルーム月家賃", en: "Downtown studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "人口増加と住宅不足でカナダ主要都市も家賃が高騰。", en: "Tight housing supply keeps Canadian rents elevated." }, jpy: { price: 280000, defaultGuess: 120000, min: 50000, max: 550000, step: 10000 }, usd: { price: 1900, defaultGuess: 1400, min: 500, max: 3800, step: 100 } },
+      { tier: 3, code: "DUB", emoji: "🏠", category: "rent", country: { ja: "🇮🇪 アイルランド・ダブリン", en: "🇮🇪 Dublin, Ireland" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "テック企業の欧州拠点が集まり、欧州でも屈指の家賃水準。", en: "Europe's tech hub status drives some of the highest rents." }, jpy: { price: 330000, defaultGuess: 130000, min: 50000, max: 650000, step: 10000 }, usd: { price: 2200, defaultGuess: 1500, min: 500, max: 4500, step: 100 } },
+      { tier: 3, code: "LCY", emoji: "🏢", category: "rent", country: { ja: "🇬🇧 イギリス・ロンドン", en: "🇬🇧 London, UK" }, item: { ja: "都会のワンルーム月家賃", en: "Central studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "家賃の高さは欧州でも常にトップクラス。", en: "London studio rents consistently rank among Europe's highest." }, jpy: { price: 380000, defaultGuess: 160000, min: 60000, max: 720000, step: 10000 }, usd: { price: 2500, defaultGuess: 1800, min: 500, max: 4800, step: 100 } },
+      { tier: 3, code: "NYC", emoji: "🏨", category: "rent", country: { ja: "🇺🇸 アメリカ・ニューヨーク", en: "🇺🇸 New York, USA" }, item: { ja: "マンハッタン普通ホテル 1泊", en: "Manhattan hotel (1 night)" }, refPrice: { ja: "約18,000円", en: "~$200" }, comment: { ja: "税金も乗って、ビジネスホテル感覚では泊まれない。", en: "Even modest rooms command serious nightly rates." }, jpy: { price: 48000, defaultGuess: 25000, min: 10000, max: 95000, step: 1000 }, usd: { price: 320, defaultGuess: 220, min: 80, max: 650, step: 10 } },
+      { tier: 3, code: "BOS", emoji: "🦞", category: "food", country: { ja: "🇺🇸 アメリカ・ボストン", en: "🇺🇸 Boston, USA" }, item: { ja: "ロブスターロール 1個（税・チップ込）", en: "Lobster roll (tax + tip)" }, refPrice: { ja: "約1,800円", en: "~$22" }, comment: { ja: "名物サンドも本場レストランではごちそう価格。", en: "New England's iconic roll comes with a splurge bill." }, jpy: { price: 5400, defaultGuess: 2800, min: 1000, max: 11000, step: 200 }, usd: { price: 36, defaultGuess: 24, min: 10, max: 70, step: 1 } },
+      { tier: 3, code: "OGG", emoji: "🏨", category: "rent", country: { ja: "🇺🇸 アメリカ・ホノルル", en: "🇺🇸 Honolulu, Hawaii" }, item: { ja: "ワイキキ周辺ホテル 1泊", en: "Waikiki hotel (1 night)" }, refPrice: { ja: "約18,000円", en: "~$200" }, comment: { ja: "リゾートフィーと税金も加わる人気エリア。", en: "Resort fees and taxes lift beachfront stays dramatically." }, jpy: { price: 52000, defaultGuess: 28000, min: 10000, max: 100000, step: 1000 }, usd: { price: 350, defaultGuess: 240, min: 80, max: 700, step: 10 } },
+      { tier: 3, code: "SAN", emoji: "💇", category: "service", country: { ja: "🇺🇸 アメリカ・サンディエゴ", en: "🇺🇸 San Diego, USA" }, item: { ja: "美容院の男性カット（チップ込）", en: "Men's haircut (w/ tip)" }, refPrice: { ja: "約4,000円", en: "~$35" }, comment: { ja: "アメリカのヘアカットはチップ込みで見積もろう。", en: "Don't forget the tip when budgeting a US trim." }, jpy: { price: 7500, defaultGuess: 4500, min: 1500, max: 15000, step: 500 }, usd: { price: 50, defaultGuess: 38, min: 15, max: 100, step: 1 } },
+      { tier: 3, code: "BSL", emoji: "💇", category: "service", country: { ja: "🇨🇭 スイス・チューリッヒ", en: "🇨🇭 Zurich, Switzerland" }, item: { ja: "美容院の男性カット代", en: "Men's haircut" }, refPrice: { ja: "約4,000円", en: "~$35" }, comment: { ja: "スイスでは髪を切るだけでも1万円超えが普通。", en: "Even a standard haircut easily crosses $70 in Zurich." }, jpy: { price: 11000, defaultGuess: 5500, min: 2000, max: 22000, step: 500 }, usd: { price: 73, defaultGuess: 48, min: 15, max: 140, step: 1 } },
+      { tier: 3, code: "BRN", emoji: "🏨", category: "rent", country: { ja: "🇨🇭 スイス・ベルン", en: "🇨🇭 Bern, Switzerland" }, item: { ja: "中心部の普通ホテル 1泊", en: "Mid-range hotel (1 night)" }, refPrice: { ja: "約15,000円", en: "~$180" }, comment: { ja: "スイスの宿はシンプルでも安心のハイプライス。", en: "Clean, quiet Swiss hotels still carry hefty rates." }, jpy: { price: 42000, defaultGuess: 22000, min: 10000, max: 85000, step: 1000 }, usd: { price: 280, defaultGuess: 180, min: 80, max: 560, step: 10 } },
+      { tier: 3, code: "ORY", emoji: "🏨", category: "rent", country: { ja: "🇫🇷 フランス・パリ", en: "🇫🇷 Paris, France" }, item: { ja: "中心部の普通ホテル 1泊", en: "Central Paris hotel (1 night)" }, refPrice: { ja: "約15,000円", en: "~$180" }, comment: { ja: "世界有数の観光都市なので小さめ部屋でも高額。", en: "Compact rooms still command major-capital pricing." }, jpy: { price: 36000, defaultGuess: 20000, min: 8000, max: 75000, step: 1000 }, usd: { price: 240, defaultGuess: 170, min: 60, max: 480, step: 10 } },
+      { tier: 3, code: "NCE", emoji: "🍽️", category: "food", country: { ja: "🇫🇷 フランス・ニース", en: "🇫🇷 Nice, France" }, item: { ja: "海沿いレストランのディナー 1人", en: "Seafront dinner (1 person)" }, refPrice: { ja: "約4,000円", en: "~$45" }, comment: { ja: "南仏コート・ダジュールは雰囲気込みのお値段。", en: "Riviera views add noticeable polish to the bill." }, jpy: { price: 8500, defaultGuess: 5000, min: 2000, max: 18000, step: 500 }, usd: { price: 57, defaultGuess: 42, min: 15, max: 120, step: 1 } },
+      { tier: 3, code: "MCM", emoji: "☕", category: "food", country: { ja: "🇲🇨 モナコ・モンテカルロ", en: "🇲🇨 Monte Carlo, Monaco" }, item: { ja: "高級広場カフェのエスプレッソ", en: "Square-side espresso" }, refPrice: { ja: "約450円", en: "~$5" }, comment: { ja: "世界屈指の富豪が集まる広場は1杯の桁が違う。", en: "People-watching on the famous square costs a premium." }, jpy: { price: 1400, defaultGuess: 750, min: 250, max: 3000, step: 50 }, usd: { price: 9, defaultGuess: 6, min: 2, max: 20, step: 1 } },
+      { tier: 3, code: "LUX", emoji: "🏠", category: "rent", country: { ja: "🇱🇺 ルクセンブルク・市街地", en: "🇱🇺 Luxembourg City" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "所得水準が非常に高い小国の不動産事情。", en: "One of the richest nations brings steep city rents." }, jpy: { price: 300000, defaultGuess: 150000, min: 60000, max: 600000, step: 10000 }, usd: { price: 2000, defaultGuess: 1600, min: 500, max: 4000, step: 100 } },
+      { tier: 3, code: "BGO", emoji: "🍣", category: "food", country: { ja: "🇳🇴 ノルウェー・ベルゲン", en: "🇳🇴 Bergen, Norway" }, item: { ja: "魚市場のシーフードプレート", en: "Fish market seafood plate" }, refPrice: { ja: "約2,500円", en: "~$26" }, comment: { ja: "港町で食べる新鮮な海鮮でも北欧価格。", en: "Even beside the fishing harbor, Norway stays pricey." }, jpy: { price: 5200, defaultGuess: 3000, min: 1000, max: 11000, step: 200 }, usd: { price: 35, defaultGuess: 26, min: 10, max: 70, step: 1 } },
+      { tier: 3, code: "GOT", emoji: "🏋️", category: "service", country: { ja: "🇸🇪 スウェーデン・ヨーテボリ", en: "🇸🇪 Gothenburg, Sweden" }, item: { ja: "一般的なジムの月額会費", en: "Monthly gym membership" }, refPrice: { ja: "約7,000円", en: "~$45" }, comment: { ja: "健康意識の高い北欧は施設も料金もしっかりめ。", en: "Quality Nordic gyms sit slightly above Japan's average." }, jpy: { price: 7500, defaultGuess: 6000, min: 2000, max: 16000, step: 500 }, usd: { price: 50, defaultGuess: 45, min: 15, max: 100, step: 1 } },
+      { tier: 3, code: "FRA", emoji: "🚕", category: "service", country: { ja: "🇩🇪 ドイツ・フランクフルト", en: "🇩🇪 Frankfurt, Germany" }, item: { ja: "空港→中央駅のタクシー", en: "Airport-to-city taxi" }, refPrice: { ja: "約4,500円", en: "~$35" }, comment: { ja: "欧州の空港タクシーは電車よりかなり割高。", en: "Taking a cab instead of the train gets costly fast." }, jpy: { price: 7000, defaultGuess: 4500, min: 1500, max: 15000, step: 500 }, usd: { price: 47, defaultGuess: 38, min: 15, max: 95, step: 1 } },
+      { tier: 3, code: "VCE", emoji: "🛶", category: "service", country: { ja: "🇮🇹 イタリア・ベネチア", en: "🇮🇹 Venice, Italy" }, item: { ja: "ゴンドラ貸切（昼・30分目安）", en: "Gondola ride (30 min)" }, refPrice: { ja: "約7,000円", en: "~$65" }, comment: { ja: "公式料金が決まっている世界有数の観光体験。", en: "Fixed official fares make this a memorable splurge." }, jpy: { price: 15000, defaultGuess: 8000, min: 2000, max: 30000, step: 500 }, usd: { price: 100, defaultGuess: 65, min: 20, max: 200, step: 5 } },
+      { tier: 3, code: "SIN2", emoji: "🏠", category: "rent", country: { ja: "🇸🇬 シンガポール・中心部", en: "🇸🇬 Singapore" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "屋台は安いのに家賃は世界トップクラスの二極化都市。", en: "Cheap hawker lunches contrast sharply with brutal rents." }, jpy: { price: 360000, defaultGuess: 150000, min: 60000, max: 700000, step: 10000 }, usd: { price: 2400, defaultGuess: 1700, min: 500, max: 4800, step: 100 } },
+      { tier: 3, code: "SIN3", emoji: "🍹", category: "food", country: { ja: "🇸🇬 シンガポール・マリーナ地区", en: "🇸🇬 Marina Bay, Singapore" }, item: { ja: "高層バーのカクテル 1杯", en: "Rooftop bar cocktail" }, refPrice: { ja: "約1,800円", en: "~$18" }, comment: { ja: "お酒への税金が高いので夜景代込みで強気に。", en: "High alcohol taxes plus skyline views mean steep tabs." }, jpy: { price: 4200, defaultGuess: 2500, min: 800, max: 8500, step: 100 }, usd: { price: 28, defaultGuess: 20, min: 8, max: 56, step: 1 } },
+      { tier: 3, code: "HKG2", emoji: "🏠", category: "rent", country: { ja: "🇭🇰 香港・市街地", en: "🇭🇰 Hong Kong" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "コンパクトな間取りでも家賃水準は驚異的。", en: "Even tiny flats carry sky-high monthly rents." }, jpy: { price: 290000, defaultGuess: 140000, min: 60000, max: 600000, step: 10000 }, usd: { price: 1950, defaultGuess: 1600, min: 500, max: 4000, step: 100 } },
+      { tier: 3, code: "DXB2", emoji: "🏨", category: "rent", country: { ja: "🇦🇪 UAE・ドバイ", en: "🇦🇪 Dubai, UAE" }, item: { ja: "市街地の4つ星ホテル 1泊", en: "4-star city hotel (1 night)" }, refPrice: { ja: "約18,000円", en: "~$190" }, comment: { ja: "季節変動は大きいが人気時期はかなり高騰。", en: "Winter high season drives luxury-tier nightly rates." }, jpy: { price: 32000, defaultGuess: 22000, min: 8000, max: 70000, step: 1000 }, usd: { price: 210, defaultGuess: 180, min: 60, max: 450, step: 10 } },
+      { tier: 3, code: "PER", emoji: "🚗", category: "service", country: { ja: "🇦🇺 オーストラリア・パース", en: "🇦🇺 Perth, Australia" }, item: { ja: "空港→市内のタクシー", en: "Airport-to-city taxi" }, refPrice: { ja: "約4,500円", en: "~$35" }, comment: { ja: "広大な豪州は長距離移動の車代も大きめ。", en: "Sprawling distances push cab rides up quickly." }, jpy: { price: 5500, defaultGuess: 4200, min: 1500, max: 12000, step: 500 }, usd: { price: 37, defaultGuess: 32, min: 12, max: 80, step: 1 } },
+      { tier: 3, code: "ZQN", emoji: "🏨", category: "rent", country: { ja: "🇳🇿 ニュージーランド・クイーンズタウン", en: "🇳🇿 Queenstown, New Zealand" }, item: { ja: "湖畔エリアの普通ホテル 1泊", en: "Lake-town hotel (1 night)" }, refPrice: { ja: "約15,000円", en: "~$180" }, comment: { ja: "世界有数の絶景リゾートは宿の争奪戦。", en: "Year-round mountain tourism keeps rooms expensive." }, jpy: { price: 31000, defaultGuess: 20000, min: 8000, max: 65000, step: 1000 }, usd: { price: 210, defaultGuess: 165, min: 60, max: 440, step: 10 } },
+      { tier: 3, code: "BKK2", emoji: "🍹", category: "food", country: { ja: "🇹🇭 タイ・バンコク", en: "🇹🇭 Bangkok, Thailand" }, item: { ja: "高級ルーフトップバーのカクテル", en: "Luxury rooftop cocktail" }, refPrice: { ja: "約1,800円", en: "~$18" }, comment: { ja: "水は50円なのに高層バーでは東京超えのギャップ。", en: "50-yen water, 2,600-yen cocktails—classic contrast." }, jpy: { price: 2600, defaultGuess: 1400, min: 500, max: 5500, step: 100 }, usd: { price: 17, defaultGuess: 14, min: 5, max: 36, step: 1 } },
+      { tier: 3, code: "TPE2", emoji: "🏨", category: "rent", country: { ja: "🇹🇼 台湾・台北", en: "🇹🇼 Taipei, Taiwan" }, item: { ja: "中心部の普通ビジネスホテル 1泊", en: "Central city hotel (1 night)" }, refPrice: { ja: "約12,000円", en: "~$130" }, comment: { ja: "屋台は安くても宿泊費は近年しっかり上昇中。", en: "Street food stays cheap while hotels keep climbing." }, jpy: { price: 16000, defaultGuess: 11000, min: 4000, max: 34000, step: 1000 }, usd: { price: 107, defaultGuess: 90, min: 30, max: 220, step: 5 } }
     ];
 
-    let audioCtx = null, sfxEnabled = true;
+    function shuffleList(arr) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function pickRunQuestions() {
+      return [
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 1)).slice(0, 3),
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 2)).slice(0, 4),
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 3)).slice(0, 3)
+      ];
+    }
+
+    let QUESTIONS = pickRunQuestions();
+
+    let audioCtx = null, sfxEnabled = true, bgmStarted = false;
+    const bgmAudio = document.getElementById("bgm-audio");
+    if (bgmAudio) bgmAudio.volume = 0.28;
+
+    function startBgm() {
+      if (!sfxEnabled || !bgmAudio) return;
+      bgmStarted = true;
+      const p = bgmAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+    function stopBgm() {
+      if (!bgmAudio) return;
+      bgmAudio.pause();
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopBgm();
+      else if (sfxEnabled && bgmStarted) startBgm();
+    });
+
     function initAudio() {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
@@ -638,6 +1326,7 @@ ${cause}
     const titleScreen = document.getElementById("title-screen");
     const playScreen = document.getElementById("play-screen");
     const resultScreen = document.getElementById("result-screen");
+    const backTitleBtn = document.getElementById("back-title-btn");
     const langToggle = document.getElementById("lang-toggle");
     const sfxToggle = document.getElementById("sfx-toggle");
 
@@ -679,23 +1368,48 @@ ${cause}
     const formatNum = (n) => Number(n).toLocaleString("en-US");
     const formatMoney = (n, targetLang = lang) => `${I18N[targetLang].symbol}${formatNum(n)}`;
 
+    const WAIT_DANCES = ["dance-front", "dance-butt", "dance-bounce", "dance-groove"];
+    const ALL_POSES = ["pose-thinking", "pose-correct", "pose-close", "pose-wrong", "pose-bored", ...WAIT_DANCES.map(d => `pose-${d}`)];
+    let lastDancePose = "";
+    let danceTimer = null;
+
     function setMascotPose(el, pose) {
-      el.classList.remove("pose-thinking", "pose-correct", "pose-close", "pose-wrong", "pose-bored");
+      el.classList.remove(...ALL_POSES);
       void el.offsetWidth;
       el.classList.add(`pose-${pose}`);
     }
 
-    function resetBoredTimer() {
+    function pickNextWaitDance() {
+      const candidates = WAIT_DANCES.filter(p => p !== lastDancePose);
+      const next = candidates[Math.floor(Math.random() * candidates.length)];
+      lastDancePose = next;
+      return next;
+    }
+
+    function stopWaitDance() {
       clearTimeout(boredTimer);
+      clearInterval(danceTimer);
+      danceTimer = null;
+    }
+
+    function startWaitDance() {
+      stopWaitDance();
       if (isFeedbackMode || !playScreen.classList.contains("active")) return;
-      setMascotPose(playMascot, "thinking");
+      setMascotPose(playMascot, pickNextWaitDance());
       mascotCaption.textContent = I18N[lang].thinking;
-      boredTimer = setTimeout(() => {
-        if (!isFeedbackMode && playScreen.classList.contains("active")) {
-          setMascotPose(playMascot, "bored");
-          mascotCaption.textContent = I18N[lang].bored;
+      danceTimer = setInterval(() => {
+        if (isFeedbackMode || !playScreen.classList.contains("active")) {
+          stopWaitDance();
+          return;
         }
-      }, IDLE_BORED_MS);
+        setMascotPose(playMascot, pickNextWaitDance());
+      }, 3400);
+    }
+
+    function resetBoredTimer() {
+      if (isFeedbackMode || !playScreen.classList.contains("active")) return;
+      if (!danceTimer) startWaitDance();
+      mascotCaption.textContent = I18N[lang].thinking;
     }
 
     function configureSliderForLang(q, convertFromPrevLang) {
@@ -718,24 +1432,78 @@ ${cause}
       return newVal;
     }
 
+    function updateSfxButton() {
+      const t = I18N[lang];
+      sfxToggle.textContent = sfxEnabled ? t.soundOn : t.soundOff;
+      sfxToggle.setAttribute("aria-pressed", String(sfxEnabled));
+      sfxToggle.classList.toggle("muted", !sfxEnabled);
+    }
+
     function applyLanguage(convertSlider = false) {
       const t = I18N[lang];
       document.documentElement.lang = lang;
+      document.title = t.docTitle;
       langToggle.textContent = t.toggleLabel;
+      langToggle.setAttribute("aria-label", t.ariaLang);
+      backTitleBtn.textContent = t.backBtn;
+      backTitleBtn.setAttribute("aria-label", t.ariaBack);
+      sfxToggle.setAttribute("aria-label", t.ariaSfx);
+      minusBtn.setAttribute("aria-label", t.ariaMinus);
+      plusBtn.setAttribute("aria-label", t.ariaPlus);
+      priceSlider.setAttribute("aria-label", t.ariaSlider);
+      updateSfxButton();
+      document.getElementById("rail-eyebrow").textContent = t.eyebrow;
+      document.getElementById("rail-jp").textContent = t.heroSub;
+      document.getElementById("rail-desc").innerHTML = t.railDesc;
+      document.getElementById("rail-spec1-l").textContent = t.railSpec1L;
+      document.getElementById("rail-spec1-v").textContent = t.railSpec1V;
+      document.getElementById("rail-spec2-l").textContent = t.railSpec2L;
+      document.getElementById("rail-spec2-v").textContent = t.railSpec2V;
+      document.getElementById("rail-spec3-l").textContent = t.railSpec3L;
+      document.getElementById("rail-spec3-v").textContent = t.railSpec3V;
+      document.getElementById("rail-spec4-l").textContent = t.railSpec4L;
+      document.getElementById("rail-spec4-v").textContent = t.railSpec4V;
+      document.getElementById("rail-nav-howto").textContent = t.railNavHowto;
+      document.getElementById("rail-nav-prices").textContent = t.railNavPrices;
+      document.getElementById("rail-nav-contact").textContent = t.railNavContact;
+      document.getElementById("rail-nav-privacy").textContent = t.railNavPrivacy;
+      document.getElementById("rail-nav-terms").textContent = t.railNavTerms;
+      document.getElementById("loc-heading").textContent = t.locHeading;
+      document.getElementById("eyebrow-text").textContent = t.eyebrow;
       document.getElementById("hero-sub").textContent = t.heroSub;
       document.getElementById("hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("spec-pool-label").textContent = t.specPool;
+      document.getElementById("spec-dmg-label").textContent = t.specDmg;
+      document.getElementById("spec-heal-label").textContent = t.specHeal;
       document.getElementById("start-label").textContent = t.startBtn;
       document.getElementById("title-meta").textContent = t.titleMeta;
+      document.getElementById("hud-stage").innerHTML = t.stageLabel(currentIndex + 1);
+      document.getElementById("actual-caption").textContent = t.actualCaption;
+      document.getElementById("guess-hint").textContent = t.guessHint;
+      document.getElementById("res-guess-label").textContent = t.resGuessLabel;
+      document.getElementById("res-answer-label").textContent = t.resAnswerLabel;
+      document.getElementById("retry-btn").textContent = t.retryBtn;
       refLabel.textContent = t.refLabel;
       guessCaption.textContent = t.guessCaption;
       guessSymbol.textContent = t.symbol;
       fbSymbol.textContent = t.symbol;
       document.getElementById("share-btn").textContent = t.shareBtn;
+      document.getElementById("share-line-btn").textContent = t.shareLineBtn;
+      document.getElementById("share-ig-btn").textContent = t.shareIgBtn;
+      document.getElementById("copy-btn").textContent = t.copyBtn;
+      document.getElementById("nav-howto").textContent = t.navHowto;
+      document.getElementById("nav-prices").textContent = t.navPrices;
+      document.getElementById("nav-contact").textContent = t.navContact;
+      document.getElementById("nav-privacy").textContent = t.navPrivacy;
+      document.getElementById("nav-terms").textContent = t.navTerms;
+      document.getElementById("result-guide-link").textContent = t.resultGuideLink;
+      updateHpUI();
 
       const q = QUESTIONS[currentIndex];
       if (q) {
         const c = q[getCurrencyKey()];
         countryBadge.textContent = q.country[lang];
+        locCode.textContent = q.category === "rent" ? t.catRent : (q.category === "service" ? t.catService : t.catFood);
         itemName.textContent = q.item[lang];
         japanHint.textContent = q.refPrice[lang];
         fbComment.textContent = q.comment[lang];
@@ -743,6 +1511,9 @@ ${cause}
         if (convertSlider) lastGuess = configureSliderForLang(q, true);
       }
       if (isFeedbackMode) {
+        const isNearPin = lastErrorRate <= NEAR_PIN_THRESHOLD;
+        const dmg = Math.min(MAX_DAMAGE_PER_QUESTION, Math.round(lastErrorRate * DAMAGE_MULTIPLIER));
+        fbPill.textContent = isNearPin ? t.fbHeal(lastErrorRate, NEAR_PIN_HEAL) : t.fbDmg(lastErrorRate, dmg);
         fbPraise.textContent = t.roundPraise(lastErrorRate);
         submitLabel.textContent = hp <= 0 ? t.submitDeath : (currentIndex === QUESTIONS.length - 1 ? t.submitResult : t.submitNext);
       } else {
@@ -755,14 +1526,20 @@ ${cause}
     langToggle.addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; playTick(); applyLanguage(true); });
     sfxToggle.addEventListener("click", () => {
       sfxEnabled = !sfxEnabled;
-      sfxToggle.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
-      sfxToggle.classList.toggle("muted", !sfxEnabled);
-      if (sfxEnabled) playTick();
+      updateSfxButton();
+      if (sfxEnabled) { playTick(); startBgm(); }
+      else stopBgm();
+    });
+    backTitleBtn.addEventListener("click", () => {
+      stopWaitDance();
+      playTick();
+      showScreen(titleScreen);
     });
 
     function showScreen(screen) {
       [titleScreen, playScreen, resultScreen].forEach(s => s.classList.remove("active"));
       screen.classList.add("active");
+      backTitleBtn.classList.toggle("visible", screen !== titleScreen);
     }
 
     function updateSliderFill() {
@@ -772,12 +1549,12 @@ ${cause}
 
     function updateHpUI() {
       const clamped = Math.max(0, Math.min(MAX_HP, hp));
-      hpText.innerHTML = `${clamped}<span>HP</span>`;
+      hpText.innerHTML = `<span>${I18N[lang].hpPrefix}</span>${clamped}`;
       hpFill.style.width = `${clamped}%`;
       hpTrail.style.width = `${clamped}%`;
-      if (clamped > 50) { hpFill.style.backgroundColor = "var(--accent-lime)"; hpText.style.color = "var(--accent-lime)"; }
-      else if (clamped > 25) { hpFill.style.backgroundColor = "#facc15"; hpText.style.color = "#facc15"; }
-      else { hpFill.style.backgroundColor = "var(--accent-red)"; hpText.style.color = "var(--accent-red)"; }
+      if (clamped > 50) { hpFill.style.backgroundColor = "var(--green)"; hpText.style.color = "var(--green)"; }
+      else if (clamped > 25) { hpFill.style.backgroundColor = "var(--amber)"; hpText.style.color = "var(--amber)"; }
+      else { hpFill.style.backgroundColor = "var(--red)"; hpText.style.color = "var(--red)"; }
     }
 
     function triggerDamageFX() {
@@ -789,9 +1566,9 @@ ${cause}
     function loadQuestion(index) {
       const q = QUESTIONS[index];
       isFeedbackMode = false;
-      stageNum.textContent = String(index + 1).padStart(2, "0");
+      document.getElementById("hud-stage").innerHTML = I18N[lang].stageLabel(index + 1);
       countryBadge.textContent = q.country[lang];
-      locCode.textContent = q.code;
+      locCode.textContent = q.category === "rent" ? I18N[lang].catRent : (q.category === "service" ? I18N[lang].catService : I18N[lang].catFood);
       itemEmoji.textContent = q.emoji;
       itemName.textContent = q.item[lang];
       japanHint.textContent = q.refPrice[lang];
@@ -801,7 +1578,7 @@ ${cause}
       priceSlider.disabled = false; minusBtn.disabled = false; plusBtn.disabled = false;
       submitLabel.textContent = I18N[lang].submitLock;
       submitBtn.classList.remove("next-mode", "danger-mode");
-      resetBoredTimer();
+      startWaitDance();
     }
 
     function getDeathCause(q, guess) {
@@ -827,14 +1604,14 @@ ${cause}
         card.classList.add("clear-card");
         status.textContent = t.statusClear; score.textContent = "10 / 10";
         setMascotPose(posterMascot, "correct");
-        kLabel.textContent = `REMAINING HP: ${hp}`; kName.textContent = t.killerClearTitle;
+        kLabel.textContent = t.remainingHpLabel(hp); kName.textContent = t.killerClearTitle;
         cause.textContent = t.killerClearDesc; praise.textContent = t.resultPraise(10, true);
         data.style.display = "none"; tag.textContent = t.tagClear;
         lastShareText = t.shareClear(hp);
       } else {
         const death = getDeathCause(q, guess);
         card.classList.remove("clear-card");
-        status.textContent = t.statusDead; score.textContent = `${String(currentIndex).padStart(2, "0")} / 10`;
+        status.textContent = t.statusDead; score.textContent = `${currentIndex} / 10`;
         setMascotPose(posterMascot, "wrong");
         kLabel.textContent = t.fatalLabel; kName.textContent = `${q.country[lang]}・${q.item[lang]}`;
         cause.textContent = death.text; praise.textContent = t.resultPraise(currentIndex, false);
@@ -847,7 +1624,7 @@ ${cause}
     }
 
     function showResult(isClear, q, guess) {
-      clearTimeout(boredTimer);
+      stopWaitDance();
       lastIsClear = isClear; lastGuess = guess;
       renderResultText(isClear, q, guess);
       showScreen(resultScreen);
@@ -855,6 +1632,8 @@ ${cause}
 
     function startGame() {
       playLockIn();
+      startBgm();
+      QUESTIONS = pickRunQuestions();
       currentIndex = 0; hp = MAX_HP;
       updateHpUI();
       showScreen(playScreen);
@@ -878,7 +1657,7 @@ ${cause}
       const t = I18N[lang], q = QUESTIONS[currentIndex], c = q[getCurrencyKey()], guess = Number(priceSlider.value);
 
       if (!isFeedbackMode) {
-        clearTimeout(boredTimer);
+        stopWaitDance();
         lastGuess = guess;
         lastErrorRate = Math.floor((Math.abs(guess - c.price) / c.price) * 100);
         const isNearPin = lastErrorRate <= NEAR_PIN_THRESHOLD;
@@ -896,13 +1675,13 @@ ${cause}
 
         if (isNearPin) {
           hp = Math.min(MAX_HP, hp + NEAR_PIN_HEAL);
-          fbPill.textContent = `NEAR PIN (${lastErrorRate}%) / +${NEAR_PIN_HEAL} HP`;
+          fbPill.textContent = t.fbHeal(lastErrorRate, NEAR_PIN_HEAL);
           fbPill.className = "fb-pill heal";
           setMascotPose(fbMascot, "correct");
           playHeal();
         } else {
           hp = Math.max(0, hp - damage);
-          fbPill.textContent = `ERROR ${lastErrorRate}% / -${damage} HP`;
+          fbPill.textContent = t.fbDmg(lastErrorRate, damage);
           fbPill.className = "fb-pill dmg";
           setMascotPose(fbMascot, isClose ? "close" : "wrong");
           triggerDamageFX();
@@ -924,9 +1703,230 @@ ${cause}
       }
     });
 
+    let toastTimer = null;
+    function showShareToast(msg) {
+      const el = document.getElementById("share-toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+      const chars = Array.from(text || "");
+      let line = "", lineIdx = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y + lineIdx * lineHeight);
+          line = chars[i];
+          lineIdx++;
+          if (lineIdx >= maxLines) return y + lineIdx * lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y + lineIdx * lineHeight);
+        lineIdx++;
+      }
+      return y + lineIdx * lineHeight;
+    }
+
+    async function createResultPosterBlob() {
+      const W = 720, H = 900;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // Paper background
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+
+      // Top accent bar
+      ctx.fillStyle = lastIsClear ? "#14533c" : "#b93829";
+      ctx.fillRect(20, 20, W - 40, 14);
+
+      const statusTxt = document.getElementById("poster-status").textContent;
+      const scoreTxt = document.getElementById("poster-score").textContent;
+      const kLabelTxt = document.getElementById("poster-killer-label").textContent;
+      const kNameTxt = document.getElementById("poster-killer-name").textContent;
+      const causeTxt = document.getElementById("poster-cause").textContent;
+      const praiseTxt = document.getElementById("poster-praise").textContent;
+      const tagTxt = document.getElementById("poster-tag").textContent;
+
+      // Status stamp
+      ctx.save();
+      ctx.translate(58, 92);
+      ctx.rotate(-0.03);
+      ctx.font = "700 22px 'Noto Sans JP', sans-serif";
+      const sw = ctx.measureText(statusTxt).width + 28;
+      ctx.fillStyle = lastIsClear ? "#e4efe9" : "#f9e8e5";
+      ctx.fillRect(0, -28, sw, 40);
+      ctx.strokeStyle = lastIsClear ? "#14533c" : "#b93829";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(0, -28, sw, 40);
+      ctx.fillStyle = lastIsClear ? "#14533c" : "#b93829";
+      ctx.fillText(statusTxt, 14, 0);
+      ctx.restore();
+
+      // Score
+      ctx.fillStyle = "#1c1917";
+      ctx.font = "800 84px Georgia, serif";
+      ctx.fillText(scoreTxt, 56, 202);
+
+      // Try drawing mascot illustration (safe on https; skips quietly if tainted under file://)
+      try {
+        const img = new Image();
+        img.src = lastIsClear ? "images/monkey_wait_bounce.jpg" : "images/monkey_wait_groove.jpg";
+        await new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
+        if (img.naturalWidth > 0) {
+          ctx.drawImage(img, W - 216, 62, 156, 156);
+        }
+      } catch (_) {}
+
+      // Divider
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(56, 240); ctx.lineTo(W - 56, 240); ctx.stroke();
+
+      // Killer / Clear title
+      ctx.fillStyle = "#5f5953";
+      ctx.font = "700 20px 'Noto Sans JP', sans-serif";
+      ctx.fillText(kLabelTxt, 56, 294);
+      ctx.fillStyle = "#1c1917";
+      ctx.font = "900 32px 'Noto Sans JP', sans-serif";
+      let nextY = wrapCanvasText(ctx, kNameTxt, 56, 338, W - 112, 42, 2);
+
+      // Cause box
+      const boxY = Math.max(400, nextY + 18);
+      ctx.fillStyle = "#ede7db";
+      ctx.fillRect(56, boxY, W - 112, 128);
+      ctx.fillStyle = lastIsClear ? "#14533c" : "#b93829";
+      ctx.fillRect(56, boxY, 8, 128);
+      ctx.fillStyle = "#1c1917";
+      ctx.font = "700 28px 'Noto Sans JP', sans-serif";
+      wrapCanvasText(ctx, causeTxt, 82, boxY + 48, W - 156, 40, 3);
+
+      // Praise box
+      const pY = boxY + 150;
+      ctx.fillStyle = "#e4efe9";
+      ctx.fillRect(56, pY, W - 112, 86);
+      ctx.fillStyle = "#14533c";
+      ctx.font = "700 24px 'Noto Sans JP', sans-serif";
+      wrapCanvasText(ctx, praiseTxt, 78, pY + 38, W - 156, 34, 2);
+
+      // Guess vs Actual
+      if (!lastIsClear) {
+        const dY = pY + 108;
+        const halfW = (W - 130) / 2;
+        [[document.getElementById("res-guess-label").textContent, document.getElementById("res-guess").textContent, 56],
+         [document.getElementById("res-answer-label").textContent, document.getElementById("res-answer").textContent, 56 + halfW + 18]
+        ].forEach(([lbl, val, x]) => {
+          ctx.fillStyle = "#f6f2ea";
+          ctx.fillRect(x, dY, halfW, 92);
+          ctx.strokeStyle = "#b9ae9a";
+          ctx.lineWidth = 2;
+          ctx.strokeRect(x, dY, halfW, 92);
+          ctx.fillStyle = "#5f5953";
+          ctx.font = "700 18px 'Noto Sans JP', sans-serif";
+          ctx.fillText(lbl, x + 18, dY + 32);
+          ctx.fillStyle = "#1c1917";
+          ctx.font = "700 32px monospace";
+          ctx.fillText(val, x + 18, dY + 72);
+        });
+      }
+
+      // Footer
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "#b9ae9a";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(56, H - 96); ctx.lineTo(W - 56, H - 96); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#44403c";
+      ctx.font = "700 22px 'Noto Sans JP', sans-serif";
+      ctx.fillText(tagTxt, 56, H - 52);
+      ctx.textAlign = "right";
+      ctx.fillText("HOW MUCH, WORLD?", W - 56, H - 52);
+      ctx.textAlign = "left";
+
+      try {
+        return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      } catch (_) {
+        return null;
+      }
+    }
+
     document.getElementById("share-btn").addEventListener("click", () => {
       playLockIn();
       window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(GAME_URL)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("share-line-btn").addEventListener("click", () => {
+      playLockIn();
+      const lineText = `${lastShareText}\n${GAME_URL}`;
+      window.open(`https://line.me/R/share?text=${encodeURIComponent(lineText)}`, "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      playLockIn();
+      const fullText = `${lastShareText}\n${GAME_URL}`;
+      await copyTextSafe(fullText);
+      showShareToast(I18N[lang].toastCopied);
+    });
+
+    document.getElementById("share-ig-btn").addEventListener("click", async () => {
+      playLockIn();
+      const t = I18N[lang];
+      const fullText = `${lastShareText}\n${GAME_URL}`;
+      await copyTextSafe(fullText);
+      const blob = await createResultPosterBlob();
+      if (blob) {
+        const file = new File([blob], "how-much-world-result.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], title: "HOW MUCH, WORLD?", text: fullText });
+            return;
+          } catch (e) {
+            if (e && e.name === "AbortError") return;
+          }
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "how-much-world-result.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        showShareToast(t.toastIgSaved);
+      } else {
+        showShareToast(t.toastIgCopyOnly);
+      }
     });
 
     applyLanguage(false);
