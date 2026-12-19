@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>HOW MUCH, WORLD? — 世界の物価サバイバル</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700;800&family=Noto+Sans+JP:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+
+  <!-- OGP -->
+  <meta property="og:title" content="HOW MUCH, WORLD?｜世界の物価サバイバル" />
+  <meta property="og:description" content="誤差がそのままダメージになる、世界各国の物価サバイバル。あなたの金銭感覚は生き残れるか。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://example.com/how-much-world/" />
+  <meta property="og:image" content="https://example.com/how-much-world/images/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <style>
+    :root {
+      --bg-base: #070709;
+      --bg-panel: rgba(20, 20, 25, 0.72);
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --text-primary: #f4f4f5;
+      --text-muted: #8e8e98;
+      --accent-lime: #ccff00;
+      --accent-lime-dim: rgba(204, 255, 0, 0.14);
+      --accent-red: #ff3355;
+      --accent-red-dim: rgba(255, 51, 85, 0.16);
+      --font-display: "Space Grotesk", "Noto Sans JP", sans-serif;
+      --font-mono: "JetBrains Mono", "Space Grotesk", monospace;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100dvh;
+      overflow: hidden;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(204, 255, 0, 0.08), transparent 45%),
+        radial-gradient(circle at 80% 100%, rgba(255, 51, 85, 0.06), transparent 40%);
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 440px;
+      height: 100dvh;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border-left: 1px solid rgba(255, 255, 255, 0.05);
+      border-right: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .top-controls {
+      position: absolute;
+      top: 12px;
+      right: 16px;
+      z-index: 60;
+      display: flex;
+      gap: 6px;
+    }
+    .pill-btn {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-lime);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .pill-btn.muted { color: var(--text-muted); }
+
+    .mascot-box {
+      width: 104px;
+      height: 104px;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 255, 255, 0.16);
+      background-color: #fbf3ec;
+      background-image: url("images/monkey_sheet.jpg");
+      background-repeat: no-repeat;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      flex-shrink: 0;
+      transition: transform 0.2s ease;
+    }
+    .mascot-box.hero-mascot {
+      width: 132px;
+      height: 132px;
+      margin: 0 auto 6px;
+    }
+    .pose-thinking { background-size: 320% 210%; background-position: 6% 20%; animation: breathe 2.4s ease-in-out infinite; }
+    .pose-correct  { background-size: 320% 210%; background-position: 50% 20%; animation: clapBounce 0.45s ease-in-out infinite; }
+    .pose-close    { background-size: 320% 210%; background-position: 94% 20%; animation: sway 1.2s ease-in-out infinite; }
+    .pose-wrong    { background-size: 320% 210%; background-position: 22% 96%; animation: buzzShake 0.22s linear 4; }
+    .pose-bored    { background-size: 320% 210%; background-position: 79% 96%; animation: scratchWiggle 0.9s ease-in-out infinite; }
+
+    @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes clapBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-6px) scale(1.04); } }
+    @keyframes sway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+    @keyframes buzzShake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+    @keyframes scratchWiggle { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2px); } }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .shake { animation: shake 0.35s cubic-bezier(0.36, 0.07, 0.19, 0.97) both; }
+
+    @keyframes popIn {
+      0% { transform: scale(0.42); opacity: 0; }
+      55% { transform: scale(1.12); opacity: 1; }
+      78% { transform: scale(0.96); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .pop-in { animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .damage-flash {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle, rgba(255, 51, 85, 0.35), rgba(255, 51, 85, 0.05));
+      opacity: 0;
+      pointer-events: none;
+      z-index: 50;
+      transition: opacity 0.25s ease;
+    }
+    .damage-flash.show { opacity: 1; }
+
+    .screen { display: none; width: 100%; height: 100%; flex-direction: column; position: relative; z-index: 2; }
+    .screen.active { display: flex; }
+
+    #title-screen { justify-content: space-between; padding: 44px 26px 28px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.14em; color: var(--accent-lime); }
+    .eyebrow-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-lime); box-shadow: 0 0 10px var(--accent-lime); }
+    .hero-block { margin: auto 0; display: flex; flex-direction: column; gap: 14px; text-align: center; }
+    .hero-title { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; line-height: 0.98; letter-spacing: -0.04em; color: #fff; }
+    .hero-title span { display: block; color: var(--accent-lime); }
+    .hero-jp { font-size: 1rem; font-weight: 900; letter-spacing: 0.08em; }
+    .hero-desc { font-size: 0.85rem; color: var(--text-muted); line-height: 1.65; margin: 0 auto; max-width: 310px; }
+    .spec-grid { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); padding: 12px 0; gap: 10px; }
+    .spec-item small { display: block; font-family: var(--font-mono); font-size: 0.6rem; color: var(--text-muted); letter-spacing: 0.08em; margin-bottom: 3px; }
+    .spec-item strong { font-family: var(--font-mono); font-size: 0.88rem; }
+    .title-footer { display: flex; flex-direction: column; gap: 10px; }
+
+    .btn-editorial {
+      width: 100%;
+      padding: 16px 20px;
+      border-radius: 14px;
+      border: none;
+      background: var(--accent-lime);
+      color: #070709;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 0 28px rgba(204, 255, 0, 0.22);
+    }
+    .btn-editorial:active { transform: scale(0.985); }
+    .btn-editorial.next-mode { background: #f4f4f5; box-shadow: 0 0 20px rgba(255, 255, 255, 0.12); }
+    .btn-editorial.danger-mode { background: var(--accent-red); color: #fff; box-shadow: 0 0 24px rgba(255, 51, 85, 0.3); }
+    .tiny-meta { font-family: var(--font-mono); font-size: 0.62rem; color: #52525b; text-align: center; }
+
+    .zone-top { flex: 1.8; padding: 44px 20px 4px; display: flex; flex-direction: column; justify-content: center; gap: 8px; }
+    .hud-row { display: flex; justify-content: space-between; align-items: flex-end; }
+    .hud-stage { font-family: var(--font-mono); font-size: 0.76rem; color: var(--text-muted); letter-spacing: 0.1em; }
+    .hud-stage strong { color: var(--text-primary); font-size: 1rem; }
+    .hud-hp { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 800; color: var(--accent-lime); line-height: 1; }
+    .hud-hp span { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; margin-left: 3px; }
+    .hp-track { width: 100%; height: 6px; background: rgba(255, 255, 255, 0.1); border-radius: 999px; overflow: hidden; position: relative; }
+    .hp-trail { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--accent-red); transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.16s; }
+    .hp-fill { position: absolute; inset: 0 auto 0 0; width: 100%; background: var(--accent-lime); box-shadow: 0 0 12px var(--accent-lime); transition: width 0.2s ease-out, background-color 0.25s ease; }
+
+    .zone-mid { flex: 4.4; padding: 6px 20px; display: flex; align-items: center; }
+    .ticket-card {
+      width: 100%;
+      height: 100%;
+      background: var(--bg-panel);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+    .ticket-top { display: flex; justify-content: space-between; align-items: center; }
+    .loc-chip { font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; color: #fff; background: rgba(255, 255, 255, 0.08); border: 1px solid var(--border-subtle); padding: 4px 10px; border-radius: 999px; }
+    .loc-code { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.14em; }
+
+    .ticket-center { display: flex; align-items: center; gap: 14px; margin: auto 0; }
+    .item-info { flex: 1; text-align: left; display: flex; flex-direction: column; gap: 6px; }
+    .item-emoji { font-size: 1.9rem; line-height: 1; }
+    .item-title { font-size: 1.12rem; font-weight: 900; line-height: 1.3; }
+    .mascot-caption { font-size: 0.7rem; color: var(--accent-lime); font-weight: 700; min-height: 1em; }
+
+    .ticket-bottom { display: flex; justify-content: space-between; align-items: center; border-top: 1px dashed var(--border-subtle); padding-top: 10px; }
+    .ref-label { font-family: var(--font-mono); font-size: 0.66rem; color: var(--text-muted); letter-spacing: 0.06em; }
+    .ref-price { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 700; }
+
+    .feedback-overlay {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 6px;
+      width: 100%;
+      height: 100%;
+    }
+    .fb-row { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; }
+    .fb-pill { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 800; padding: 4px 12px; border-radius: 999px; letter-spacing: 0.05em; }
+    .fb-pill.dmg { color: var(--accent-red); background: var(--accent-red-dim); border: 1px solid rgba(255, 51, 85, 0.45); }
+    .fb-pill.heal { color: var(--accent-lime); background: var(--accent-lime-dim); border: 1px solid rgba(204, 255, 0, 0.45); }
+    .actual-hero { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .actual-caption { font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700; letter-spacing: 0.14em; color: var(--text-muted); }
+    .actual-big { font-family: var(--font-mono); font-size: 2.5rem; font-weight: 800; color: var(--accent-lime); line-height: 1; letter-spacing: -0.04em; text-shadow: 0 0 24px rgba(204, 255, 0, 0.35); }
+    .actual-big span { font-size: 1.25rem; margin-right: 2px; }
+    .fb-praise { font-size: 0.78rem; font-weight: 700; color: var(--accent-lime); line-height: 1.3; }
+    .fb-note { font-size: 0.74rem; color: #a1a1aa; line-height: 1.4; }
+
+    .zone-bottom { flex: 3.8; padding: 10px 20px 22px; display: flex; flex-direction: column; justify-content: space-between; }
+    .guess-readout { text-align: center; }
+    .guess-caption { font-family: var(--font-mono); font-size: 0.62rem; color: var(--text-muted); letter-spacing: 0.14em; text-transform: uppercase; }
+    .guess-value { font-family: var(--font-mono); font-size: 2.55rem; font-weight: 800; color: #fff; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+    .guess-value span { font-size: 1.25rem; color: var(--accent-lime); margin-right: 3px; font-weight: 700; }
+
+    .slider-wrap { display: flex; flex-direction: column; gap: 8px; }
+    .slider-row { display: flex; align-items: center; gap: 12px; }
+    .step-btn { width: 42px; height: 42px; border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: #fff; font-family: var(--font-mono); font-size: 1.2rem; cursor: pointer; flex-shrink: 0; }
+    input[type="range"] {
+      -webkit-appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      outline: none;
+      background-image: linear-gradient(var(--accent-lime), var(--accent-lime));
+      background-size: 50% 100%;
+      background-repeat: no-repeat;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #070709;
+      border: 3px solid var(--accent-lime);
+      box-shadow: 0 0 14px rgba(204, 255, 0, 0.5);
+      cursor: pointer;
+    }
+    .slider-bounds { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 0.66rem; color: #52525b; padding: 0 54px; }
+
+    #result-screen { justify-content: center; align-items: center; padding: 42px 20px 18px; gap: 12px; }
+    .poster-card {
+      width: 100%;
+      max-width: 360px;
+      aspect-ratio: 4 / 5;
+      background: #f4f4f5;
+      color: #09090b;
+      border-radius: 20px;
+      padding: 18px 18px 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+      overflow: hidden;
+    }
+    .poster-card::after { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 6px; background: var(--accent-red); }
+    .poster-card.clear-card::after { background: #16a34a; }
+    .poster-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #09090b; padding-bottom: 10px; }
+    .poster-status-tag { font-family: var(--font-mono); font-size: 0.64rem; font-weight: 800; letter-spacing: 0.12em; color: var(--accent-red); }
+    .poster-card.clear-card .poster-status-tag { color: #16a34a; }
+    .poster-score { font-family: var(--font-display); font-size: 2rem; font-weight: 700; line-height: 0.95; letter-spacing: -0.04em; margin-top: 3px; }
+    .poster-mascot { width: 68px; height: 68px; border-radius: 16px; border: 2px solid #09090b; }
+    .poster-killer-label { font-family: var(--font-mono); font-size: 0.58rem; font-weight: 700; color: #71717a; letter-spacing: 0.12em; }
+    .poster-killer-name { font-size: 0.92rem; font-weight: 900; }
+    .poster-cause { font-size: 0.9rem; font-weight: 900; line-height: 1.38; background: #e4e4e7; padding: 9px 11px; border-radius: 10px; }
+    .praise-line { font-size: 0.74rem; font-weight: 700; color: #15803d; background: rgba(22, 163, 74, 0.1); border: 1px solid rgba(22, 163, 74, 0.25); border-radius: 8px; padding: 6px 10px; line-height: 1.35; }
+    .poster-data { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .poster-stat { border: 1px solid #d4d4d8; border-radius: 10px; padding: 6px 9px; }
+    .poster-stat small { display: block; font-family: var(--font-mono); font-size: 0.56rem; color: #71717a; }
+    .poster-stat strong { font-family: var(--font-mono); font-size: 0.94rem; font-weight: 800; }
+    .poster-footer { display: flex; justify-content: space-between; border-top: 1px dashed #a1a1aa; padding-top: 8px; font-family: var(--font-mono); font-size: 0.64rem; font-weight: 700; color: #52525b; }
+    .result-actions { width: 100%; max-width: 360px; display: flex; gap: 10px; }
+    .btn-x { flex: 2; padding: 13px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.2); background: #fff; color: #09090b; font-size: 0.86rem; font-weight: 900; cursor: pointer; }
+    .btn-retry { flex: 1; padding: 13px; border-radius: 12px; border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05); color: #fff; font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <div class="top-controls">
+      <button class="pill-btn" id="lang-toggle">EN ($)</button>
+      <button class="pill-btn" id="sfx-toggle">SFX: ON</button>
+    </div>
+    <div class="damage-flash" id="damage-flash"></div>
+
+    <section id="title-screen" class="screen active">
+      <div class="eyebrow"><span class="eyebrow-dot"></span>GLOBAL PRICE QUIZ / 2026</div>
+
+      <div class="hero-block">
+        <div class="mascot-box hero-mascot pose-thinking"></div>
+        <h1 class="hero-title">HOW MUCH,<span>WORLD?</span></h1>
+        <p class="hero-jp" id="hero-sub">世界の物価サバイバル</p>
+        <p class="hero-desc" id="hero-desc">
+          各国のリアルな物価をスライダーで予想せよ。<br />
+          現地の価格との<strong>誤差率</strong>が、そのままあなたのライフを削り取る。
+        </p>
+        <div class="spec-grid">
+          <div class="spec-item"><small>STAGES</small><strong>10</strong></div>
+          <div class="spec-item"><small>MAX DMG</small><strong>-40 HP</strong></div>
+          <div class="spec-item"><small>NEAR PIN</small><strong>+10 HP</strong></div>
+        </div>
+      </div>
+
+      <div class="title-footer">
+        <button class="btn-editorial" id="start-btn"><span id="start-label">PLAY NOW</span><span>→</span></button>
+        <p class="tiny-meta" id="title-meta">ESTIMATED URBAN PRICES IN JPY (2026)</p>
+      </div>
+    </section>
+
+    <section id="play-screen" class="screen">
+      <div class="zone-top">
+        <div class="hud-row">
+          <div class="hud-stage">STAGE <strong id="stage-num">01</strong> / 10</div>
+          <div class="hud-hp" id="hp-text">100<span>HP</span></div>
+        </div>
+        <div class="hp-track">
+          <div class="hp-trail" id="hp-trail"></div>
+          <div class="hp-fill" id="hp-fill"></div>
+        </div>
+      </div>
+
+      <div class="zone-mid">
+        <div class="ticket-card">
+          <div id="question-view" style="display:flex;flex-direction:column;justify-content:space-between;height:100%;">
+            <div class="ticket-top">
+              <div class="loc-chip" id="country-badge">🇹🇭 バンコク</div>
+              <div class="loc-code" id="loc-code">BKK</div>
+            </div>
+            <div class="ticket-center">
+              <div class="mascot-box pose-thinking" id="play-mascot"></div>
+              <div class="item-info">
+                <div class="item-emoji" id="item-emoji">💧</div>
+                <div class="item-title" id="item-name">コンビニの500mlの水 1本</div>
+                <div class="mascot-caption" id="mascot-caption">かんがえ中…</div>
+              </div>
+            </div>
+            <div class="ticket-bottom">
+              <span class="ref-label" id="ref-label">JAPAN REF.</span>
+              <span class="ref-price" id="japan-hint">約110円</span>
+            </div>
+          </div>
+
+          <div class="feedback-overlay" id="feedback-view">
+            <div class="fb-pill dmg" id="fb-pill">ERROR 50% / -25 HP</div>
+            <div class="fb-row">
+              <div class="mascot-box pose-wrong" id="fb-mascot"></div>
+              <div class="actual-hero" id="actual-hero">
+                <span class="actual-caption">ACTUAL PRICE</span>
+                <div class="actual-big"><span id="fb-symbol">¥</span><b id="fb-answer">200</b></div>
+              </div>
+            </div>
+            <p class="fb-praise" id="fb-praise"></p>
+            <p class="fb-note" id="fb-comment"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="zone-bottom">
+        <div class="guess-readout">
+          <div class="guess-caption" id="guess-caption">Estimated Price (JPY)</div>
+          <div class="guess-value"><span id="guess-symbol">¥</span><b id="guess-amount">110</b></div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-row">
+            <button class="step-btn" id="minus-btn">−</button>
+            <input type="range" id="price-slider" min="10" max="300" step="10" value="110" />
+            <button class="step-btn" id="plus-btn">+</button>
+          </div>
+          <div class="slider-bounds">
+            <span id="min-label">¥10</span>
+            <span id="max-label">¥300</span>
+          </div>
+        </div>
+
+        <button class="btn-editorial" id="submit-btn">
+          <span id="submit-label">LOCK IN PRICE</span><span>→</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <div class="poster-card" id="poster-card">
+        <div class="poster-header">
+          <div>
+            <div class="poster-status-tag" id="poster-status">BANKRUPT / 破産</div>
+            <div class="poster-score" id="poster-score">04 / 10</div>
+          </div>
+          <div class="mascot-box poster-mascot pose-wrong" id="poster-mascot"></div>
+        </div>
+
+        <div>
+          <div class="poster-killer-label" id="poster-killer-label">FATAL ITEM</div>
+          <div class="poster-killer-name" id="poster-killer-name">🇨🇭 チューリッヒ・ビッグマック</div>
+        </div>
+
+        <div class="poster-cause" id="poster-cause"></div>
+        <div class="praise-line" id="poster-praise"></div>
+
+        <div class="poster-data" id="poster-data">
+          <div class="poster-stat"><small>YOUR GUESS</small><strong id="res-guess">¥500</strong></div>
+          <div class="poster-stat"><small>ACTUAL PRICE</small><strong id="res-answer">¥1,350</strong></div>
+        </div>
+
+        <div class="poster-footer">
+          <span id="poster-tag">#平成の民</span>
+          <span>HOW MUCH, WORLD?</span>
+        </div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn-x" id="share-btn">𝕏 で結果をシェア</button>
+        <button class="btn-retry" id="retry-btn">RETRY</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const MAX_HP = 100;
+    const DAMAGE_MULTIPLIER = 0.5;
+    const MAX_DAMAGE_PER_QUESTION = 40;
+    const NEAR_PIN_THRESHOLD = 15;
+    const NEAR_PIN_HEAL = 10;
+    const IDLE_BORED_MS = 6000;
+    const USD_RATE = 150;
+    const GAME_URL = "https://example.com/how-much-world/";
+
+    let lang = (navigator.language || "ja").startsWith("ja") ? "ja" : "en";
+
+    const I18N = {
+      ja: {
+        toggleLabel: "EN ($)",
+        symbol: "¥",
+        guessCaption: "Estimated Price (JPY)",
+        titleMeta: "ESTIMATED URBAN PRICES IN JPY (2026)",
+        heroSub: "世界の物価サバイバル",
+        heroDesc: "各国のリアルな物価をスライダーで予想せよ。<br />現地の価格との<strong>誤差率</strong>が、そのままあなたのライフを削り取る。",
+        thinking: "かんがえ中…",
+        bored: "退屈だなぁ…ポリポリ",
+        startBtn: "PLAY NOW",
+        refLabel: "JAPAN REF.",
+        submitLock: "LOCK IN PRICE",
+        submitNext: "NEXT COUNTRY",
+        submitResult: "SEE RESULT",
+        submitDeath: "SEE CAUSE OF DEATH",
+        shareBtn: "𝕏 で結果をシェア",
+        statusClear: "SURVIVED / 生還",
+        statusDead: "BANKRUPT / 破産",
+        killerClearTitle: "全10問クリア達成",
+        killerClearDesc: "あなたの金銭感覚は本物です。世界のどこに放り出されても生き残れます。",
+        fatalLabel: "FATAL ITEM / 致命傷",
+        tagClear: "#歩く為替レート",
+        tagLowFood: "#平成の民",
+        tagLowService: "#円安被害者",
+        tagHigh: "#スイス在住の石油王",
+        causeRent: "不動産屋に「その予算ならダンボールですね」と微笑まれました。",
+        causeService: "請求書を見た瞬間、その場で気絶しました。",
+        causeFood: "値段を知らずに注文し、皿洗いのバイトから抜け出せなくなりました。",
+        causeHigh: (ratio) => `インフレに怯えすぎて、相場の${ratio}倍を差し出して自滅しました。`,
+        roundPraise: (err) => {
+          if (err <= 5) return "現地に住んでますか？完璧すぎる金銭感覚です。";
+          if (err <= 15) return "お見事！物価の空気感をバッチリ掴んでいます。";
+          if (err <= 40) return "かなりいい線！ここまで寄せられるのは凄いです。";
+          return "ここは難問！次で取り返しましょう。";
+        },
+        resultPraise: (cleared, isClear) => {
+          if (isClear) return "全問突破は圧巻です。世界のどこでも通用する金銭感覚です。";
+          if (cleared >= 6) return "あと一歩で生還！世界基準の感覚がかなり身についています。";
+          if (cleared >= 3) return "難問の多い中盤まで生き残ったのは立派な直感力です。";
+          return "初見でこの難易度は手強いですが、チャレンジ自体がナイスです！";
+        },
+        shareClear: (hp) => `【HOW MUCH, WORLD?】
+全10問クリア生還！（残HP ${hp}）
+称号：歩く為替レート
+#HowMuchWorld`,
+        shareDead: (cleared, place, item, cause) => `【HOW MUCH, WORLD?】
+${cleared}問突破で破産！
+死因：${place}の${item}で、${cause}
+#HowMuchWorld`
+      },
+      en: {
+        toggleLabel: "JP (¥)",
+        symbol: "$",
+        guessCaption: "Estimated Price (USD)",
+        titleMeta: "ESTIMATED URBAN PRICES IN USD (2026)",
+        heroSub: "Global Price Survival Quiz",
+        heroDesc: "Guess real-world prices in USD using the slider.<br />Your <strong>error rate</strong> drains your HP directly.",
+        thinking: "Thinking...",
+        bored: "So bored... *scratch*",
+        startBtn: "PLAY NOW",
+        refLabel: "US REF.",
+        submitLock: "LOCK IN PRICE",
+        submitNext: "NEXT COUNTRY",
+        submitResult: "SEE RESULT",
+        submitDeath: "SEE CAUSE OF DEATH",
+        shareBtn: "Share on 𝕏",
+        statusClear: "SURVIVED",
+        statusDead: "BANKRUPT",
+        killerClearTitle: "Cleared all 10 stages",
+        killerClearDesc: "Your money sense is razor sharp. You can survive anywhere on Earth.",
+        fatalLabel: "FATAL ITEM",
+        tagClear: "#LivingFXRate",
+        tagLowFood: "#90sPriceMindset",
+        tagLowService: "#InflationVictim",
+        tagHigh: "#SwissBillionaire",
+        causeRent: "The realtor smiled and said, 'That budget gets you a cardboard box.'",
+        causeService: "You fainted on the spot the moment you saw the bill.",
+        causeFood: "You ordered blindly and got stuck washing dishes forever.",
+        causeHigh: (ratio) => `Scared of inflation, you offered ${ratio}x the actual price and KO'd yourself.`,
+        roundPraise: (err) => {
+          if (err <= 5) return "Do you live there? Spot-on price intuition!";
+          if (err <= 15) return "Nailed it! You read the local vibe really well.";
+          if (err <= 40) return "So close! Great estimate.";
+          return "Tough one! You'll bounce back on the next stop.";
+        },
+        resultPraise: (cleared, isClear) => {
+          if (isClear) return "Flawless run. Your global price sense is genuinely impressive.";
+          if (cleared >= 6) return "So close to surviving! You really know world prices.";
+          if (cleared >= 3) return "Making it through the tough mid-game shows solid instincts.";
+          return "Brutal first run, but jumping in was already a bold move!";
+        },
+        shareClear: (hp) => `[HOW MUCH, WORLD?]
+Survived all 10 stages! (HP: ${hp})
+Title: Living FX Rate
+#HowMuchWorld`,
+        shareDead: (cleared, place, item, cause) => `[HOW MUCH, WORLD?]
+Bankrupt at ${cleared}/10!
+Fatal item: ${item} in ${place}.
+${cause}
+#HowMuchWorld`
+      }
+    };
+
+    const QUESTIONS = [
+      { code: "BKK", emoji: "💧", category: "food", country: { ja: "🇹🇭 タイ・バンコク", en: "🇹🇭 Bangkok, Thailand" }, item: { ja: "コンビニの500mlの水 1本", en: "500ml bottled water" }, refPrice: { ja: "約110円", en: "~$2" }, comment: { ja: "コンビニの水はかなりお手頃。", en: "Convenience store water is very affordable." }, jpy: { price: 50, defaultGuess: 110, min: 10, max: 300, step: 10 }, usd: { price: 1, defaultGuess: 2, min: 1, max: 5, step: 1 } },
+      { code: "SGN", emoji: "🍜", category: "food", country: { ja: "🇻🇳 ベトナム・ホーチミン", en: "🇻🇳 Ho Chi Minh" }, item: { ja: "屋台のフォー 1杯", en: "Bowl of street pho" }, refPrice: { ja: "約1,000円", en: "~$12" }, comment: { ja: "ローカル屋台なら今もかなりリーズナブル。", en: "Local street stalls remain super reasonable." }, jpy: { price: 300, defaultGuess: 1000, min: 50, max: 1500, step: 50 }, usd: { price: 2, defaultGuess: 10, min: 1, max: 15, step: 1 } },
+      { code: "BER", emoji: "🍺", category: "food", country: { ja: "🇩🇪 ドイツ・ベルリン", en: "🇩🇪 Berlin, Germany" }, item: { ja: "スーパーの500mlビール", en: "500ml store beer" }, refPrice: { ja: "約250円", en: "~$3" }, comment: { ja: "スーパーのビールは水と同じくらい安いことも。", en: "Supermarket beer can rival the price of water." }, jpy: { price: 200, defaultGuess: 250, min: 50, max: 1000, step: 50 }, usd: { price: 1, defaultGuess: 3, min: 1, max: 8, step: 1 } },
+      { code: "SEL", emoji: "🚕", category: "service", country: { ja: "🇰🇷 韓国・ソウル", en: "🇰🇷 Seoul, South Korea" }, item: { ja: "タクシーの初乗り運賃", en: "Taxi base fare" }, refPrice: { ja: "約500円", en: "~$4" }, comment: { ja: "近年値上がりし、日本とかなり近い水準に。", en: "Recent hikes brought it close to major Asian cities." }, jpy: { price: 550, defaultGuess: 500, min: 100, max: 2000, step: 50 }, usd: { price: 4, defaultGuess: 5, min: 1, max: 15, step: 1 } },
+      { code: "LHR", emoji: "☕", category: "food", country: { ja: "🇬🇧 イギリス・ロンドン", en: "🇬🇧 London, UK" }, item: { ja: "街のカフェのラテ 1杯", en: "Cafe latte (regular)" }, refPrice: { ja: "約450円", en: "~$5" }, comment: { ja: "円安と物価高で毎日のコーヒーも贅沢品に。", en: "A daily coffee quickly becomes a small luxury." }, jpy: { price: 850, defaultGuess: 450, min: 200, max: 2000, step: 50 }, usd: { price: 6, defaultGuess: 5, min: 2, max: 15, step: 1 } },
+      { code: "ZRH", emoji: "🍔", category: "food", country: { ja: "🇨🇭 スイス・チューリッヒ", en: "🇨🇭 Zurich, Switzerland" }, item: { ja: "ビッグマック単品 1個", en: "Big Mac (a la carte)" }, refPrice: { ja: "約480円", en: "~$6" }, comment: { ja: "世界最高峰の物価を象徴する定番メニュー。", en: "The classic benchmark for sky-high living costs." }, jpy: { price: 1350, defaultGuess: 500, min: 300, max: 3000, step: 50 }, usd: { price: 9, defaultGuess: 6, min: 2, max: 20, step: 1 } },
+      { code: "OSL", emoji: "🎬", category: "service", country: { ja: "🇳🇴 ノルウェー・オスロ", en: "🇳🇴 Oslo, Norway" }, item: { ja: "映画館の大人チケット", en: "Adult movie ticket" }, refPrice: { ja: "約2,000円", en: "~$15" }, comment: { ja: "北欧は娯楽費もしっかり高め。", en: "Entertainment in the Nordics carries a steep tag." }, jpy: { price: 2500, defaultGuess: 2000, min: 500, max: 5000, step: 100 }, usd: { price: 17, defaultGuess: 15, min: 5, max: 35, step: 1 } },
+      { code: "JFK", emoji: "🍥", category: "food", country: { ja: "🇺🇸 ニューヨーク", en: "🇺🇸 New York, USA" }, item: { ja: "ラーメン1杯（税・チップ込）", en: "Ramen (tax + tip)" }, refPrice: { ja: "約1,000円", en: "~$18" }, comment: { ja: "税金＋チップまで合わせると驚きの価格に。", en: "Tax and tip push the total way higher than expected." }, jpy: { price: 3800, defaultGuess: 1000, min: 500, max: 7000, step: 100 }, usd: { price: 25, defaultGuess: 18, min: 5, max: 45, step: 1 } },
+      { code: "SYD", emoji: "💇", category: "service", country: { ja: "🇦🇺 シドニー", en: "🇦🇺 Sydney, Australia" }, item: { ja: "美容院の男性カット代", en: "Men's haircut" }, refPrice: { ja: "約4,000円", en: "~$35" }, comment: { ja: "人件費が高い国ほどサービス料が跳ね上がる。", en: "High labor costs make personal services pricey." }, jpy: { price: 6500, defaultGuess: 4000, min: 1000, max: 15000, step: 500 }, usd: { price: 43, defaultGuess: 35, min: 10, max: 100, step: 1 } },
+      { code: "SFO", emoji: "🏙️", category: "rent", country: { ja: "🇺🇸 サンフランシスコ", en: "🇺🇸 San Francisco" }, item: { ja: "都会のワンルーム月家賃", en: "City studio rent" }, refPrice: { ja: "約8万円", en: "~$1,800" }, comment: { ja: "日本感覚で家賃を調べると目玉が飛び出るエリア。", en: "A single studio here easily rivals a luxury home elsewhere." }, jpy: { price: 420000, defaultGuess: 80000, min: 50000, max: 800000, step: 10000 }, usd: { price: 2800, defaultGuess: 1800, min: 500, max: 5500, step: 100 } }
+    ];
+
+    let audioCtx = null, sfxEnabled = true;
+    function initAudio() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") audioCtx.resume();
+    }
+    function playTick() {
+      if (!sfxEnabled) return; initAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "triangle"; o.frequency.setValueAtTime(920, now); o.frequency.exponentialRampToValueAtTime(380, now + 0.025);
+      g.gain.setValueAtTime(0.06, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.03);
+    }
+    function playLockIn() {
+      if (!sfxEnabled) return; initAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(280, now); o.frequency.exponentialRampToValueAtTime(520, now + 0.08);
+      g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.13);
+    }
+    function playDamage() {
+      if (!sfxEnabled) return; initAudio(); if (!audioCtx) return;
+      const now = audioCtx.currentTime, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = "sawtooth"; o.frequency.setValueAtTime(150, now); o.frequency.exponentialRampToValueAtTime(42, now + 0.28);
+      g.gain.setValueAtTime(0.22, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.32);
+      o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.34);
+    }
+    function playHeal() {
+      if (!sfxEnabled) return; initAudio(); if (!audioCtx) return;
+      [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+        const now = audioCtx.currentTime + i * 0.055, o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(f, now);
+        g.gain.setValueAtTime(0.12, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.24);
+      });
+    }
+
+    let currentIndex = 0, hp = MAX_HP, isFeedbackMode = false, lastErrorRate = 0, lastGuess = 0, lastIsClear = false, lastShareText = "";
+    let boredTimer = null;
+
+    const appShell = document.getElementById("app-shell");
+    const damageFlash = document.getElementById("damage-flash");
+    const titleScreen = document.getElementById("title-screen");
+    const playScreen = document.getElementById("play-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const langToggle = document.getElementById("lang-toggle");
+    const sfxToggle = document.getElementById("sfx-toggle");
+
+    const playMascot = document.getElementById("play-mascot");
+    const mascotCaption = document.getElementById("mascot-caption");
+    const fbMascot = document.getElementById("fb-mascot");
+    const posterMascot = document.getElementById("poster-mascot");
+
+    const stageNum = document.getElementById("stage-num");
+    const hpText = document.getElementById("hp-text");
+    const hpFill = document.getElementById("hp-fill");
+    const hpTrail = document.getElementById("hp-trail");
+    const questionView = document.getElementById("question-view");
+    const feedbackView = document.getElementById("feedback-view");
+    const countryBadge = document.getElementById("country-badge");
+    const locCode = document.getElementById("loc-code");
+    const itemEmoji = document.getElementById("item-emoji");
+    const itemName = document.getElementById("item-name");
+    const refLabel = document.getElementById("ref-label");
+    const japanHint = document.getElementById("japan-hint");
+    const fbPill = document.getElementById("fb-pill");
+    const actualHero = document.getElementById("actual-hero");
+    const fbSymbol = document.getElementById("fb-symbol");
+    const fbAnswer = document.getElementById("fb-answer");
+    const fbPraise = document.getElementById("fb-praise");
+    const fbComment = document.getElementById("fb-comment");
+    const guessCaption = document.getElementById("guess-caption");
+    const guessSymbol = document.getElementById("guess-symbol");
+    const guessAmount = document.getElementById("guess-amount");
+    const priceSlider = document.getElementById("price-slider");
+    const minLabel = document.getElementById("min-label");
+    const maxLabel = document.getElementById("max-label");
+    const minusBtn = document.getElementById("minus-btn");
+    const plusBtn = document.getElementById("plus-btn");
+    const submitBtn = document.getElementById("submit-btn");
+    const submitLabel = document.getElementById("submit-label");
+
+    const getCurrencyKey = () => (lang === "ja" ? "jpy" : "usd");
+    const formatNum = (n) => Number(n).toLocaleString("en-US");
+    const formatMoney = (n, targetLang = lang) => `${I18N[targetLang].symbol}${formatNum(n)}`;
+
+    function setMascotPose(el, pose) {
+      el.classList.remove("pose-thinking", "pose-correct", "pose-close", "pose-wrong", "pose-bored");
+      void el.offsetWidth;
+      el.classList.add(`pose-${pose}`);
+    }
+
+    function resetBoredTimer() {
+      clearTimeout(boredTimer);
+      if (isFeedbackMode || !playScreen.classList.contains("active")) return;
+      setMascotPose(playMascot, "thinking");
+      mascotCaption.textContent = I18N[lang].thinking;
+      boredTimer = setTimeout(() => {
+        if (!isFeedbackMode && playScreen.classList.contains("active")) {
+          setMascotPose(playMascot, "bored");
+          mascotCaption.textContent = I18N[lang].bored;
+        }
+      }, IDLE_BORED_MS);
+    }
+
+    function configureSliderForLang(q, convertFromPrevLang) {
+      const c = q[getCurrencyKey()];
+      let newVal = c.defaultGuess;
+      if (convertFromPrevLang) {
+        const prevVal = Number(priceSlider.value);
+        const converted = lang === "en" ? prevVal / USD_RATE : prevVal * USD_RATE;
+        newVal = Math.round(converted / c.step) * c.step;
+        newVal = Math.max(c.min, Math.min(c.max, newVal));
+      }
+      priceSlider.min = c.min;
+      priceSlider.max = c.max;
+      priceSlider.step = c.step;
+      priceSlider.value = newVal;
+      minLabel.textContent = formatMoney(c.min);
+      maxLabel.textContent = formatMoney(c.max);
+      guessAmount.textContent = formatNum(newVal);
+      updateSliderFill();
+      return newVal;
+    }
+
+    function applyLanguage(convertSlider = false) {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      langToggle.textContent = t.toggleLabel;
+      document.getElementById("hero-sub").textContent = t.heroSub;
+      document.getElementById("hero-desc").innerHTML = t.heroDesc;
+      document.getElementById("start-label").textContent = t.startBtn;
+      document.getElementById("title-meta").textContent = t.titleMeta;
+      refLabel.textContent = t.refLabel;
+      guessCaption.textContent = t.guessCaption;
+      guessSymbol.textContent = t.symbol;
+      fbSymbol.textContent = t.symbol;
+      document.getElementById("share-btn").textContent = t.shareBtn;
+
+      const q = QUESTIONS[currentIndex];
+      if (q) {
+        const c = q[getCurrencyKey()];
+        countryBadge.textContent = q.country[lang];
+        itemName.textContent = q.item[lang];
+        japanHint.textContent = q.refPrice[lang];
+        fbComment.textContent = q.comment[lang];
+        fbAnswer.textContent = formatNum(c.price);
+        if (convertSlider) lastGuess = configureSliderForLang(q, true);
+      }
+      if (isFeedbackMode) {
+        fbPraise.textContent = t.roundPraise(lastErrorRate);
+        submitLabel.textContent = hp <= 0 ? t.submitDeath : (currentIndex === QUESTIONS.length - 1 ? t.submitResult : t.submitNext);
+      } else {
+        submitLabel.textContent = t.submitLock;
+        mascotCaption.textContent = playMascot.classList.contains("pose-bored") ? t.bored : t.thinking;
+      }
+      if (resultScreen.classList.contains("active")) renderResultText(lastIsClear, q, lastGuess);
+    }
+
+    langToggle.addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; playTick(); applyLanguage(true); });
+    sfxToggle.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      sfxToggle.textContent = sfxEnabled ? "SFX: ON" : "SFX: OFF";
+      sfxToggle.classList.toggle("muted", !sfxEnabled);
+      if (sfxEnabled) playTick();
+    });
+
+    function showScreen(screen) {
+      [titleScreen, playScreen, resultScreen].forEach(s => s.classList.remove("active"));
+      screen.classList.add("active");
+    }
+
+    function updateSliderFill() {
+      const min = Number(priceSlider.min), max = Number(priceSlider.max), val = Number(priceSlider.value);
+      priceSlider.style.backgroundSize = `${((val - min) / (max - min)) * 100}% 100%`;
+    }
+
+    function updateHpUI() {
+      const clamped = Math.max(0, Math.min(MAX_HP, hp));
+      hpText.innerHTML = `${clamped}<span>HP</span>`;
+      hpFill.style.width = `${clamped}%`;
+      hpTrail.style.width = `${clamped}%`;
+      if (clamped > 50) { hpFill.style.backgroundColor = "var(--accent-lime)"; hpText.style.color = "var(--accent-lime)"; }
+      else if (clamped > 25) { hpFill.style.backgroundColor = "#facc15"; hpText.style.color = "#facc15"; }
+      else { hpFill.style.backgroundColor = "var(--accent-red)"; hpText.style.color = "var(--accent-red)"; }
+    }
+
+    function triggerDamageFX() {
+      appShell.classList.remove("shake"); void appShell.offsetWidth; appShell.classList.add("shake");
+      damageFlash.classList.add("show");
+      setTimeout(() => damageFlash.classList.remove("show"), 260);
+    }
+
+    function loadQuestion(index) {
+      const q = QUESTIONS[index];
+      isFeedbackMode = false;
+      stageNum.textContent = String(index + 1).padStart(2, "0");
+      countryBadge.textContent = q.country[lang];
+      locCode.textContent = q.code;
+      itemEmoji.textContent = q.emoji;
+      itemName.textContent = q.item[lang];
+      japanHint.textContent = q.refPrice[lang];
+      questionView.style.display = "flex";
+      feedbackView.style.display = "none";
+      configureSliderForLang(q, false);
+      priceSlider.disabled = false; minusBtn.disabled = false; plusBtn.disabled = false;
+      submitLabel.textContent = I18N[lang].submitLock;
+      submitBtn.classList.remove("next-mode", "danger-mode");
+      resetBoredTimer();
+    }
+
+    function getDeathCause(q, guess) {
+      const t = I18N[lang];
+      const actualPrice = q[getCurrencyKey()].price;
+      const isTooLow = guess < actualPrice, ratio = (guess / actualPrice).toFixed(1);
+      if (isTooLow) {
+        if (q.category === "rent") return { text: t.causeRent, tag: t.tagLowFood };
+        if (q.category === "service") return { text: t.causeService, tag: t.tagLowService };
+        return { text: t.causeFood, tag: t.tagLowFood };
+      }
+      return { text: t.causeHigh(ratio), tag: t.tagHigh };
+    }
+
+    function renderResultText(isClear, q, guess) {
+      const t = I18N[lang], c = q[getCurrencyKey()], card = document.getElementById("poster-card");
+      const status = document.getElementById("poster-status"), score = document.getElementById("poster-score");
+      const kLabel = document.getElementById("poster-killer-label"), kName = document.getElementById("poster-killer-name");
+      const cause = document.getElementById("poster-cause"), praise = document.getElementById("poster-praise");
+      const data = document.getElementById("poster-data"), tag = document.getElementById("poster-tag");
+
+      if (isClear) {
+        card.classList.add("clear-card");
+        status.textContent = t.statusClear; score.textContent = "10 / 10";
+        setMascotPose(posterMascot, "correct");
+        kLabel.textContent = `REMAINING HP: ${hp}`; kName.textContent = t.killerClearTitle;
+        cause.textContent = t.killerClearDesc; praise.textContent = t.resultPraise(10, true);
+        data.style.display = "none"; tag.textContent = t.tagClear;
+        lastShareText = t.shareClear(hp);
+      } else {
+        const death = getDeathCause(q, guess);
+        card.classList.remove("clear-card");
+        status.textContent = t.statusDead; score.textContent = `${String(currentIndex).padStart(2, "0")} / 10`;
+        setMascotPose(posterMascot, "wrong");
+        kLabel.textContent = t.fatalLabel; kName.textContent = `${q.country[lang]}・${q.item[lang]}`;
+        cause.textContent = death.text; praise.textContent = t.resultPraise(currentIndex, false);
+        data.style.display = "grid";
+        document.getElementById("res-guess").textContent = formatMoney(guess);
+        document.getElementById("res-answer").textContent = formatMoney(c.price);
+        tag.textContent = death.tag;
+        lastShareText = t.shareDead(currentIndex, q.country[lang], q.item[lang], death.text);
+      }
+    }
+
+    function showResult(isClear, q, guess) {
+      clearTimeout(boredTimer);
+      lastIsClear = isClear; lastGuess = guess;
+      renderResultText(isClear, q, guess);
+      showScreen(resultScreen);
+    }
+
+    function startGame() {
+      playLockIn();
+      currentIndex = 0; hp = MAX_HP;
+      updateHpUI();
+      showScreen(playScreen);
+      loadQuestion(currentIndex);
+    }
+
+    document.getElementById("start-btn").addEventListener("click", startGame);
+    document.getElementById("retry-btn").addEventListener("click", startGame);
+
+    priceSlider.addEventListener("input", () => { guessAmount.textContent = formatNum(priceSlider.value); updateSliderFill(); playTick(); resetBoredTimer(); });
+    minusBtn.addEventListener("click", () => {
+      const c = QUESTIONS[currentIndex][getCurrencyKey()], next = Math.max(c.min, Number(priceSlider.value) - c.step);
+      priceSlider.value = next; guessAmount.textContent = formatNum(next); updateSliderFill(); playTick(); resetBoredTimer();
+    });
+    plusBtn.addEventListener("click", () => {
+      const c = QUESTIONS[currentIndex][getCurrencyKey()], next = Math.min(c.max, Number(priceSlider.value) + c.step);
+      priceSlider.value = next; guessAmount.textContent = formatNum(next); updateSliderFill(); playTick(); resetBoredTimer();
+    });
+
+    submitBtn.addEventListener("click", () => {
+      const t = I18N[lang], q = QUESTIONS[currentIndex], c = q[getCurrencyKey()], guess = Number(priceSlider.value);
+
+      if (!isFeedbackMode) {
+        clearTimeout(boredTimer);
+        lastGuess = guess;
+        lastErrorRate = Math.floor((Math.abs(guess - c.price) / c.price) * 100);
+        const isNearPin = lastErrorRate <= NEAR_PIN_THRESHOLD;
+        const isClose = !isNearPin && lastErrorRate <= 40;
+        const damage = Math.min(MAX_DAMAGE_PER_QUESTION, Math.round(lastErrorRate * DAMAGE_MULTIPLIER));
+
+        questionView.style.display = "none";
+        feedbackView.style.display = "flex";
+        fbSymbol.textContent = t.symbol;
+        fbAnswer.textContent = formatNum(c.price);
+        fbPraise.textContent = t.roundPraise(lastErrorRate);
+        fbComment.textContent = q.comment[lang];
+
+        actualHero.classList.remove("pop-in"); void actualHero.offsetWidth; actualHero.classList.add("pop-in");
+
+        if (isNearPin) {
+          hp = Math.min(MAX_HP, hp + NEAR_PIN_HEAL);
+          fbPill.textContent = `NEAR PIN (${lastErrorRate}%) / +${NEAR_PIN_HEAL} HP`;
+          fbPill.className = "fb-pill heal";
+          setMascotPose(fbMascot, "correct");
+          playHeal();
+        } else {
+          hp = Math.max(0, hp - damage);
+          fbPill.textContent = `ERROR ${lastErrorRate}% / -${damage} HP`;
+          fbPill.className = "fb-pill dmg";
+          setMascotPose(fbMascot, isClose ? "close" : "wrong");
+          triggerDamageFX();
+          playDamage();
+        }
+
+        updateHpUI();
+        priceSlider.disabled = true; minusBtn.disabled = true; plusBtn.disabled = true;
+        isFeedbackMode = true;
+
+        if (hp <= 0) { submitLabel.textContent = t.submitDeath; submitBtn.classList.add("danger-mode"); }
+        else if (currentIndex === QUESTIONS.length - 1) { submitLabel.textContent = t.submitResult; submitBtn.classList.add("next-mode"); }
+        else { submitLabel.textContent = t.submitNext; submitBtn.classList.add("next-mode"); }
+      } else {
+        playLockIn();
+        if (hp <= 0) showResult(false, q, guess);
+        else if (currentIndex === QUESTIONS.length - 1) showResult(true, q, guess);
+        else { currentIndex++; loadQuestion(currentIndex); }
+      }
+    });
+
+    document.getElementById("share-btn").addEventListener("click", () => {
+      playLockIn();
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(GAME_URL)}`, "_blank", "noopener,noreferrer");
+    });
+
+    applyLanguage(false);
+  </script>
+</body>
+</html>
