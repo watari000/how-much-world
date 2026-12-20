@@ -17,6 +17,7 @@
   <title>高いのはどっち？世界の物価2択クイズ｜Saru Studio</title>
   <meta name="description" content="世界100品目のリアルな価格を2択で比較！「どっちが高い？」をタップして連続正解記録に挑戦する無料ブラウザゲーム。日本語（円）・英語（ドル）対応。" />
   <meta name="theme-color" content="#f6f2ea" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/higher-or-lower/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%E2%87%85%3C/text%3E%3C/svg%3E" />
   <meta property="og:site_name" content="Saru Studio" />
@@ -298,10 +299,15 @@
     function track(name, p) { try { if (typeof gtag === "function") gtag("event", name, p || {}); } catch (_) {} }
     function fmtPrice(item) { return lang === "ja" ? "¥" + item.jpy.toLocaleString("en-US") : "$" + item.usd.toLocaleString("en-US"); }
     function valOf(item) { return lang === "ja" ? item.jpy : item.usd; }
-    function getBest() { try { return Number(localStorage.getItem("hmw_hol_best") || "0"); } catch (_) { return 0; } }
+    function getBest() {
+      try {
+        const n = Number(localStorage.getItem("hmw_hol_best") || "0");
+        return Number.isFinite(n) && n >= 0 ? Math.floor(n) : 0;
+      } catch (_) { return 0; }
+    }
     function setBest(v) { try { localStorage.setItem("hmw_hol_best", String(v)); } catch (_) {} }
 
-    let streak = 0, best = getBest(), pair = [null, null], locked = false, lastWrong = "";
+    let streak = 0, best = getBest(), pair = [null, null], locked = false, lastWrong = "", nextAction = null;
 
     function show(id) {
       ["title-sec", "play-sec", "res-sec"].forEach(s => document.getElementById(s).classList.toggle("active", s === id));
@@ -391,7 +397,7 @@
         document.getElementById("btn-" + (idx === 0 ? "a" : "b")).classList.add("correct");
         fb.textContent = T[lang].ok; fb.className = "fb-bar ok";
         nextBtn.textContent = T[lang].next;
-        nextBtn.onclick = () => pickPair();
+        nextAction = () => pickPair();
       } else {
         document.getElementById("btn-" + (idx === 0 ? "a" : "b")).classList.add("wrong");
         document.getElementById("btn-" + (other === 0 ? "a" : "b")).classList.add("correct");
@@ -400,7 +406,7 @@
         const bName = lang === "ja" ? (pair[1].jaC + "・" + pair[1].jaI) : (pair[1].enI + " (" + pair[1].enC + ")");
         lastWrong = aName + ": " + fmtPrice(pair[0]) + "  vs  " + bName + ": " + fmtPrice(pair[1]);
         nextBtn.textContent = T[lang].seeRes;
-        nextBtn.onclick = () => showResult();
+        nextAction = () => showResult();
       }
       nextBtn.style.display = "inline-flex";
     }
@@ -424,6 +430,7 @@
     document.getElementById("lang-btn").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; applyLang(); });
     document.getElementById("start-btn").addEventListener("click", start);
     document.getElementById("retry-btn").addEventListener("click", start);
+    document.getElementById("next-btn").addEventListener("click", () => { if (typeof nextAction === "function") nextAction(); });
     document.getElementById("btn-a").addEventListener("click", () => choose(0));
     document.getElementById("btn-b").addEventListener("click", () => choose(1));
 

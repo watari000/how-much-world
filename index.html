@@ -17,6 +17,7 @@
   <title>HOW MUCH, WORLD? — 世界の物価サバイバル</title>
   <meta name="description" content="誤差がそのままダメージになる、世界各国の物価サバイバル。スライダーで値段を予想して生き残れ。" />
   <meta name="theme-color" content="#f6f2ea" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/" />
   <link rel="alternate" hreflang="ja" href="https://saru-studio.com/how-much-world/" />
   <link rel="alternate" hreflang="en" href="https://saru-studio.com/how-much-world/en/" />
@@ -1002,7 +1003,8 @@
     const urlParams = new URLSearchParams(window.location.search);
     const paramLang = (urlParams.get("lang") || "").toLowerCase();
     const paramMode = (urlParams.get("mode") || "").toLowerCase();
-    const paramChallengeCode = (urlParams.get("q") || "").toUpperCase();
+    const rawChallenge = (urlParams.get("q") || "").toUpperCase();
+    const paramChallengeCode = /^[A-Z0-9]{1,8}$/.test(rawChallenge) ? rawChallenge : "";
     const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
     let lang = (paramLang === "ja" || paramLang === "en") ? paramLang : (browserLang.toLowerCase().startsWith("ja") ? "ja" : "en");
     let runMode = paramMode === "daily" ? "daily" : (paramChallengeCode ? "challenge" : "random");
@@ -1028,7 +1030,7 @@
     function readDailyStreak() {
       try {
         const last = localStorage.getItem("hmw_last_daily_date") || "";
-        const s = Number(localStorage.getItem("hmw_daily_streak") || "0");
+        const s = Math.max(0, Math.floor(Number(localStorage.getItem("hmw_daily_streak") || "0") || 0));
         if (last === getTodayKey() || last === getYesterdayKey()) return s;
         return 0;
       } catch (_) { return 0; }
@@ -1764,7 +1766,10 @@ ${cause}
 
     function updateHpUI() {
       const clamped = Math.max(0, Math.min(MAX_HP, hp));
-      hpText.innerHTML = `<span>${I18N[lang].hpPrefix}</span>${clamped}`;
+      const hpEl = hpText;
+      const hpSpan = document.createElement("span");
+      hpSpan.textContent = I18N[lang].hpPrefix;
+      hpEl.replaceChildren(hpSpan, document.createTextNode(String(clamped)));
       hpFill.style.width = `${clamped}%`;
       hpTrail.style.width = `${clamped}%`;
       if (clamped > 50) { hpFill.style.backgroundColor = "var(--green)"; hpText.style.color = "var(--green)"; }

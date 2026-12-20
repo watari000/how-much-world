@@ -17,6 +17,7 @@
   <title>Global Price Database (100 Items, 2026 Est.) | HOW MUCH, WORLD?</title>
   <meta name="description" content="Search and compare 100 estimated everyday prices around the world in USD and JPY — from street food and coffee to haircuts, hotels, and studio rent." />
   <meta name="theme-color" content="#f6f2ea" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/en/prices/" />
   <link rel="alternate" hreflang="en" href="https://saru-studio.com/how-much-world/en/prices/" />
   <link rel="alternate" hreflang="ja" href="https://saru-studio.com/how-much-world/prices/" />
@@ -290,8 +291,7 @@
         });
         if (sort === "usd-asc") filtered.sort((a, b) => Number(a.dataset.usd) - Number(b.dataset.usd));
         else if (sort === "usd-desc") filtered.sort((a, b) => Number(b.dataset.usd) - Number(a.dataset.usd));
-        tbody.innerHTML = "";
-        filtered.forEach(tr => tbody.appendChild(tr));
+        tbody.replaceChildren(...filtered);
         countEl.textContent = filtered.length + " / " + allRows.length + " items";
       }
 
