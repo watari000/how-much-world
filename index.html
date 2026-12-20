@@ -808,7 +808,7 @@
       <p class="rail-jp" id="rail-jp">世界の物価サバイバル</p>
       <p class="rail-desc" id="rail-desc">
         水1本からワンルームの家賃まで。<br />
-        世界30都市の価格から10問を予想して、ズレのダメージから生き残るクイズゲームです。
+        世界100問の価格から10問を予想して、ズレのダメージから生き残るクイズゲームです。
       </p>
       <div class="rail-specs">
         <div class="rail-spec-row"><span id="rail-spec1-l">はじめの体力（ライフ）</span><strong id="rail-spec1-v">100</strong></div>
@@ -2146,10 +2146,20 @@ ${cause}
       }
     }
 
-    document.getElementById("share-btn").addEventListener("click", () => {
+    document.getElementById("share-btn").addEventListener("click", async () => {
       playLockIn();
       trackEvent("share_click", { method: "x", lang: lang, mode: runMode });
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(lastShareUrl)}`, "_blank", "noopener,noreferrer");
+      const xIntentUrl = `https://x.com/intent/post?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(lastShareUrl)}`;
+      const isMobile = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (isMobile && typeof navigator.share === "function") {
+        try {
+          await navigator.share({ title: "HOW MUCH, WORLD?", text: lastShareText, url: lastShareUrl });
+          return;
+        } catch (e) {
+          if (e && e.name === "AbortError") return;
+        }
+      }
+      window.open(xIntentUrl, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("share-line-btn").addEventListener("click", () => {
