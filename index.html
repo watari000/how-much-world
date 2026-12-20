@@ -18,6 +18,36 @@
   <meta name="description" content="誤差がそのままダメージになる、世界各国の物価サバイバル。スライダーで値段を予想して生き残れ。" />
   <meta name="theme-color" content="#f6f2ea" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/" />
+  <link rel="alternate" hreflang="ja" href="https://saru-studio.com/how-much-world/" />
+  <link rel="alternate" hreflang="en" href="https://saru-studio.com/how-much-world/en/" />
+  <link rel="alternate" hreflang="x-default" href="https://saru-studio.com/how-much-world/" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "HOW MUCH, WORLD?",
+    "alternateName": "世界の物価サバイバル",
+    "url": "https://saru-studio.com/how-much-world/",
+    "image": "https://saru-studio.com/how-much-world/images/ogp.png",
+    "description": "世界100問のリアルな価格から10問を予想し、正解との誤差率がそのままライフのダメージになる無料ブラウザクイズゲーム。日本語（円）・英語（ドル）対応。",
+    "genre": ["Quiz", "Educational", "Browser Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "inLanguage": ["ja", "en"],
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "JPY"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Saru Studio",
+      "url": "https://saru-studio.com/"
+    }
+  }
+  </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
   <link rel="preload" as="image" href="images/monkey_sheet.jpg" />
   <link rel="preload" as="image" href="images/monkey_wait_front.jpg" />
@@ -409,6 +439,41 @@
     .spec-item strong { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
     .title-footer { display: flex; flex-direction: column; gap: 9px; }
 
+    .btn-daily {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--green);
+      background: var(--green-soft);
+      color: var(--green-dark);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      min-height: 42px;
+      transition: background-color 0.14s ease, transform 0.1s ease;
+    }
+    .btn-daily:hover { background: #d6e8de; }
+    .btn-daily:active { transform: translateY(1px); }
+    .daily-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: var(--green);
+      color: #fff;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+    .poster-grid {
+      font-size: 0.96rem;
+      letter-spacing: 0.12em;
+      line-height: 1;
+      text-align: center;
+      padding: 2px 0;
+    }
     .btn-editorial {
       width: 100%;
       padding: 15px 20px;
@@ -716,6 +781,8 @@
       .step-btn { width: 42px; height: 42px; }
       .slider-bounds { padding: 0 54px; font-size: 0.7rem; }
       .btn-editorial { padding: 12px 16px; font-size: 0.94rem; }
+      .btn-daily { padding: 8px 12px; font-size: 0.8rem; min-height: 36px; }
+      .poster-grid { font-size: 0.8rem; letter-spacing: 0.08em; }
       .actual-big { font-size: 2rem; }
       #result-screen { padding: 48px 16px max(12px, env(safe-area-inset-bottom)); gap: 6px; }
       .poster-card { padding: 12px 14px 9px; max-width: 288px; }
@@ -787,6 +854,7 @@
 
       <div class="title-footer">
         <button class="btn-editorial" id="start-btn" type="button"><span id="start-label">ゲームを始める</span><span>→</span></button>
+        <button class="btn-daily" id="daily-btn" type="button"><span id="daily-label">今日の10問で競う</span><span class="daily-badge" id="daily-streak-badge" style="display:none;"></span></button>
         <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
         <nav class="micro-nav" aria-label="サイト情報">
           <a href="how-to-play.html" id="nav-howto">遊び方</a><span class="sep">·</span>
@@ -891,6 +959,7 @@
 
         <div class="poster-cause" id="poster-cause"></div>
         <div class="praise-line" id="poster-praise"></div>
+        <div class="poster-grid" id="poster-grid" aria-label="10問の判定結果"></div>
 
         <div class="poster-data" id="poster-data">
           <div class="poster-stat"><small id="res-guess-label">あなたの予想</small><strong id="res-guess">¥500</strong></div>
@@ -929,8 +998,62 @@
     const USD_RATE = 150;
     const GAME_URL = "https://saru-studio.com/how-much-world/";
 
+    const urlParams = new URLSearchParams(window.location.search);
+    const paramLang = (urlParams.get("lang") || "").toLowerCase();
+    const paramMode = (urlParams.get("mode") || "").toLowerCase();
+    const paramChallengeCode = (urlParams.get("q") || "").toUpperCase();
     const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
-    let lang = browserLang.toLowerCase().startsWith("ja") ? "ja" : "en";
+    let lang = (paramLang === "ja" || paramLang === "en") ? paramLang : (browserLang.toLowerCase().startsWith("ja") ? "ja" : "en");
+    let runMode = paramMode === "daily" ? "daily" : (paramChallengeCode ? "challenge" : "random");
+    let roundResults = [];
+    let lastShareUrl = GAME_URL;
+    let lastResultArticleUrl = "prices/index.html";
+
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function getYesterdayKey() {
+      const d = new Date();
+      d.setDate(d.getDate() - 1);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+    function readDailyStreak() {
+      try {
+        const last = localStorage.getItem("hmw_last_daily_date") || "";
+        const s = Number(localStorage.getItem("hmw_daily_streak") || "0");
+        if (last === getTodayKey() || last === getYesterdayKey()) return s;
+        return 0;
+      } catch (_) { return 0; }
+    }
+    function recordDailyComplete() {
+      try {
+        const today = getTodayKey();
+        const last = localStorage.getItem("hmw_last_daily_date") || "";
+        if (last === today) return Number(localStorage.getItem("hmw_daily_streak") || "1");
+        const next = last === getYesterdayKey() ? Number(localStorage.getItem("hmw_daily_streak") || "0") + 1 : 1;
+        localStorage.setItem("hmw_last_daily_date", today);
+        localStorage.setItem("hmw_daily_streak", String(next));
+        return next;
+      } catch (_) { return 1; }
+    }
+    function updateDailyBadge() {
+      const badge = document.getElementById("daily-streak-badge");
+      if (!badge) return;
+      const streak = readDailyStreak();
+      if (streak >= 1) {
+        badge.style.display = "inline-block";
+        badge.textContent = lang === "ja" ? `${streak}日連続` : `${streak}d streak`;
+      } else {
+        badge.style.display = "none";
+      }
+    }
 
     const I18N = {
       ja: {
@@ -969,11 +1092,12 @@
         specPool: "問題数",
         specDmg: "最大ダメージ",
         specHeal: "近いと回復",
-        stageLabel: (n) => `第 <strong>${n}</strong> 問 / 全10問`,
+        stageLabel: (n) => runMode === "daily" ? `今日の問題 <strong>${n}</strong> / 10` : `第 <strong>${n}</strong> 問 / 全10問`,
         hpPrefix: "ライフ",
         thinking: "うーん、いくらかな…",
         bored: "うーん、いくらかな…",
         startBtn: "ゲームを始める",
+        dailyBtn: "今日の10問で競う",
         refLabel: "日本の目安",
         locHeading: "国・地域",
         catFood: "飲食・フード",
@@ -1003,6 +1127,7 @@
         navPrivacy: "プライバシー",
         navTerms: "利用規約",
         resultGuideLink: "出題された世界の物価解説を見る →",
+        resultArticleLink: (city) => `${city}の価格が高い・安い理由を読む →`,
         statusClear: "全問クリア！",
         statusDead: "ライフ0・破産",
         killerClearTitle: "全10問クリア達成",
@@ -1028,12 +1153,14 @@
           if (cleared >= 3) return "難問の多い中盤まで生き残ったのは立派な直感力です。";
           return "初見でこの難易度は手強いですが、チャレンジ自体がナイスです！";
         },
-        shareClear: (hp) => `【HOW MUCH, WORLD?】
+        shareClear: (hp, grid, dailyLbl) => `【HOW MUCH, WORLD?${dailyLbl ? " " + dailyLbl : ""}】
 全10問クリア！（残りライフ ${hp}）
+${grid}
 称号：歩く為替レート
 #HowMuchWorld`,
-        shareDead: (cleared, place, item, cause) => `【HOW MUCH, WORLD?】
+        shareDead: (cleared, place, item, cause, grid, dailyLbl) => `【HOW MUCH, WORLD?${dailyLbl ? " " + dailyLbl : ""}】
 ${cleared}問突破で破産！
+${grid}
 破産した問題：${place}の${item}
 ${cause}
 #HowMuchWorld`
@@ -1074,11 +1201,12 @@ ${cause}
         specPool: "QUESTIONS",
         specDmg: "MAX DMG",
         specHeal: "CLOSE HEAL",
-        stageLabel: (n) => `QUESTION <strong>${n}</strong> / 10`,
+        stageLabel: (n) => runMode === "daily" ? `DAILY <strong>${n}</strong> / 10` : `QUESTION <strong>${n}</strong> / 10`,
         hpPrefix: "LIFE",
         thinking: "Hmm... how much?",
         bored: "Hmm... how much?",
         startBtn: "PLAY NOW",
+        dailyBtn: "PLAY DAILY 10",
         refLabel: "US REF.",
         locHeading: "LOCATION",
         catFood: "Food & Drink",
@@ -1108,6 +1236,7 @@ ${cause}
         navPrivacy: "Privacy",
         navTerms: "Terms",
         resultGuideLink: "Read the global price breakdown →",
+        resultArticleLink: (city) => `Why this price in ${city}? (JP Guide) →`,
         statusClear: "CLEARED!",
         statusDead: "BANKRUPT",
         killerClearTitle: "Cleared all 10 questions",
@@ -1133,12 +1262,14 @@ ${cause}
           if (cleared >= 3) return "Making it through the tough mid-game shows solid instincts.";
           return "Brutal first run, but jumping in was already a bold move!";
         },
-        shareClear: (hp) => `[HOW MUCH, WORLD?]
-Cleared all 10 questions! (Life left: ${hp})
+        shareClear: (hp, grid, dailyLbl) => `[HOW MUCH, WORLD?${dailyLbl ? " " + dailyLbl : ""}]
+Cleared all 10! (Life left: ${hp})
+${grid}
 Title: Living FX Rate
 #HowMuchWorld`,
-        shareDead: (cleared, place, item, cause) => `[HOW MUCH, WORLD?]
+        shareDead: (cleared, place, item, cause, grid, dailyLbl) => `[HOW MUCH, WORLD?${dailyLbl ? " " + dailyLbl : ""}]
 Bankrupt at ${cleared}/10!
+${grid}
 Final question: ${item} in ${place}.
 ${cause}
 #HowMuchWorld`
@@ -1253,24 +1384,82 @@ ${cause}
       { tier: 3, code: "TPE2", emoji: "🏨", category: "rent", country: { ja: "🇹🇼 台湾・台北", en: "🇹🇼 Taipei, Taiwan" }, item: { ja: "中心部の普通ビジネスホテル 1泊", en: "Central city hotel (1 night)" }, refPrice: { ja: "約12,000円", en: "~$130" }, comment: { ja: "屋台は安くても宿泊費は近年しっかり上昇中。", en: "Street food stays cheap while hotels keep climbing." }, jpy: { price: 16000, defaultGuess: 11000, min: 4000, max: 34000, step: 1000 }, usd: { price: 107, defaultGuess: 90, min: 30, max: 220, step: 5 } }
     ];
 
-    function shuffleList(arr) {
+    function createSeededRandom(seedStr) {
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        h ^= seedStr.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return function () {
+        h += 0x6D2B79F5;
+        let t = h;
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function shuffleList(arr, rng = Math.random) {
       const copy = arr.slice();
       for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
+        const j = Math.floor(rng() * (i + 1));
         [copy[i], copy[j]] = [copy[j], copy[i]];
       }
       return copy;
     }
 
-    function pickRunQuestions() {
-      return [
-        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 1)).slice(0, 3),
-        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 2)).slice(0, 4),
-        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 3)).slice(0, 3)
+    function pickRunQuestions(mode = "random", challengeCode = "") {
+      const rng = mode === "daily" ? createSeededRandom("hmw-" + getTodayKey()) : Math.random;
+      let run = [
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 1), rng).slice(0, 3),
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 2), rng).slice(0, 4),
+        ...shuffleList(QUESTION_POOL.filter(q => q.tier === 3), rng).slice(0, 3)
       ];
+      if (challengeCode) {
+        const target = QUESTION_POOL.find(q => q.code.toUpperCase() === challengeCode.toUpperCase());
+        if (target) {
+          run = run.filter(q => q.code !== target.code);
+          run.unshift(target);
+          run = run.slice(0, 10);
+        }
+      }
+      return run;
     }
 
-    let QUESTIONS = pickRunQuestions();
+    function getArticleUrlForQuestion(q) {
+      if (!q) return "prices/index.html";
+      const codeMap = {
+        ZRH: "big-mac-zurich.html", BSL: "big-mac-zurich.html", GVA: "big-mac-zurich.html", BRN: "big-mac-zurich.html",
+        JFK: "nyc-ramen-tip.html", NYC: "nyc-ramen-tip.html",
+        SFO: "san-francisco-rent.html", YYZ: "san-francisco-rent.html", DUB: "san-francisco-rent.html", LCY: "san-francisco-rent.html", LUX: "san-francisco-rent.html",
+        SIN: "singapore-gap.html", SIN2: "singapore-gap.html", SIN3: "singapore-gap.html",
+        BKK: "bangkok-gap.html", BKK2: "bangkok-gap.html", CNX: "bangkok-gap.html",
+        SYD: "sydney-haircut.html", MEL: "sydney-haircut.html", AKL: "sydney-haircut.html", BNE: "sydney-haircut.html", ZQN: "sydney-haircut.html",
+        OSL: "nordic-prices.html", KEF: "nordic-prices.html", CPH: "nordic-prices.html", ARN: "nordic-prices.html", HEL: "nordic-prices.html", BGO: "nordic-prices.html", GOT: "nordic-prices.html",
+        SEL: "asia-price-rise.html", PUS: "asia-price-rise.html", HKG: "asia-price-rise.html", HKG2: "asia-price-rise.html",
+        LHR: "london-paris-inflation.html", CDG: "london-paris-inflation.html", MAN: "london-paris-inflation.html", EDI: "london-paris-inflation.html", ORY: "london-paris-inflation.html", NCE: "london-paris-inflation.html",
+        BER: "london-paris-inflation.html", MUC: "london-paris-inflation.html", VIE: "london-paris-inflation.html", BRU: "london-paris-inflation.html",
+        DXB: "dubai-doha-middle-east.html", DXB2: "dubai-doha-middle-east.html", DOH: "dubai-doha-middle-east.html", TLV: "dubai-doha-middle-east.html",
+        MEX: "south-america-prices.html", BOG: "south-america-prices.html", LIM: "south-america-prices.html", GIG: "south-america-prices.html", GRU: "south-america-prices.html", SCL: "south-america-prices.html", EZE: "south-america-prices.html",
+        LIS: "southern-eastern-europe.html", NAP: "southern-eastern-europe.html", PRG: "southern-eastern-europe.html", BUD: "southern-eastern-europe.html", WAW: "southern-eastern-europe.html", ATH: "southern-eastern-europe.html", BCN: "southern-eastern-europe.html", MAD: "southern-eastern-europe.html", ROM: "southern-eastern-europe.html", MIL: "southern-eastern-europe.html", VCE: "southern-eastern-europe.html", IST: "southern-eastern-europe.html",
+        SGN: "vietnam-indonesia-india.html", HAN: "vietnam-indonesia-india.html", DPS: "vietnam-indonesia-india.html", JKT: "vietnam-indonesia-india.html", DEL: "vietnam-indonesia-india.html", BOM: "vietnam-indonesia-india.html", KUL: "vietnam-indonesia-india.html", PEN: "vietnam-indonesia-india.html", MNL: "vietnam-indonesia-india.html", CEB: "vietnam-indonesia-india.html",
+        TPE: "taiwan-china-macau.html", TPE2: "taiwan-china-macau.html", KHH: "taiwan-china-macau.html", SHA: "taiwan-china-macau.html", PEK: "taiwan-china-macau.html", MFM: "taiwan-china-macau.html",
+        CAI: "africa-prices.html", RAK: "africa-prices.html", CPT: "africa-prices.html",
+        ORD: "us-cities-comparison.html", SEA: "us-cities-comparison.html", MIA: "us-cities-comparison.html", LAS: "us-cities-comparison.html", HNL: "us-cities-comparison.html", OGG: "us-cities-comparison.html", BOS: "us-cities-comparison.html", SAN: "us-cities-comparison.html", LAX: "us-cities-comparison.html", YVR: "us-cities-comparison.html", YUL: "us-cities-comparison.html",
+        MCM: "coffee-prices-world.html",
+        FRA: "transit-airport-costs.html", PER: "transit-airport-costs.html",
+        AMS: "hotel-prices-world.html"
+      };
+      return codeMap[q.code] ? `prices/${codeMap[q.code]}` : "prices/index.html";
+    }
+
+    function buildEmojiGrid() {
+      const icons = roundResults.map(r => r === "heal" ? "🟩" : (r === "close" ? "🟨" : "🟥"));
+      while (icons.length < 10) icons.push("⬜");
+      return icons.join("");
+    }
+
+    let QUESTIONS = pickRunQuestions(runMode, paramChallengeCode);
 
     let audioCtx = null, sfxEnabled = true, bgmStarted = false;
     const bgmAudio = document.getElementById("bgm-audio");
@@ -1490,6 +1679,17 @@ ${cause}
       document.getElementById("spec-dmg-label").textContent = t.specDmg;
       document.getElementById("spec-heal-label").textContent = t.specHeal;
       document.getElementById("start-label").textContent = t.startBtn;
+      const dailyLabelEl = document.getElementById("daily-label");
+      if (dailyLabelEl) dailyLabelEl.textContent = t.dailyBtn;
+      updateDailyBadge();
+      const railPricesEl = document.getElementById("rail-nav-prices");
+      const navPricesEl = document.getElementById("nav-prices");
+      const railHowtoEl = document.getElementById("rail-nav-howto");
+      const navHowtoEl = document.getElementById("nav-howto");
+      if (railPricesEl) railPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
+      if (navPricesEl) navPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
+      if (railHowtoEl) railHowtoEl.href = lang === "en" ? "en/index.html" : "how-to-play.html";
+      if (navHowtoEl) navHowtoEl.href = lang === "en" ? "en/index.html" : "how-to-play.html";
       document.getElementById("title-meta").textContent = t.titleMeta;
       document.getElementById("hud-stage").innerHTML = t.stageLabel(currentIndex + 1);
       document.getElementById("actual-caption").textContent = t.actualCaption;
@@ -1613,19 +1813,41 @@ ${cause}
       const kLabel = document.getElementById("poster-killer-label"), kName = document.getElementById("poster-killer-name");
       const cause = document.getElementById("poster-cause"), praise = document.getElementById("poster-praise");
       const data = document.getElementById("poster-data"), tag = document.getElementById("poster-tag");
+      const gridEl = document.getElementById("poster-grid");
+      const guideLink = document.getElementById("result-guide-link");
+      const grid = buildEmojiGrid();
+      const dailyLbl = runMode === "daily" ? getTodayKey() : "";
+
+      if (gridEl) gridEl.textContent = grid;
+      lastResultArticleUrl = lang === "en" ? "en/prices/index.html" : getArticleUrlForQuestion(q);
+      if (guideLink) {
+        guideLink.href = lastResultArticleUrl;
+        const cleanCity = (q.country[lang] || "").replace(/^[^\s]+\s+/, "");
+        guideLink.textContent = (lang === "ja" && lastResultArticleUrl !== "prices/index.html")
+          ? t.resultArticleLink(cleanCity)
+          : t.resultGuideLink;
+      }
+
+      if (runMode === "daily") {
+        lastShareUrl = `${GAME_URL}?mode=daily${lang === "en" ? "&lang=en" : ""}`;
+      } else if (!isClear && q && q.code) {
+        lastShareUrl = `${GAME_URL}?q=${encodeURIComponent(q.code)}${lang === "en" ? "&lang=en" : ""}`;
+      } else {
+        lastShareUrl = lang === "en" ? `${GAME_URL}en/` : GAME_URL;
+      }
 
       if (isClear) {
         card.classList.add("clear-card");
-        status.textContent = t.statusClear; score.textContent = "10 / 10";
+        status.textContent = runMode === "daily" ? `${t.statusClear} (${getTodayKey()})` : t.statusClear; score.textContent = "10 / 10";
         setMascotPose(posterMascot, "correct");
         kLabel.textContent = t.remainingHpLabel(hp); kName.textContent = t.killerClearTitle;
         cause.textContent = t.killerClearDesc; praise.textContent = t.resultPraise(10, true);
         data.style.display = "none"; tag.textContent = t.tagClear;
-        lastShareText = t.shareClear(hp);
+        lastShareText = t.shareClear(hp, grid, dailyLbl);
       } else {
         const death = getDeathCause(q, guess);
         card.classList.remove("clear-card");
-        status.textContent = t.statusDead; score.textContent = `${currentIndex} / 10`;
+        status.textContent = runMode === "daily" ? `${t.statusDead} (${getTodayKey()})` : t.statusDead; score.textContent = `${currentIndex} / 10`;
         setMascotPose(posterMascot, "wrong");
         kLabel.textContent = t.fatalLabel; kName.textContent = `${q.country[lang]}・${q.item[lang]}`;
         cause.textContent = death.text; praise.textContent = t.resultPraise(currentIndex, false);
@@ -1633,31 +1855,39 @@ ${cause}
         document.getElementById("res-guess").textContent = formatMoney(guess);
         document.getElementById("res-answer").textContent = formatMoney(c.price);
         tag.textContent = death.tag;
-        lastShareText = t.shareDead(currentIndex, q.country[lang], q.item[lang], death.text);
+        lastShareText = t.shareDead(currentIndex, q.country[lang], q.item[lang], death.text, grid, dailyLbl);
       }
     }
 
     function showResult(isClear, q, guess) {
       stopWaitDance();
       lastIsClear = isClear; lastGuess = guess;
+      if (runMode === "daily") { recordDailyComplete(); updateDailyBadge(); }
       renderResultText(isClear, q, guess);
       showScreen(resultScreen);
-      trackEvent("game_complete", { cleared: isClear, stage: isClear ? 10 : currentIndex, hp: hp, lang: lang });
+      trackEvent("game_complete", { cleared: isClear, stage: isClear ? 10 : currentIndex, hp: hp, lang: lang, mode: runMode });
     }
 
-    function startGame() {
+    function startGame(mode = "random", challengeCode = "") {
+      runMode = mode;
+      roundResults = [];
       playLockIn();
       startBgm();
-      QUESTIONS = pickRunQuestions();
+      QUESTIONS = pickRunQuestions(mode, challengeCode);
       currentIndex = 0; hp = MAX_HP;
       updateHpUI();
       showScreen(playScreen);
       loadQuestion(currentIndex);
-      trackEvent("game_start", { lang: lang });
+      trackEvent("game_start", { lang: lang, mode: mode, challenge: challengeCode || undefined });
     }
 
-    document.getElementById("start-btn").addEventListener("click", startGame);
-    document.getElementById("retry-btn").addEventListener("click", startGame);
+    document.getElementById("start-btn").addEventListener("click", () => startGame("random", ""));
+    document.getElementById("daily-btn").addEventListener("click", () => startGame("daily", ""));
+    document.getElementById("retry-btn").addEventListener("click", () => startGame(runMode === "daily" ? "daily" : "random", ""));
+    document.getElementById("result-guide-link").addEventListener("click", () => {
+      const q = QUESTIONS[currentIndex];
+      trackEvent("result_article_click", { code: q ? q.code : "", lang: lang, mode: runMode, href: lastResultArticleUrl });
+    });
 
     priceSlider.addEventListener("input", () => { guessAmount.textContent = formatNum(priceSlider.value); updateSliderFill(); playTick(); resetBoredTimer(); });
     minusBtn.addEventListener("click", () => {
@@ -1690,12 +1920,14 @@ ${cause}
         actualHero.classList.remove("pop-in"); void actualHero.offsetWidth; actualHero.classList.add("pop-in");
 
         if (isNearPin) {
+          roundResults.push("heal");
           hp = Math.min(MAX_HP, hp + NEAR_PIN_HEAL);
           fbPill.textContent = t.fbHeal(lastErrorRate, NEAR_PIN_HEAL);
           fbPill.className = "fb-pill heal";
           setMascotPose(fbMascot, "correct");
           playHeal();
         } else {
+          roundResults.push(isClose ? "close" : "miss");
           hp = Math.max(0, hp - damage);
           fbPill.textContent = t.fbDmg(lastErrorRate, damage);
           fbPill.className = "fb-pill dmg";
@@ -1816,13 +2048,17 @@ ${cause}
       ctx.font = "800 84px Georgia, serif";
       ctx.fillText(scoreTxt, 56, 202);
 
-      // Try drawing mascot illustration (safe on https; skips quietly if tainted under file://)
+      // Try drawing mascot illustration with multiply blending (safe on https; skips quietly if tainted under file://)
       try {
         const img = new Image();
         img.src = lastIsClear ? "images/monkey_wait_bounce.jpg" : "images/monkey_wait_groove.jpg";
         await new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
         if (img.naturalWidth > 0) {
+          ctx.save();
+          ctx.globalCompositeOperation = "multiply";
+          ctx.filter = "brightness(1.06) contrast(1.06)";
           ctx.drawImage(img, W - 216, 62, 156, 156);
+          ctx.restore();
         }
       } catch (_) {}
 
@@ -1857,9 +2093,18 @@ ${cause}
       ctx.font = "700 24px 'Noto Sans JP', sans-serif";
       wrapCanvasText(ctx, praiseTxt, 78, pY + 38, W - 156, 34, 2);
 
+      // Visual 10-question result bar
+      const gY = pY + 106;
+      const cell = 38, gap = 10, totalW = cell * 10 + gap * 9, startX = (W - totalW) / 2;
+      for (let i = 0; i < 10; i++) {
+        const st = roundResults[i];
+        ctx.fillStyle = st === "heal" ? "#14533c" : (st === "close" ? "#d97706" : (st === "miss" ? "#b93829" : "#e5dfd3"));
+        ctx.fillRect(startX + i * (cell + gap), gY, cell, 18);
+      }
+
       // Guess vs Actual
       if (!lastIsClear) {
-        const dY = pY + 108;
+        const dY = gY + 34;
         const halfW = (W - 130) / 2;
         [[document.getElementById("res-guess-label").textContent, document.getElementById("res-guess").textContent, 56],
          [document.getElementById("res-answer-label").textContent, document.getElementById("res-answer").textContent, 56 + halfW + 18]
@@ -1882,13 +2127,16 @@ ${cause}
       ctx.setLineDash([8, 6]);
       ctx.strokeStyle = "#b9ae9a";
       ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(56, H - 96); ctx.lineTo(W - 56, H - 96); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(56, H - 102); ctx.lineTo(W - 56, H - 102); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = "#44403c";
       ctx.font = "700 22px 'Noto Sans JP', sans-serif";
-      ctx.fillText(tagTxt, 56, H - 52);
+      ctx.fillText(tagTxt, 56, H - 62);
       ctx.textAlign = "right";
-      ctx.fillText("HOW MUCH, WORLD?", W - 56, H - 52);
+      ctx.fillText("HOW MUCH, WORLD?", W - 56, H - 62);
+      ctx.fillStyle = "#14533c";
+      ctx.font = "700 18px monospace";
+      ctx.fillText("saru-studio.com/how-much-world", W - 56, H - 34);
       ctx.textAlign = "left";
 
       try {
@@ -1900,30 +2148,30 @@ ${cause}
 
     document.getElementById("share-btn").addEventListener("click", () => {
       playLockIn();
-      trackEvent("share_click", { method: "x", lang: lang });
-      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(GAME_URL)}`, "_blank", "noopener,noreferrer");
+      trackEvent("share_click", { method: "x", lang: lang, mode: runMode });
+      window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(lastShareText)}&url=${encodeURIComponent(lastShareUrl)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("share-line-btn").addEventListener("click", () => {
       playLockIn();
-      trackEvent("share_click", { method: "line", lang: lang });
-      const lineText = `${lastShareText}\n${GAME_URL}`;
+      trackEvent("share_click", { method: "line", lang: lang, mode: runMode });
+      const lineText = `${lastShareText}\n${lastShareUrl}`;
       window.open(`https://line.me/R/share?text=${encodeURIComponent(lineText)}`, "_blank", "noopener,noreferrer");
     });
 
     document.getElementById("copy-btn").addEventListener("click", async () => {
       playLockIn();
-      trackEvent("share_click", { method: "copy", lang: lang });
-      const fullText = `${lastShareText}\n${GAME_URL}`;
+      trackEvent("share_click", { method: "copy", lang: lang, mode: runMode });
+      const fullText = `${lastShareText}\n${lastShareUrl}`;
       await copyTextSafe(fullText);
       showShareToast(I18N[lang].toastCopied);
     });
 
     document.getElementById("share-ig-btn").addEventListener("click", async () => {
       playLockIn();
-      trackEvent("share_click", { method: "instagram", lang: lang });
+      trackEvent("share_click", { method: "instagram", lang: lang, mode: runMode });
       const t = I18N[lang];
-      const fullText = `${lastShareText}\n${GAME_URL}`;
+      const fullText = `${lastShareText}\n${lastShareUrl}`;
       await copyTextSafe(fullText);
       const blob = await createResultPosterBlob();
       if (blob) {
@@ -1950,6 +2198,11 @@ ${cause}
     });
 
     applyLanguage(false);
+    if (paramMode === "daily") {
+      startGame("daily", "");
+    } else if (paramChallengeCode) {
+      startGame("challenge", paramChallengeCode);
+    }
   </script>
 </body>
 </html>

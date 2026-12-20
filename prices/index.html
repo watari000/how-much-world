@@ -18,6 +18,8 @@
   <meta name="description" content="『HOW MUCH, WORLD?』に収録された世界100問（各国の都市・地域別）の参考価格一覧と、日本との価格差の背景を分かりやすく解説します。" />
   <meta name="theme-color" content="#f6f2ea" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/prices/" />
+  <link rel="alternate" hreflang="ja" href="https://saru-studio.com/how-much-world/prices/" />
+  <link rel="alternate" hreflang="en" href="https://saru-studio.com/how-much-world/en/prices/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
   <meta property="og:site_name" content="HOW MUCH, WORLD?" />
   <meta property="og:title" content="世界の物価解説データベース｜HOW MUCH, WORLD?" />
@@ -30,6 +32,26 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    "name": "HOW MUCH, WORLD? 世界の物価データベース（2026年目安・全100問）",
+    "description": "世界各国の飲食・交通・サービス・ホテル・家賃の参考価格（JPY/USD・日本比）100件をまとめたデータベース。",
+    "url": "https://saru-studio.com/how-much-world/prices/",
+    "inLanguage": "ja",
+    "creator": { "@type": "Organization", "name": "Saru Studio", "url": "https://saru-studio.com/" }
+  }
+  </script>
+  <style>
+    .jp-filter-bar { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0 18px; align-items: center; }
+    .jp-filter-bar input, .jp-filter-bar select {
+      font-family: var(--font-sans); font-size: 0.9rem; padding: 9px 12px;
+      border: 1.5px solid var(--rule-strong); border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .jp-filter-bar input { flex: 1 1 220px; }
+    .jp-filter-count { font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-secondary); }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -190,6 +212,16 @@
 
       <h2>全100問・収録データ一覧（2026年目安）</h2>
       <p>序盤（34問からランダム3問）・中盤（33問からランダム4問）・終盤（33問からランダム3問）の3区分に分けて収録しています。安い地域は日本の約0.13倍、高い地域は5倍超と、世界には驚くほどの価格差があります。</p>
+      <div class="jp-filter-bar">
+        <input id="jp-db-search" type="search" placeholder="国・都市・品目で絞り込み（例：スイス、ラーメン、家賃、水）" aria-label="物価データを検索" />
+        <select id="jp-db-ratio" aria-label="日本比で絞り込み">
+          <option value="all">日本比：すべて</option>
+          <option value="cheap">日本より安い（1.0倍未満）</option>
+          <option value="mid">日本並み〜やや高い（1.0〜2.0倍）</option>
+          <option value="high">日本の2倍以上</option>
+        </select>
+        <span class="jp-filter-count" id="jp-db-count">100 / 100件</span>
+      </div>
 
       <h3>序盤ステージ：身近な飲食・日用品・ローカル飯（34問）</h3>
       <div class="table-wrap">
@@ -432,5 +464,35 @@
       <p class="footer-copy">&copy; 2026 Saru Studio — HOW MUCH, WORLD?</p>
     </div>
   </footer>
+  <script>
+    (function () {
+      const searchEl = document.getElementById("jp-db-search");
+      const ratioEl = document.getElementById("jp-db-ratio");
+      const countEl = document.getElementById("jp-db-count");
+      const rows = Array.from(document.querySelectorAll(".table-wrap tbody tr")).map(tr => {
+        const text = tr.textContent.toLowerCase();
+        const rm = tr.textContent.match(/(\d+\.\d+)倍/);
+        const ratio = rm ? parseFloat(rm[1]) : 1;
+        return { tr, text, ratio };
+      });
+      function applyFilter() {
+        const q = searchEl.value.trim().toLowerCase();
+        const r = ratioEl.value;
+        let shown = 0;
+        for (const item of rows) {
+          let ok = true;
+          if (q && !item.text.includes(q)) ok = false;
+          if (r === "cheap" && !(item.ratio < 1)) ok = false;
+          else if (r === "mid" && !(item.ratio >= 1 && item.ratio < 2)) ok = false;
+          else if (r === "high" && !(item.ratio >= 2)) ok = false;
+          item.tr.style.display = ok ? "" : "none";
+          if (ok) shown++;
+        }
+        countEl.textContent = shown + " / " + rows.length + "件";
+      }
+      searchEl.addEventListener("input", applyFilter);
+      ratioEl.addEventListener("change", applyFilter);
+    })();
+  </script>
 </body>
 </html>
