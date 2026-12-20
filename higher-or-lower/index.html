@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXJXJRSG4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JXJXJRSG4C');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4285653555710904"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高いのはどっち？世界の物価2択クイズ｜Saru Studio</title>
+  <meta name="description" content="世界100品目のリアルな価格を2択で比較！「どっちが高い？」をタップして連続正解記録に挑戦する無料ブラウザゲーム。日本語（円）・英語（ドル）対応。" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <link rel="canonical" href="https://saru-studio.com/how-much-world/higher-or-lower/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%E2%87%85%3C/text%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="Saru Studio" />
+  <meta property="og:title" content="高いのはどっち？世界の物価2択クイズ｜HIGHER OR LOWER" />
+  <meta property="og:description" content="2つの都市・商品を比べて高い方をタップ！連続正解記録に挑む無料ブラウザゲーム。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saru-studio.com/how-much-world/higher-or-lower/" />
+  <meta property="og:image" content="https://saru-studio.com/how-much-world/images/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "高いのはどっち？世界の物価2択クイズ (HIGHER OR LOWER)",
+    "url": "https://saru-studio.com/how-much-world/higher-or-lower/",
+    "image": "https://saru-studio.com/how-much-world/images/ogp.png",
+    "description": "世界100品目の参考価格から2つを並べて高い方を当てる、連続正解型の無料ブラウザクイズゲーム。",
+    "genre": ["Quiz", "Casual", "Browser Game"],
+    "playMode": "SinglePlayer",
+    "applicationCategory": "Game",
+    "operatingSystem": "Web Browser",
+    "inLanguage": ["ja", "en"],
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "publisher": { "@type": "Organization", "name": "Saru Studio", "url": "https://saru-studio.com/" }
+  }
+  </script>
+  <style>
+    :root {
+      --paper: #f6f2ea;
+      --card: #ffffff;
+      --tint: #eee8dc;
+      --rule: #d5ccbc;
+      --rule-strong: #b9ae9a;
+      --ink: #1c1917;
+      --ink-sub: #57534e;
+      --green: #14533c;
+      --green-dark: #0d3a29;
+      --green-soft: #e4efe9;
+      --red: #b93829;
+      --red-soft: #f9e8e5;
+      --font-serif: "Fraunces", "Noto Sans JP", Georgia, serif;
+      --font-mono: "IBM Plex Mono", monospace;
+      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--paper);
+      background-image: radial-gradient(rgba(28,25,23,0.05) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      min-height: 100dvh;
+    }
+    header {
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand { font-family: var(--font-serif); font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand span { color: var(--green); }
+    .top-btns { display: flex; gap: 8px; }
+    .pill {
+      font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700;
+      padding: 6px 12px; min-height: 36px; border-radius: 999px;
+      border: 1px solid var(--rule-strong); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
+      display: inline-flex; align-items: center;
+    }
+    .pill:hover { border-color: var(--ink); }
+    main {
+      flex: 1;
+      max-width: 720px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 8px 16px max(20px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+    .screen { display: none; flex-direction: column; gap: 14px; align-items: center; text-align: center; }
+    .screen.active { display: flex; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--green); }
+    h1 { font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.05; font-weight: 800; }
+    h1 span { color: var(--green); }
+    .sub { font-size: 0.94rem; color: var(--ink-sub); line-height: 1.65; max-width: 46ch; }
+    .mascot {
+      width: 120px; height: 120px; object-fit: contain;
+      mix-blend-mode: multiply; filter: brightness(1.04) contrast(1.05);
+      animation: bounce 1.4s ease-in-out infinite;
+    }
+    @keyframes bounce { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+    .btn-primary {
+      width: 100%; max-width: 340px; padding: 14px 20px; border-radius: 10px;
+      border: 1.5px solid var(--green-dark); background: var(--green); color: #fff;
+      font-family: var(--font-sans); font-size: 1rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 3px 0 var(--green-dark); text-decoration: none; display: inline-flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    .btn-primary:hover { background: #186247; }
+    .btn-primary:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-dark); }
+    .hud {
+      width: 100%; display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700;
+      padding: 8px 14px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px;
+    }
+    .hud strong { font-size: 1.2rem; color: var(--green); }
+    .prompt { font-size: 1.08rem; font-weight: 900; color: var(--ink); }
+    .versus {
+      width: 100%; display: grid; grid-template-columns: 1fr; gap: 12px; position: relative;
+    }
+    @media (min-width: 600px) { .versus { grid-template-columns: 1fr 1fr; gap: 16px; } }
+    .choice {
+      width: 100%; background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--green);
+      border-radius: 12px; padding: 18px 16px; cursor: pointer; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
+      min-height: 170px; transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .choice:hover:not(:disabled) { transform: translateY(-2px); background: #fffdf9; }
+    .choice:disabled { cursor: default; }
+    .choice.correct { background: var(--green-soft); border-color: var(--green); border-top-color: var(--green); }
+    .choice.wrong { background: var(--red-soft); border-color: var(--red); border-top-color: var(--red); }
+    .c-loc { font-size: 0.86rem; font-weight: 900; color: var(--green); background: var(--green-soft); padding: 4px 10px; border-radius: 6px; }
+    .c-emoji { font-size: 2rem; line-height: 1.1; }
+    .c-item { font-size: 1.04rem; font-weight: 900; color: var(--ink); line-height: 1.35; }
+    .c-price {
+      font-family: var(--font-mono); font-size: 1.65rem; font-weight: 700; color: var(--ink);
+      min-height: 1.4em; opacity: 0; transform: scale(0.85); transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .c-price.show { opacity: 1; transform: scale(1); }
+    .fb-bar {
+      min-height: 44px; font-weight: 900; font-size: 1rem; display: flex; align-items: center; justify-content: center; gap: 10px;
+    }
+    .fb-bar.ok { color: var(--green); }
+    .fb-bar.ng { color: var(--red); }
+    .result-box {
+      width: 100%; max-width: 380px; background: #fffdf9; border: 2px solid var(--ink); border-top: 8px solid var(--red);
+      border-radius: 14px; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+    .big-score { font-family: var(--font-serif); font-size: 3.4rem; font-weight: 800; line-height: 1; color: var(--ink); }
+    .share-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 380px; }
+    .btn-share {
+      padding: 10px 8px; border-radius: 8px; border: none; color: #fff; font-family: var(--font-sans);
+      font-size: 0.8rem; font-weight: 700; cursor: pointer; min-height: 40px;
+    }
+    .btn-x { background: var(--ink); }
+    .btn-line { background: #06a752; }
+    .btn-copy { background: #fff; color: var(--ink); border: 1.5px solid var(--rule-strong); }
+    .cross-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem; font-weight: 700; margin-top: 4px; }
+    .cross-links a { color: var(--green); }
+    footer { text-align: center; padding: 14px 16px; font-size: 0.76rem; color: var(--ink-sub); }
+    footer a { color: var(--ink-sub); margin: 0 8px; }
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="../index.html">HOW MUCH,<span>WORLD?</span></a>
+    <div class="top-btns">
+      <button class="pill" id="lang-btn" type="button">English ($)</button>
+      <a class="pill" href="../index.html" id="back-btn">10問サバイバルへ</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="screen active" id="title-sec">
+      <div class="eyebrow" id="t-eye">2択タイムチャレンジ・第2弾</div>
+      <img class="mascot" src="../images/monkey_wait_bounce.jpg" alt="" />
+      <h1 id="t-title">HIGHER OR <span>LOWER?</span></h1>
+      <p class="sub" id="t-sub">世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！</p>
+      <div class="hud" style="max-width:340px;justify-content:center;gap:14px;">
+        <span id="best-label-title">BEST</span>
+        <strong id="best-val-title">0</strong>
+      </div>
+      <button class="btn-primary" id="start-btn" type="button">スタート →</button>
+      <div class="cross-links">
+        <a href="../index.html" id="link-main">本編：10問サバイバル</a>
+        <a href="../prices/index.html" id="link-db">世界の物価解説（全100問）</a>
+        <a href="https://saru-studio.com/">Saru Studio</a>
+      </div>
+    </section>
+
+    <section class="screen" id="play-sec">
+      <div class="hud">
+        <span><span id="lbl-streak">連続正解</span> <strong id="streak-val">0</strong></span>
+        <span><span id="lbl-best">BEST</span> <strong id="best-val">0</strong></span>
+      </div>
+      <div class="prompt" id="prompt-txt">どっちのほうが価格が高い？</div>
+      <div class="versus">
+        <button class="choice" id="btn-a" type="button">
+          <div class="c-loc" id="loc-a"></div>
+          <div class="c-emoji" id="emoji-a"></div>
+          <div class="c-item" id="item-a"></div>
+          <div class="c-price" id="price-a">?</div>
+        </button>
+        <button class="choice" id="btn-b" type="button">
+          <div class="c-loc" id="loc-b"></div>
+          <div class="c-emoji" id="emoji-b"></div>
+          <div class="c-item" id="item-b"></div>
+          <div class="c-price" id="price-b">?</div>
+        </button>
+      </div>
+      <div class="fb-bar" id="fb-bar"></div>
+      <button class="btn-primary" id="next-btn" type="button" style="display:none;max-width:260px;">次の2択へ →</button>
+    </section>
+
+    <section class="screen" id="res-sec">
+      <div class="result-box">
+        <div class="eyebrow" id="res-eye">GAME OVER</div>
+        <div class="big-score" id="res-score">0</div>
+        <div id="res-sub" style="font-weight:700;color:var(--ink-sub);">連続正解！</div>
+        <div id="res-detail" style="font-size:0.86rem;color:var(--ink-sub);line-height:1.6;"></div>
+      </div>
+      <div class="share-row">
+        <button class="btn-share btn-x" id="sh-x" type="button">𝕏 で共有</button>
+        <button class="btn-share btn-line" id="sh-line" type="button">LINE</button>
+        <button class="btn-share btn-copy" id="sh-copy" type="button">コピー</button>
+      </div>
+      <button class="btn-primary" id="retry-btn" type="button">もう1回挑戦 →</button>
+      <div class="cross-links">
+        <a href="../index.html" id="res-link-main">本編：10問サバイバルで遊ぶ →</a>
+        <a href="../prices/price-map-chart.html" id="res-link-chart">全100品目の倍率チャート →</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://saru-studio.com/">Saru Studio</a>
+    <a href="../index.html">HOW MUCH, WORLD?</a>
+    <a href="../prices/index.html">Price Guide</a>
+    <a href="../privacy.html">Privacy</a>
+    <p style="margin-top:6px;">&copy; 2026 Saru Studio</p>
+  </footer>
+
+  <script>
+    const ITEMS = [{"code":"BKK","emoji":"💧","jaC":"🇹🇭 タイ・バンコク","enC":"🇹🇭 Bangkok, Thailand","jaI":"コンビニの500mlの水 1本","enI":"500ml bottled water","jpy":50,"usd":1},{"code":"SGN","emoji":"🍜","jaC":"🇻🇳 ベトナム・ホーチミン","enC":"🇻🇳 Ho Chi Minh, Vietnam","jaI":"屋台のフォー 1杯","enI":"Bowl of street pho","jpy":300,"usd":2},{"code":"BER","emoji":"🍺","jaC":"🇩🇪 ドイツ・ベルリン","enC":"🇩🇪 Berlin, Germany","jaI":"スーパーの500mlビール","enI":"500ml store beer","jpy":200,"usd":1},{"code":"TPE","emoji":"🧋","jaC":"🇹🇼 台湾・台北","enC":"🇹🇼 Taipei, Taiwan","jaI":"タピオカミルクティー 1杯","enI":"Bubble milk tea","jpy":300,"usd":2},{"code":"KUL","emoji":"🍛","jaC":"🇲🇾 マレーシア・クアラルンプール","enC":"🇲🇾 Kuala Lumpur, Malaysia","jaI":"食堂のナシゴレン 1皿","enI":"Local nasi goreng","jpy":250,"usd":2},{"code":"MEX","emoji":"🌮","jaC":"🇲🇽 メキシコ・メキシコシティ","enC":"🇲🇽 Mexico City, Mexico","jaI":"屋台のタコス 1個","enI":"Single street taco","jpy":150,"usd":1},{"code":"IST","emoji":"🥖","jaC":"🇹🇷 トルコ・イスタンブール","enC":"🇹🇷 Istanbul, Turkey","jaI":"屋台のサバサンド 1本","enI":"Street fish sandwich","jpy":450,"usd":3},{"code":"MNL","emoji":"🍗","jaC":"🇵🇭 フィリピン・マニラ","enC":"🇵🇭 Manila, Philippines","jaI":"定番ファストフードのチキンセット","enI":"Fast-food chicken meal","jpy":400,"usd":3},{"code":"BCN","emoji":"🥐","jaC":"🇪🇸 スペイン・バルセロナ","enC":"🇪🇸 Barcelona, Spain","jaI":"街のパン屋のクロワッサン","enI":"Bakery croissant","jpy":300,"usd":2},{"code":"SIN","emoji":"🍚","jaC":"🇸🇬 シンガポール・中心部","enC":"🇸🇬 Singapore","jaI":"ホーカーのチキンライス 1皿","enI":"Hawker chicken rice","jpy":650,"usd":4},{"code":"CNX","emoji":"🥭","jaC":"🇹🇭 タイ・チェンマイ","enC":"🇹🇭 Chiang Mai, Thailand","jaI":"屋台のマンゴーもち米","enI":"Mango sticky rice","jpy":300,"usd":2},{"code":"HAN","emoji":"🥪","jaC":"🇻🇳 ベトナム・ハノイ","enC":"🇻🇳 Hanoi, Vietnam","jaI":"路上のバインミー 1本","enI":"Street banh mi","jpy":200,"usd":1},{"code":"DPS","emoji":"🥥","jaC":"🇮🇩 インドネシア・バリ","enC":"🇮🇩 Bali, Indonesia","jaI":"ワルンのナシチャンプル","enI":"Warung nasi campur","jpy":350,"usd":2},{"code":"JKT","emoji":"🥤","jaC":"🇮🇩 インドネシア・ジャカルタ","enC":"🇮🇩 Jakarta, Indonesia","jaI":"コンビニの500mlコーラ","enI":"500ml bottled cola","jpy":80,"usd":1},{"code":"DEL","emoji":"🫓","jaC":"🇮🇳 インド・ニューデリー","enC":"🇮🇳 New Delhi, India","jaI":"ローカル食堂のカレー定食","enI":"Local thali set","jpy":250,"usd":2},{"code":"BOM","emoji":"☕","jaC":"🇮🇳 インド・ムンバイ","enC":"🇮🇳 Mumbai, India","jaI":"屋台のマサラチャイ 1杯","enI":"Street masala chai","jpy":50,"usd":1},{"code":"KHH","emoji":"🥟","jaC":"🇹🇼 台湾・高雄","enC":"🇹🇼 Kaohsiung, Taiwan","jaI":"屋台のルーロー飯（小）","enI":"Small braised pork rice","jpy":200,"usd":1},{"code":"PEN","emoji":"🍜","jaC":"🇲🇾 マレーシア・ペナン","enC":"🇲🇾 Penang, Malaysia","jaI":"屋台の焼きそば（チャークイティオ）","enI":"Street char kway teow","jpy":300,"usd":2},{"code":"CEB","emoji":"💧","jaC":"🇵🇭 フィリピン・セブ","enC":"🇵🇭 Cebu, Philippines","jaI":"スーパーの1Lの水 1本","enI":"1L bottled water","jpy":70,"usd":1},{"code":"SHA","emoji":"🥟","jaC":"🇨🇳 中国・上海","enC":"🇨🇳 Shanghai, China","jaI":"地元店の焼き小籠包 4個","enI":"4 pan-fried soup buns","jpy":250,"usd":2},{"code":"PEK","emoji":"🚇","jaC":"🇨🇳 中国・北京","enC":"🇨🇳 Beijing, China","jaI":"地下鉄の初乗り運賃","enI":"Subway base fare","jpy":60,"usd":1},{"code":"PUS","emoji":"🐟","jaC":"🇰🇷 韓国・釜山","enC":"🇰🇷 Busan, South Korea","jaI":"屋台のトッポッキ 1皿","enI":"Street tteokbokki","jpy":450,"usd":3},{"code":"LIS","emoji":"🧁","jaC":"🇵🇹 ポルトガル・リスボン","enC":"🇵🇹 Lisbon, Portugal","jaI":"名物のエッグタルト 1個","enI":"Pastel de nata (1 pc)","jpy":250,"usd":2},{"code":"NAP","emoji":"☕","jaC":"🇮🇹 イタリア・ナポリ","enC":"🇮🇹 Naples, Italy","jaI":"バールの立飲エスプレッソ","enI":"Standing espresso","jpy":200,"usd":1},{"code":"PRG","emoji":"🍺","jaC":"🇨🇿 チェコ・プラハ","enC":"🇨🇿 Prague, Czechia","jaI":"パブの生ビール 500ml","enI":"Pub draft beer (500ml)","jpy":450,"usd":3},{"code":"BUD","emoji":"🥐","jaC":"🇭🇺 ハンガリー・ブダペスト","enC":"🇭🇺 Budapest, Hungary","jaI":"パン屋のデニッシュ 1個","enI":"Bakery pastry","jpy":250,"usd":2},{"code":"WAW","emoji":"🥟","jaC":"🇵🇱 ポーランド・ワルシャワ","enC":"🇵🇱 Warsaw, Poland","jaI":"食堂のピエロギ 1皿","enI":"Plate of pierogi","jpy":750,"usd":5},{"code":"ATH","emoji":"🥙","jaC":"🇬🇷 ギリシャ・アテネ","enC":"🇬🇷 Athens, Greece","jaI":"街角のギロス（ピタパン）","enI":"Street gyros wrap","jpy":600,"usd":4},{"code":"CAI","emoji":"🥙","jaC":"🇪🇬 エジプト・カイロ","enC":"🇪🇬 Cairo, Egypt","jaI":"国民食コシャリ 1杯","enI":"Bowl of koshary","jpy":150,"usd":1},{"code":"RAK","emoji":"🍊","jaC":"🇲🇦 モロッコ・マラケシュ","enC":"🇲🇦 Marrakech, Morocco","jaI":"屋台の搾りたてオレンジジュース","enI":"Fresh orange juice","jpy":150,"usd":1},{"code":"BOG","emoji":"☕","jaC":"🇨🇴 コロンビア・ボゴタ","enC":"🇨🇴 Bogota, Colombia","jaI":"街のコーヒーショップのドリップ","enI":"Local drip coffee","jpy":200,"usd":1},{"code":"LIM","emoji":"🍋","jaC":"🇵🇪 ペルー・リマ","enC":"🇵🇪 Lima, Peru","jaI":"地元食堂のランチ定食（メニュー）","enI":"Local lunch set (menu)","jpy":600,"usd":4},{"code":"GIG","emoji":"🥤","jaC":"🇧🇷 ブラジル・リオ","enC":"🇧🇷 Rio de Janeiro, Brazil","jaI":"ビーチのココナッツジュース","enI":"Beach coconut water","jpy":300,"usd":2},{"code":"CPT","emoji":"☕","jaC":"🇿🇦 南アフリカ・ケープタウン","enC":"🇿🇦 Cape Town, South Africa","jaI":"カフェのカプチーノ 1杯","enI":"Cafe cappuccino","jpy":350,"usd":2},{"code":"SEL","emoji":"🚕","jaC":"🇰🇷 韓国・ソウル","enC":"🇰🇷 Seoul, South Korea","jaI":"タクシーの初乗り運賃","enI":"Taxi base fare","jpy":550,"usd":4},{"code":"LHR","emoji":"☕","jaC":"🇬🇧 イギリス・ロンドン","enC":"🇬🇧 London, UK","jaI":"街のカフェのラテ 1杯","enI":"Cafe latte (regular)","jpy":850,"usd":6},{"code":"ZRH","emoji":"🍔","jaC":"🇨🇭 スイス・チューリッヒ","enC":"🇨🇭 Zurich, Switzerland","jaI":"ビッグマック単品 1個","enI":"Big Mac (a la carte)","jpy":1350,"usd":9},{"code":"OSL","emoji":"🎬","jaC":"🇳🇴 ノルウェー・オスロ","enC":"🇳🇴 Oslo, Norway","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2500,"usd":17},{"code":"FCO","emoji":"🍨","jaC":"🇮🇹 イタリア・ローマ","enC":"🇮🇹 Rome, Italy","jaI":"ジェラート（カップ2種）","enI":"Gelato (2-scoop cup)","jpy":650,"usd":4},{"code":"CDG","emoji":"🚇","jaC":"🇫🇷 フランス・パリ","enC":"🇫🇷 Paris, France","jaI":"地下鉄メトロ 1回券","enI":"Single Metro ticket","jpy":400,"usd":3},{"code":"HKG","emoji":"🥢","jaC":"🇭🇰 香港・市街地","enC":"🇭🇰 Hong Kong","jaI":"茶餐廳（食堂）のランチ","enI":"Cha chaan teng lunch","jpy":1100,"usd":7},{"code":"DXB","emoji":"🥤","jaC":"🇦🇪 UAE・ドバイ","enC":"🇦🇪 Dubai, UAE","jaI":"カフェのトールラテ 1杯","enI":"Tall cafe latte","jpy":900,"usd":6},{"code":"YVR","emoji":"🥪","jaC":"🇨🇦 カナダ・バンクーバー","enC":"🇨🇦 Vancouver, Canada","jaI":"ベーカリーのサンドイッチ","enI":"Bakery sandwich","jpy":1800,"usd":12},{"code":"HNL","emoji":"🥣","jaC":"🇺🇸 アメリカ・ホノルル","enC":"🇺🇸 Honolulu, Hawaii","jaI":"アサイボウル 1個","enI":"Acai bowl","jpy":2400,"usd":16},{"code":"MEL","emoji":"☕","jaC":"🇦🇺 オーストラリア・メルボルン","enC":"🇦🇺 Melbourne, Australia","jaI":"カフェのフラットホワイト","enI":"Flat white coffee","jpy":650,"usd":4},{"code":"AKL","emoji":"🐟","jaC":"🇳🇿 ニュージーランド・オークランド","enC":"🇳🇿 Auckland, New Zealand","jaI":"フィッシュ＆チップス 1人前","enI":"Fish & chips serving","jpy":1500,"usd":10},{"code":"MAD","emoji":"🍻","jaC":"🇪🇸 スペイン・マドリード","enC":"🇪🇸 Madrid, Spain","jaI":"バルの生ビール 1杯","enI":"Bar draft beer","jpy":650,"usd":4},{"code":"MXP","emoji":"🍕","jaC":"🇮🇹 イタリア・ミラノ","enC":"🇮🇹 Milan, Italy","jaI":"ピッツェリアのマルゲリータ","enI":"Margherita pizza","jpy":2100,"usd":14},{"code":"MUC","emoji":"🥨","jaC":"🇩🇪 ドイツ・ミュンヘン","enC":"🇩🇪 Munich, Germany","jaI":"ビアホールのビール 1L","enI":"1L beer hall stein","jpy":1900,"usd":13},{"code":"VIE","emoji":"🍰","jaC":"🇦🇹 オーストリア・ウィーン","enC":"🇦🇹 Vienna, Austria","jaI":"老舗カフェのケーキ 1個","enI":"Traditional cafe cake","jpy":1100,"usd":7},{"code":"BRU","emoji":"🧇","jaC":"🇧🇪 ベルギー・ブリュッセル","enC":"🇧🇪 Brussels, Belgium","jaI":"街角のベルギーワッフル（トッピング込）","enI":"Belgian waffle w/ topping","jpy":950,"usd":6},{"code":"ARN","emoji":"☕","jaC":"🇸🇪 スウェーデン・ストックホルム","enC":"🇸🇪 Stockholm, Sweden","jaI":"フィーカ（ラテ＋シナモンロール）","enI":"Latte + cinnamon bun","jpy":1500,"usd":10},{"code":"HEL","emoji":"🚌","jaC":"🇫🇮 フィンランド・ヘルシンキ","enC":"🇫🇮 Helsinki, Finland","jaI":"市電・バスの1回券","enI":"Single transit ticket","jpy":550,"usd":4},{"code":"MAN","emoji":"🍔","jaC":"🇬🇧 イギリス・マンチェスター","enC":"🇬🇧 Manchester, UK","jaI":"ファストフードのセット","enI":"Fast-food combo meal","jpy":1500,"usd":10},{"code":"EDI","emoji":"🎬","jaC":"🇬🇧 イギリス・エディンバラ","enC":"🇬🇧 Edinburgh, UK","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2200,"usd":15},{"code":"ORD","emoji":"🌭","jaC":"🇺🇸 アメリカ・シカゴ","enC":"🇺🇸 Chicago, USA","jaI":"名物ホットドッグ＋飲み物","enI":"Hot dog + drink","jpy":1650,"usd":11},{"code":"SEA","emoji":"☕","jaC":"🇺🇸 アメリカ・シアトル","enC":"🇺🇸 Seattle, USA","jaI":"カフェのトールラテ（税込）","enI":"Tall cafe latte (w/ tax)","jpy":950,"usd":6},{"code":"MIA","emoji":"🍹","jaC":"🇺🇸 アメリカ・マイアミ","enC":"🇺🇸 Miami, USA","jaI":"カフェのスムージー 1杯","enI":"Cafe smoothie","jpy":1500,"usd":10},{"code":"LAS","emoji":"🍔","jaC":"🇺🇸 アメリカ・ラスベガス","enC":"🇺🇸 Las Vegas, USA","jaI":"大通りのハンバーガー単品","enI":"Strip burger (a la carte)","jpy":2200,"usd":15},{"code":"YUL","emoji":"🥯","jaC":"🇨🇦 カナダ・モントリオール","enC":"🇨🇦 Montreal, Canada","jaI":"カフェのベーグル＋コーヒー","enI":"Bagel + coffee","jpy":1200,"usd":8},{"code":"DOH","emoji":"🚇","jaC":"🇶🇦 カタール・ドーハ","enC":"🇶🇦 Doha, Qatar","jaI":"地下鉄メトロの1日乗車券","enI":"Metro day pass","jpy":300,"usd":2},{"code":"TLV","emoji":"🥙","jaC":"🇮🇱 イスラエル・テルアビブ","enC":"🇮🇱 Tel Aviv, Israel","jaI":"街角のファラフェルサンド","enI":"Street falafel pita","jpy":1400,"usd":9},{"code":"MFM","emoji":"🥧","jaC":"🇲🇴 マカオ・市街地","enC":"🇲🇴 Macau","jaI":"カフェのドリンク＋エッグタルト","enI":"Drink + egg tart","jpy":1050,"usd":7},{"code":"SCL","emoji":"🚇","jaC":"🇨🇱 チリ・サンティアゴ","enC":"🇨🇱 Santiago, Chile","jaI":"地下鉄の片道運賃","enI":"Single metro ride","jpy":150,"usd":1},{"code":"EZE","emoji":"🥩","jaC":"🇦🇷 アルゼンチン・ブエノスアイレス","enC":"🇦🇷 Buenos Aires, Argentina","jaI":"レストランのステーキ 1皿","enI":"Steakhouse plate","jpy":3200,"usd":21},{"code":"GRU","emoji":"🍱","jaC":"🇧🇷 ブラジル・サンパウロ","enC":"🇧🇷 Sao Paulo, Brazil","jaI":"ビジネス街の量り売りランチ","enI":"Pay-by-weight lunch","jpy":1400,"usd":9},{"code":"BNE","emoji":"🎬","jaC":"🇦🇺 オーストラリア・ブリスベン","enC":"🇦🇺 Brisbane, Australia","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2400,"usd":16},{"code":"JFK","emoji":"🍥","jaC":"🇺🇸 アメリカ・ニューヨーク","enC":"🇺🇸 New York, USA","jaI":"ラーメン1杯（税・チップ込）","enI":"Ramen (tax + tip)","jpy":3800,"usd":25},{"code":"SYD","emoji":"💇","jaC":"🇦🇺 オーストラリア・シドニー","enC":"🇦🇺 Sydney, Australia","jaI":"美容院の男性カット代","enI":"Men's haircut","jpy":6500,"usd":43},{"code":"SFO","emoji":"🏙️","jaC":"🇺🇸 アメリカ・サンフランシスコ","enC":"🇺🇸 San Francisco, USA","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":420000,"usd":2800},{"code":"KEF","emoji":"🍲","jaC":"🇮🇸 アイスランド・レイキャビク","enC":"🇮🇸 Reykjavik, Iceland","jaI":"レストランのラムスープ 1杯","enI":"Restaurant lamb soup","jpy":3500,"usd":23},{"code":"CPH","emoji":"🍽️","jaC":"🇩🇰 デンマーク・コペンハーゲン","enC":"🇩🇰 Copenhagen, Denmark","jaI":"カフェのランチセット","enI":"Cafe lunch set","jpy":3300,"usd":22},{"code":"GVA","emoji":"🧀","jaC":"🇨🇭 スイス・ジュネーブ","enC":"🇨🇭 Geneva, Switzerland","jaI":"チーズフォンデュ 1人前","enI":"Cheese fondue (per person)","jpy":6000,"usd":40},{"code":"LAX","emoji":"🚗","jaC":"🇺🇸 アメリカ・ロサンゼルス","enC":"🇺🇸 Los Angeles, USA","jaI":"空港→市内の配車（Uber等）","enI":"Airport-to-city rideshare","jpy":9500,"usd":63},{"code":"AMS","emoji":"🏨","jaC":"🇳🇱 オランダ・アムステルダム","enC":"🇳🇱 Amsterdam, Netherlands","jaI":"中心部の普通ホテル 1泊","enI":"Mid-range hotel (1 night)","jpy":38000,"usd":250},{"code":"YYZ","emoji":"🏢","jaC":"🇨🇦 カナダ・トロント","enC":"🇨🇦 Toronto, Canada","jaI":"都会のワンルーム月家賃","enI":"Downtown studio rent","jpy":280000,"usd":1900},{"code":"DUB","emoji":"🏠","jaC":"🇮🇪 アイルランド・ダブリン","enC":"🇮🇪 Dublin, Ireland","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":330000,"usd":2200},{"code":"LCY","emoji":"🏢","jaC":"🇬🇧 イギリス・ロンドン","enC":"🇬🇧 London, UK","jaI":"都会のワンルーム月家賃","enI":"Central studio rent","jpy":380000,"usd":2500},{"code":"NYC","emoji":"🏨","jaC":"🇺🇸 アメリカ・ニューヨーク","enC":"🇺🇸 New York, USA","jaI":"マンハッタン普通ホテル 1泊","enI":"Manhattan hotel (1 night)","jpy":48000,"usd":320},{"code":"BOS","emoji":"🦞","jaC":"🇺🇸 アメリカ・ボストン","enC":"🇺🇸 Boston, USA","jaI":"ロブスターロール 1個（税・チップ込）","enI":"Lobster roll (tax + tip)","jpy":5400,"usd":36},{"code":"OGG","emoji":"🏨","jaC":"🇺🇸 アメリカ・ホノルル","enC":"🇺🇸 Honolulu, Hawaii","jaI":"ワイキキ周辺ホテル 1泊","enI":"Waikiki hotel (1 night)","jpy":52000,"usd":350},{"code":"SAN","emoji":"💇","jaC":"🇺🇸 アメリカ・サンディエゴ","enC":"🇺🇸 San Diego, USA","jaI":"美容院の男性カット（チップ込）","enI":"Men's haircut (w/ tip)","jpy":7500,"usd":50},{"code":"BSL","emoji":"💇","jaC":"🇨🇭 スイス・チューリッヒ","enC":"🇨🇭 Zurich, Switzerland","jaI":"美容院の男性カット代","enI":"Men's haircut","jpy":11000,"usd":73},{"code":"BRN","emoji":"🏨","jaC":"🇨🇭 スイス・ベルン","enC":"🇨🇭 Bern, Switzerland","jaI":"中心部の普通ホテル 1泊","enI":"Mid-range hotel (1 night)","jpy":42000,"usd":280},{"code":"ORY","emoji":"🏨","jaC":"🇫🇷 フランス・パリ","enC":"🇫🇷 Paris, France","jaI":"中心部の普通ホテル 1泊","enI":"Central Paris hotel (1 night)","jpy":36000,"usd":240},{"code":"NCE","emoji":"🍽️","jaC":"🇫🇷 フランス・ニース","enC":"🇫🇷 Nice, France","jaI":"海沿いレストランのディナー 1人","enI":"Seafront dinner (1 person)","jpy":8500,"usd":57},{"code":"MCM","emoji":"☕","jaC":"🇲🇨 モナコ・モンテカルロ","enC":"🇲🇨 Monte Carlo, Monaco","jaI":"高級広場カフェのエスプレッソ","enI":"Square-side espresso","jpy":1400,"usd":9},{"code":"LUX","emoji":"🏠","jaC":"🇱🇺 ルクセンブルク・市街地","enC":"🇱🇺 Luxembourg City","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":300000,"usd":2000},{"code":"BGO","emoji":"🍣","jaC":"🇳🇴 ノルウェー・ベルゲン","enC":"🇳🇴 Bergen, Norway","jaI":"魚市場のシーフードプレート","enI":"Fish market seafood plate","jpy":5200,"usd":35},{"code":"GOT","emoji":"🏋️","jaC":"🇸🇪 スウェーデン・ヨーテボリ","enC":"🇸🇪 Gothenburg, Sweden","jaI":"一般的なジムの月額会費","enI":"Monthly gym membership","jpy":7500,"usd":50},{"code":"FRA","emoji":"🚕","jaC":"🇩🇪 ドイツ・フランクフルト","enC":"🇩🇪 Frankfurt, Germany","jaI":"空港→中央駅のタクシー","enI":"Airport-to-city taxi","jpy":7000,"usd":47},{"code":"VCE","emoji":"🛶","jaC":"🇮🇹 イタリア・ベネチア","enC":"🇮🇹 Venice, Italy","jaI":"ゴンドラ貸切（昼・30分目安）","enI":"Gondola ride (30 min)","jpy":15000,"usd":100},{"code":"SIN2","emoji":"🏠","jaC":"🇸🇬 シンガポール・中心部","enC":"🇸🇬 Singapore","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":360000,"usd":2400},{"code":"SIN3","emoji":"🍹","jaC":"🇸🇬 シンガポール・マリーナ地区","enC":"🇸🇬 Marina Bay, Singapore","jaI":"高層バーのカクテル 1杯","enI":"Rooftop bar cocktail","jpy":4200,"usd":28},{"code":"HKG2","emoji":"🏠","jaC":"🇭🇰 香港・市街地","enC":"🇭🇰 Hong Kong","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":290000,"usd":1950},{"code":"DXB2","emoji":"🏨","jaC":"🇦🇪 UAE・ドバイ","enC":"🇦🇪 Dubai, UAE","jaI":"市街地の4つ星ホテル 1泊","enI":"4-star city hotel (1 night)","jpy":32000,"usd":210},{"code":"PER","emoji":"🚗","jaC":"🇦🇺 オーストラリア・パース","enC":"🇦🇺 Perth, Australia","jaI":"空港→市内のタクシー","enI":"Airport-to-city taxi","jpy":5500,"usd":37},{"code":"ZQN","emoji":"🏨","jaC":"🇳🇿 ニュージーランド・クイーンズタウン","enC":"🇳🇿 Queenstown, New Zealand","jaI":"湖畔エリアの普通ホテル 1泊","enI":"Lake-town hotel (1 night)","jpy":31000,"usd":210},{"code":"BKK2","emoji":"🍹","jaC":"🇹🇭 タイ・バンコク","enC":"🇹🇭 Bangkok, Thailand","jaI":"高級ルーフトップバーのカクテル","enI":"Luxury rooftop cocktail","jpy":2600,"usd":17},{"code":"TPE2","emoji":"🏨","jaC":"🇹🇼 台湾・台北","enC":"🇹🇼 Taipei, Taiwan","jaI":"中心部の普通ビジネスホテル 1泊","enI":"Central city hotel (1 night)","jpy":16000,"usd":107}];
+    const GAME_URL_BASE = "https://saru-studio.com/how-much-world/higher-or-lower/";
+    const params = new URLSearchParams(window.location.search);
+    const pLang = (params.get("lang") || "").toLowerCase();
+    const browserLang = (navigator.languages && navigator.languages[0]) || navigator.language || "en";
+    let lang = (pLang === "ja" || pLang === "en") ? pLang : (browserLang.toLowerCase().startsWith("ja") ? "ja" : "en");
+
+    const T = {
+      ja: {
+        toggle: "English ($)", back: "10問サバイバルへ", eye: "2択クイズ・第2弾",
+        sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
+        start: "スタート →", prompt: "どっちのほうが価格が高い？",
+        streak: "連続正解", best: "BEST", ok: "正解！", ng: "ざんねん！",
+        next: "次の2択へ →", seeRes: "結果を見る →", retry: "もう1回挑戦 →",
+        resSub: (n) => n + "問 連続正解！",
+        resMain: "本編：10問サバイバルで遊ぶ →", resChart: "全100品目の倍率チャート →",
+        share: (n) => "【高いのはどっち？世界の物価2択】\n" + n + "問 連続正解しました！\n#HowMuchWorld #SaruStudio",
+        copied: "コピーしました！", shX: "𝕏 で共有", shCopy: "コピー",
+        db: "世界の物価解説（全100問）", main: "本編：10問サバイバル"
+      },
+      en: {
+        toggle: "日本語 (¥)", back: "Survival Quiz", eye: "2-CHOICE QUIZ · GAME #2",
+        sub: "Two global items appear side by side. Tap the pricier one! One miss ends your streak.",
+        start: "START →", prompt: "Which one costs MORE?",
+        streak: "STREAK", best: "BEST", ok: "CORRECT!", ng: "NOPE!",
+        next: "NEXT PAIR →", seeRes: "SEE RESULT →", retry: "PLAY AGAIN →",
+        resSub: (n) => n + " in a row!",
+        resMain: "Play the 10-Q Survival Quiz →", resChart: "Global Price Ladder Chart →",
+        share: (n) => "[HIGHER OR LOWER: WORLD PRICES]\nI got " + n + " in a row!\n#HowMuchWorld #SaruStudio",
+        copied: "Copied!", shX: "Share on 𝕏", shCopy: "Copy",
+        db: "100-Item Price Database", main: "Play Survival Quiz"
+      }
+    };
+
+    function track(name, p) { try { if (typeof gtag === "function") gtag("event", name, p || {}); } catch (_) {} }
+    function fmtPrice(item) { return lang === "ja" ? "¥" + item.jpy.toLocaleString("en-US") : "$" + item.usd.toLocaleString("en-US"); }
+    function valOf(item) { return lang === "ja" ? item.jpy : item.usd; }
+    function getBest() { try { return Number(localStorage.getItem("hmw_hol_best") || "0"); } catch (_) { return 0; } }
+    function setBest(v) { try { localStorage.setItem("hmw_hol_best", String(v)); } catch (_) {} }
+
+    let streak = 0, best = getBest(), pair = [null, null], locked = false, lastWrong = "";
+
+    function show(id) {
+      ["title-sec", "play-sec", "res-sec"].forEach(s => document.getElementById(s).classList.toggle("active", s === id));
+    }
+    function applyLang() {
+      const t = T[lang];
+      document.documentElement.lang = lang;
+      document.getElementById("lang-btn").textContent = t.toggle;
+      document.getElementById("back-btn").textContent = t.back;
+      document.getElementById("back-btn").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
+      document.getElementById("t-eye").textContent = t.eye;
+      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("start-btn").textContent = t.start;
+      document.getElementById("prompt-txt").textContent = t.prompt;
+      document.getElementById("lbl-streak").textContent = t.streak;
+      document.getElementById("lbl-best").textContent = t.best;
+      document.getElementById("best-label-title").textContent = t.best;
+      document.getElementById("best-val-title").textContent = best;
+      document.getElementById("best-val").textContent = best;
+      document.getElementById("retry-btn").textContent = t.retry;
+      document.getElementById("sh-x").textContent = t.shX;
+      document.getElementById("sh-copy").textContent = t.shCopy;
+      document.getElementById("link-main").textContent = t.main;
+      document.getElementById("link-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
+      document.getElementById("link-db").textContent = t.db;
+      document.getElementById("link-db").href = lang === "en" ? "../en/prices/index.html" : "../prices/index.html";
+      document.getElementById("res-link-main").textContent = t.resMain;
+      document.getElementById("res-link-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
+      document.getElementById("res-link-chart").textContent = t.resChart;
+      document.getElementById("res-link-chart").href = lang === "en" ? "../en/prices/price-chart.html" : "../prices/price-map-chart.html";
+      if (pair[0] && pair[1]) renderPair();
+    }
+
+    function pickPair() {
+      const i = Math.floor(Math.random() * ITEMS.length);
+      let j = Math.floor(Math.random() * ITEMS.length);
+      let guard = 0;
+      while ((j === i || ITEMS[j].usd === ITEMS[i].usd || ITEMS[j].jpy === ITEMS[i].jpy) && guard++ < 50) {
+        j = Math.floor(Math.random() * ITEMS.length);
+      }
+      pair = [ITEMS[i], ITEMS[j]];
+      locked = false;
+      renderPair();
+    }
+
+    function renderPair() {
+      ["a", "b"].forEach((k, idx) => {
+        const it = pair[idx];
+        document.getElementById("loc-" + k).textContent = lang === "ja" ? it.jaC : it.enC;
+        document.getElementById("emoji-" + k).textContent = it.emoji;
+        document.getElementById("item-" + k).textContent = lang === "ja" ? it.jaI : it.enI;
+        if (!locked) {
+          document.getElementById("price-" + k).textContent = "?";
+          document.getElementById("price-" + k).classList.remove("show");
+          const btn = document.getElementById("btn-" + k);
+          btn.disabled = false; btn.classList.remove("correct", "wrong");
+        } else {
+          document.getElementById("price-" + k).textContent = fmtPrice(it);
+        }
+      });
+      if (!locked) {
+        document.getElementById("fb-bar").textContent = "";
+        document.getElementById("fb-bar").className = "fb-bar";
+        document.getElementById("next-btn").style.display = "none";
+      }
+    }
+
+    function choose(idx) {
+      if (locked) return;
+      locked = true;
+      const other = idx === 0 ? 1 : 0;
+      const win = valOf(pair[idx]) >= valOf(pair[other]);
+      ["a", "b"].forEach((k, i) => {
+        const pEl = document.getElementById("price-" + k);
+        pEl.textContent = fmtPrice(pair[i]);
+        pEl.classList.add("show");
+        document.getElementById("btn-" + k).disabled = true;
+      });
+      const fb = document.getElementById("fb-bar");
+      const nextBtn = document.getElementById("next-btn");
+      if (win) {
+        streak++;
+        if (streak > best) { best = streak; setBest(best); }
+        document.getElementById("streak-val").textContent = streak;
+        document.getElementById("best-val").textContent = best;
+        document.getElementById("best-val-title").textContent = best;
+        document.getElementById("btn-" + (idx === 0 ? "a" : "b")).classList.add("correct");
+        fb.textContent = T[lang].ok; fb.className = "fb-bar ok";
+        nextBtn.textContent = T[lang].next;
+        nextBtn.onclick = () => pickPair();
+      } else {
+        document.getElementById("btn-" + (idx === 0 ? "a" : "b")).classList.add("wrong");
+        document.getElementById("btn-" + (other === 0 ? "a" : "b")).classList.add("correct");
+        fb.textContent = T[lang].ng; fb.className = "fb-bar ng";
+        const aName = lang === "ja" ? (pair[0].jaC + "・" + pair[0].jaI) : (pair[0].enI + " (" + pair[0].enC + ")");
+        const bName = lang === "ja" ? (pair[1].jaC + "・" + pair[1].jaI) : (pair[1].enI + " (" + pair[1].enC + ")");
+        lastWrong = aName + ": " + fmtPrice(pair[0]) + "  vs  " + bName + ": " + fmtPrice(pair[1]);
+        nextBtn.textContent = T[lang].seeRes;
+        nextBtn.onclick = () => showResult();
+      }
+      nextBtn.style.display = "inline-flex";
+    }
+
+    function showResult() {
+      document.getElementById("res-score").textContent = streak;
+      document.getElementById("res-sub").textContent = T[lang].resSub(streak);
+      document.getElementById("res-detail").textContent = lastWrong;
+      show("res-sec");
+      track("hol_game_over", { streak, best, lang });
+    }
+
+    function start() {
+      streak = 0;
+      document.getElementById("streak-val").textContent = "0";
+      show("play-sec");
+      pickPair();
+      track("hol_start", { lang });
+    }
+
+    document.getElementById("lang-btn").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; applyLang(); });
+    document.getElementById("start-btn").addEventListener("click", start);
+    document.getElementById("retry-btn").addEventListener("click", start);
+    document.getElementById("btn-a").addEventListener("click", () => choose(0));
+    document.getElementById("btn-b").addEventListener("click", () => choose(1));
+
+    const getShareUrl = () => GAME_URL_BASE + (lang === "en" ? "?lang=en" : "");
+    document.getElementById("sh-x").addEventListener("click", async () => {
+      track("hol_share_click", { method: "x", streak, lang });
+      const text = T[lang].share(streak);
+      const url = getShareUrl();
+      const isMobile = (window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (isMobile && typeof navigator.share === "function") {
+        try { await navigator.share({ title: "HIGHER OR LOWER?", text, url }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+      }
+      window.open("https://x.com/intent/post?text=" + encodeURIComponent(text) + "&url=" + encodeURIComponent(url), "_blank", "noopener,noreferrer");
+    });
+    document.getElementById("sh-line").addEventListener("click", () => {
+      track("hol_share_click", { method: "line", streak, lang });
+      window.open("https://line.me/R/share?text=" + encodeURIComponent(T[lang].share(streak) + "\n" + getShareUrl()), "_blank", "noopener,noreferrer");
+    });
+    document.getElementById("sh-copy").addEventListener("click", async () => {
+      track("hol_share_click", { method: "copy", streak, lang });
+      const txt = T[lang].share(streak) + "\n" + getShareUrl();
+      try { await navigator.clipboard.writeText(txt); } catch (_) {}
+      document.getElementById("sh-copy").textContent = T[lang].copied;
+      setTimeout(() => { document.getElementById("sh-copy").textContent = T[lang].shCopy; }, 2000);
+    });
+
+    applyLang();
+  </script>
+</body>
+</html>
