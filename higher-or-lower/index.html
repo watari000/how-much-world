@@ -14,14 +14,14 @@
      crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>高いのはどっち？世界の物価2択クイズ｜Saru Studio</title>
+  <title>世界の物価2択クイズ｜HIGHER OR LOWER? — Saru Studio</title>
   <meta name="description" content="世界100品目のリアルな価格を2択で比較！「どっちが高い？」をタップして連続正解記録に挑戦する無料ブラウザゲーム。日本語（円）・英語（ドル）対応。" />
   <meta name="theme-color" content="#f6f2ea" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/higher-or-lower/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%E2%87%85%3C/text%3E%3C/svg%3E" />
   <meta property="og:site_name" content="Saru Studio" />
-  <meta property="og:title" content="高いのはどっち？世界の物価2択クイズ｜HIGHER OR LOWER" />
+  <meta property="og:title" content="世界の物価2択クイズ｜HIGHER OR LOWER?" />
   <meta property="og:description" content="2つの都市・商品を比べて高い方をタップ！連続正解記録に挑む無料ブラウザゲーム。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saru-studio.com/how-much-world/higher-or-lower/" />
@@ -35,7 +35,7 @@
   {
     "@context": "https://schema.org",
     "@type": "VideoGame",
-    "name": "高いのはどっち？世界の物価2択クイズ (HIGHER OR LOWER)",
+    "name": "世界の物価2択クイズ (HIGHER OR LOWER?)",
     "url": "https://saru-studio.com/how-much-world/higher-or-lower/",
     "image": "https://saru-studio.com/how-much-world/images/ogp.png",
     "description": "世界100品目の参考価格から2つを並べて高い方を当てる、連続正解型の無料ブラウザクイズゲーム。",
@@ -96,6 +96,7 @@
     .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--green); }
     h1 { font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.05; font-weight: 800; }
     h1 span { color: var(--green); }
+    .hero-jp { font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); margin-top: -6px; }
     .sub { font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.65; max-width: 46ch; }
     .mascot {
       width: 120px; height: 120px; object-fit: contain;
@@ -166,15 +167,16 @@
     <a class="brand" href="https://saru-studio.com/">Saru <span>Studio</span></a>
     <div class="top-btns">
       <button class="ss-pill" id="lang-btn" type="button">English ($)</button>
-      <a class="ss-pill" href="../index.html" id="back-btn">10問版へ</a>
+      <a class="ss-pill" href="../index.html" id="back-btn">物価サバイバル</a>
     </div>
   </header>
 
   <main>
     <section class="screen active" id="title-sec">
-      <div class="eyebrow" id="t-eye">2択タイムチャレンジ・第2弾</div>
+      <div class="eyebrow" id="t-eye">SARU STUDIO · GAME #2</div>
       <img class="mascot" src="../images/monkey_wait_bounce.webp" alt="" />
       <h1 id="t-title">HIGHER OR <span>LOWER?</span></h1>
+      <p class="hero-jp" id="t-jp">世界の物価2択クイズ</p>
       <p class="sub" id="t-sub">世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！</p>
       <div class="hud" style="max-width:340px;justify-content:center;gap:14px;">
         <span id="best-label-title">BEST</span>
@@ -221,8 +223,8 @@
       </div>
       <button class="btn-primary" id="retry-btn" type="button">もう1回挑戦 →</button>
       <div class="cross-links">
-        <a href="../index.html" id="res-link-main">本編：10問サバイバルで遊ぶ →</a>
-        <a href="../prices/price-map-chart.html" id="res-link-chart">全100品目の倍率チャート →</a>
+        <a href="../index.html" id="res-link-main">物価サバイバルで遊ぶ →</a>
+        <a href="../prices/price-map-chart.html" id="res-link-chart">価格チャートを見る →</a>
       </div>
     </section>
   </main>
@@ -230,7 +232,7 @@
   <footer class="ss-site-footer">
     <nav class="ss-footer-nav" aria-label="サイト情報">
       <a href="https://saru-studio.com/">Saru Studio</a>
-      <a href="../index.html" id="f-main" class="ss-nav-chip">10問サバイバル</a>
+      <a href="../index.html" id="f-main" class="ss-nav-chip">物価サバイバル</a>
       <a href="../prices/price-map-chart.html" id="f-chart">価格チャート</a>
       <a href="../how-to-play.html" id="f-howto">遊び方</a>
       <a href="../prices/index.html" id="f-db">物価解説</a>
@@ -251,31 +253,33 @@
 
     const T = {
       ja: {
-        toggle: "English ($)", back: "10問版へ", eye: "2択クイズ・第2弾",
+        toggle: "English ($)", back: "物価サバイバル", eye: "SARU STUDIO · GAME #2",
+        jp: "世界の物価2択クイズ",
         sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
         start: "スタート →", prompt: "どっちのほうが価格が高い？",
         streak: "連続正解", best: "BEST", ok: "正解！", ng: "ざんねん！",
         next: "次の2択へ →", seeRes: "結果を見る →", retry: "もう1回挑戦 →",
         resSub: (n) => n + "問 連続正解！",
-        resMain: "本編：10問サバイバルで遊ぶ →", resChart: "全100品目の倍率チャート →",
-        share: (n) => "【高いのはどっち？世界の物価2択】\n" + n + "問 連続正解しました！\n#HowMuchWorld #SaruStudio",
+        resMain: "物価サバイバルで遊ぶ →", resChart: "価格チャートを見る →",
+        share: (n) => "【HIGHER OR LOWER? 世界の物価2択クイズ】\n" + n + "問 連続正解しました！\n#HowMuchWorld #SaruStudio",
         copied: "コピーしました！", shX: "𝕏 で共有", shCopy: "コピー",
-        db: "世界の物価解説（全100問）", main: "本編：10問サバイバル",
-        fMain: "10問サバイバル", fChart: "価格チャート", fHowto: "遊び方",
+        db: "物価解説", main: "物価サバイバル",
+        fMain: "物価サバイバル", fChart: "価格チャート", fHowto: "遊び方",
         fDb: "物価解説", fContact: "お問い合わせ", fPrivacy: "プライバシー", fTerms: "利用規約"
       },
       en: {
-        toggle: "日本語 (¥)", back: "10-Q Quiz", eye: "2-CHOICE QUIZ · GAME #2",
+        toggle: "日本語 (¥)", back: "Price Survival", eye: "SARU STUDIO · GAME #2",
+        jp: "2-Choice Global Price Quiz",
         sub: "Two global items appear side by side. Tap the pricier one! One miss ends your streak.",
         start: "START →", prompt: "Which one costs MORE?",
         streak: "STREAK", best: "BEST", ok: "CORRECT!", ng: "NOPE!",
         next: "NEXT PAIR →", seeRes: "SEE RESULT →", retry: "PLAY AGAIN →",
         resSub: (n) => n + " in a row!",
-        resMain: "Play the 10-Q Survival Quiz →", resChart: "Global Price Ladder Chart →",
-        share: (n) => "[HIGHER OR LOWER: WORLD PRICES]\nI got " + n + " in a row!\n#HowMuchWorld #SaruStudio",
+        resMain: "Play Price Survival →", resChart: "View Price Chart →",
+        share: (n) => "[HIGHER OR LOWER? — 2-Choice Quiz]\nI got " + n + " in a row!\n#HowMuchWorld #SaruStudio",
         copied: "Copied!", shX: "Share on 𝕏", shCopy: "Copy",
-        db: "100-Item Price Database", main: "Play Survival Quiz",
-        fMain: "10-Q Survival", fChart: "Price Chart", fHowto: "How to Play",
+        db: "Price Guide", main: "Price Survival",
+        fMain: "Price Survival", fChart: "Price Chart", fHowto: "How to Play",
         fDb: "Price Guide", fContact: "Contact", fPrivacy: "Privacy", fTerms: "Terms"
       }
     };
@@ -303,6 +307,7 @@
       document.getElementById("back-btn").textContent = t.back;
       document.getElementById("back-btn").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
       document.getElementById("t-eye").textContent = t.eye;
+      document.getElementById("t-jp").textContent = t.jp;
       document.getElementById("t-sub").textContent = t.sub;
       document.getElementById("start-btn").textContent = t.start;
       document.getElementById("prompt-txt").textContent = t.prompt;
