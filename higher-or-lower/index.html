@@ -30,6 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../tokens.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -49,24 +50,7 @@
   }
   </script>
   <style>
-    :root {
-      --paper: #f6f2ea;
-      --card: #ffffff;
-      --tint: #eee8dc;
-      --rule: #d5ccbc;
-      --rule-strong: #b9ae9a;
-      --ink: #1c1917;
-      --ink-sub: #57534e;
-      --green: #14533c;
-      --green-dark: #0d3a29;
-      --green-soft: #e4efe9;
-      --red: #b93829;
-      --red-soft: #f9e8e5;
-      --font-serif: "Fraunces", "Noto Sans JP", Georgia, serif;
-      --font-mono: "IBM Plex Mono", monospace;
-      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     html, body { height: 100%; }
     body {
       font-family: var(--font-sans);
@@ -91,13 +75,6 @@
     .brand { font-family: var(--font-serif); font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
     .brand span { color: var(--green); }
     .top-btns { display: flex; gap: 8px; }
-    .pill {
-      font-family: var(--font-sans); font-size: 0.76rem; font-weight: 700;
-      padding: 6px 12px; min-height: 36px; border-radius: 999px;
-      border: 1px solid var(--rule-strong); background: var(--card); color: var(--ink); cursor: pointer; text-decoration: none;
-      display: inline-flex; align-items: center;
-    }
-    .pill:hover { border-color: var(--ink); }
     main {
       flex: 1;
       max-width: 720px;
@@ -114,7 +91,7 @@
     .eyebrow { font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.12em; color: var(--green); }
     h1 { font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.05; font-weight: 800; }
     h1 span { color: var(--green); }
-    .sub { font-size: 0.94rem; color: var(--ink-sub); line-height: 1.65; max-width: 46ch; }
+    .sub { font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.65; max-width: 46ch; }
     .mascot {
       width: 120px; height: 120px; object-fit: contain;
       animation: bounce 1.4s ease-in-out infinite;
@@ -131,7 +108,7 @@
     .hud {
       width: 100%; display: flex; justify-content: space-between; align-items: center;
       font-family: var(--font-mono); font-size: 0.88rem; font-weight: 700;
-      padding: 8px 14px; background: var(--card); border: 1.5px solid var(--ink); border-radius: 10px;
+      padding: 8px 14px; background: var(--paper-card); border: 1.5px solid var(--ink); border-radius: var(--radius-md);
     }
     .hud strong { font-size: 1.2rem; color: var(--green); }
     .prompt { font-size: 1.08rem; font-weight: 900; color: var(--ink); }
@@ -140,7 +117,7 @@
     }
     @media (min-width: 600px) { .versus { grid-template-columns: 1fr 1fr; gap: 16px; } }
     .choice {
-      width: 100%; background: var(--card); border: 2px solid var(--ink); border-top: 6px solid var(--green);
+      width: 100%; background: var(--paper-card); border: 2px solid var(--ink); border-top: 6px solid var(--green);
       border-radius: 12px; padding: 18px 16px; cursor: pointer; text-align: center;
       display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
       min-height: 170px; transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
@@ -177,16 +154,14 @@
     .btn-copy { background: #fff; color: var(--ink); border: 1.5px solid var(--rule-strong); }
     .cross-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem; font-weight: 700; margin-top: 4px; }
     .cross-links a { color: var(--green); }
-    footer { text-align: center; padding: 14px 16px; font-size: 0.76rem; color: var(--ink-sub); }
-    footer a { color: var(--ink-sub); margin: 0 8px; }
   </style>
 </head>
 <body>
   <header>
     <a class="brand" href="../index.html">HOW MUCH,<span>WORLD?</span></a>
     <div class="top-btns">
-      <button class="pill" id="lang-btn" type="button">English ($)</button>
-      <a class="pill" href="../index.html" id="back-btn">10問サバイバルへ</a>
+      <button class="ss-pill" id="lang-btn" type="button">English ($)</button>
+      <a class="ss-pill" href="../index.html" id="back-btn">10問サバイバルへ</a>
     </div>
   </header>
 
@@ -201,11 +176,6 @@
         <strong id="best-val-title">0</strong>
       </div>
       <button class="btn-primary" id="start-btn" type="button">スタート →</button>
-      <div class="cross-links">
-        <a href="../index.html" id="link-main">本編：10問サバイバル</a>
-        <a href="../prices/index.html" id="link-db">世界の物価解説（全100問）</a>
-        <a href="https://saru-studio.com/">Saru Studio</a>
-      </div>
     </section>
 
     <section class="screen" id="play-sec">
@@ -236,8 +206,8 @@
       <div class="result-box">
         <div class="eyebrow" id="res-eye">GAME OVER</div>
         <div class="big-score" id="res-score">0</div>
-        <div id="res-sub" style="font-weight:700;color:var(--ink-sub);">連続正解！</div>
-        <div id="res-detail" style="font-size:0.86rem;color:var(--ink-sub);line-height:1.6;"></div>
+        <div id="res-sub" style="font-weight:700;color:var(--ink-secondary);">連続正解！</div>
+        <div id="res-detail" style="font-size:0.86rem;color:var(--ink-secondary);line-height:1.6;"></div>
       </div>
       <div class="share-row">
         <button class="btn-share btn-x" id="sh-x" type="button">𝕏 で共有</button>
@@ -252,12 +222,18 @@
     </section>
   </main>
 
-  <footer>
-    <a href="https://saru-studio.com/">Saru Studio</a>
-    <a href="../index.html">HOW MUCH, WORLD?</a>
-    <a href="../prices/index.html">Price Guide</a>
-    <a href="../privacy.html">Privacy</a>
-    <p style="margin-top:6px;">&copy; 2026 Saru Studio</p>
+  <footer class="ss-site-footer">
+    <nav class="ss-footer-nav" aria-label="サイト情報">
+      <a href="https://saru-studio.com/">Saru Studio</a>
+      <a href="../index.html" id="f-main" class="ss-nav-chip">10問サバイバル</a>
+      <a href="../prices/price-map-chart.html" id="f-chart">価格チャート</a>
+      <a href="../how-to-play.html" id="f-howto">遊び方</a>
+      <a href="../prices/index.html" id="f-db">物価解説</a>
+      <a href="../contact.html" id="f-contact">お問い合わせ</a>
+      <a href="../privacy.html" id="f-privacy">プライバシー</a>
+      <a href="../terms.html" id="f-terms">利用規約</a>
+    </nav>
+    <p class="ss-footer-copy">&copy; 2026 Saru Studio</p>
   </footer>
 
   <script>
@@ -279,7 +255,9 @@
         resMain: "本編：10問サバイバルで遊ぶ →", resChart: "全100品目の倍率チャート →",
         share: (n) => "【高いのはどっち？世界の物価2択】\n" + n + "問 連続正解しました！\n#HowMuchWorld #SaruStudio",
         copied: "コピーしました！", shX: "𝕏 で共有", shCopy: "コピー",
-        db: "世界の物価解説（全100問）", main: "本編：10問サバイバル"
+        db: "世界の物価解説（全100問）", main: "本編：10問サバイバル",
+        fMain: "10問サバイバル", fChart: "価格チャート", fHowto: "遊び方",
+        fDb: "物価解説", fContact: "お問い合わせ", fPrivacy: "プライバシー", fTerms: "利用規約"
       },
       en: {
         toggle: "日本語 (¥)", back: "Survival Quiz", eye: "2-CHOICE QUIZ · GAME #2",
@@ -291,7 +269,9 @@
         resMain: "Play the 10-Q Survival Quiz →", resChart: "Global Price Ladder Chart →",
         share: (n) => "[HIGHER OR LOWER: WORLD PRICES]\nI got " + n + " in a row!\n#HowMuchWorld #SaruStudio",
         copied: "Copied!", shX: "Share on 𝕏", shCopy: "Copy",
-        db: "100-Item Price Database", main: "Play Survival Quiz"
+        db: "100-Item Price Database", main: "Play Survival Quiz",
+        fMain: "10-Q Survival", fChart: "Price Chart", fHowto: "How to Play",
+        fDb: "Price Guide", fContact: "Contact", fPrivacy: "Privacy", fTerms: "Terms"
       }
     };
 
@@ -329,14 +309,21 @@
       document.getElementById("retry-btn").textContent = t.retry;
       document.getElementById("sh-x").textContent = t.shX;
       document.getElementById("sh-copy").textContent = t.shCopy;
-      document.getElementById("link-main").textContent = t.main;
-      document.getElementById("link-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
-      document.getElementById("link-db").textContent = t.db;
-      document.getElementById("link-db").href = lang === "en" ? "../en/prices/index.html" : "../prices/index.html";
       document.getElementById("res-link-main").textContent = t.resMain;
       document.getElementById("res-link-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
       document.getElementById("res-link-chart").textContent = t.resChart;
       document.getElementById("res-link-chart").href = lang === "en" ? "../en/prices/price-chart.html" : "../prices/price-map-chart.html";
+      document.getElementById("f-main").textContent = t.fMain;
+      document.getElementById("f-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
+      document.getElementById("f-chart").textContent = t.fChart;
+      document.getElementById("f-chart").href = lang === "en" ? "../en/prices/price-chart.html" : "../prices/price-map-chart.html";
+      document.getElementById("f-howto").textContent = t.fHowto;
+      document.getElementById("f-howto").href = lang === "en" ? "../en/how-to-play.html" : "../how-to-play.html";
+      document.getElementById("f-db").textContent = t.fDb;
+      document.getElementById("f-db").href = lang === "en" ? "../en/prices/index.html" : "../prices/index.html";
+      document.getElementById("f-contact").textContent = t.fContact;
+      document.getElementById("f-privacy").textContent = t.fPrivacy;
+      document.getElementById("f-terms").textContent = t.fTerms;
       if (pair[0] && pair[1]) renderPair();
     }
 

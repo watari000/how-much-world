@@ -59,6 +59,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="tokens.css" />
 
   <!-- OGP -->
   <meta property="og:site_name" content="HOW MUCH, WORLD?" />
@@ -75,27 +76,6 @@
   <meta name="twitter:description" content="誤差がそのままダメージになる、世界各国の物価サバイバル。あなたの金銭感覚は生き残れるか。" />
 
   <style>
-    :root {
-      --desk-bg: #ebe4d7;
-      --paper: #f6f2ea;
-      --paper-card: #ffffff;
-      --paper-tint: #eee8dc;
-      --rule: #d5ccbc;
-      --rule-strong: #b9ae9a;
-      --ink: #1c1917;
-      --ink-secondary: #57534e;
-      --ink-muted: #78716c;
-      --green: #14533c;
-      --green-dark: #0d3a29;
-      --green-soft: #e4efe9;
-      --red: #b93829;
-      --red-soft: #f9e8e5;
-      --amber: #b45309;
-      --font-serif: "Fraunces", "Noto Sans JP", Georgia, serif;
-      --font-mono: "IBM Plex Mono", monospace;
-      --font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif;
-    }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 
     body {
@@ -498,19 +478,7 @@
     .btn-editorial.danger-mode:hover { background: #a53022; }
 
     .tiny-meta { font-size: 0.72rem; color: var(--ink-muted); text-align: center; }
-    .micro-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; font-size: 0.76rem; color: var(--ink-muted); padding-top: 2px; line-height: 1.6; }
-    .micro-nav a { color: var(--ink-secondary); text-decoration: none; font-weight: 600; padding: 1px 0; }
-    .micro-nav a:hover { color: var(--green); text-decoration: underline; }
-    .micro-nav a.nav-highlight {
-      color: var(--green-dark);
-      background: var(--green-soft);
-      border: 1px solid rgba(20, 83, 60, 0.28);
-      border-radius: 999px;
-      padding: 1px 9px;
-      font-weight: 700;
-    }
-    .micro-nav a.nav-highlight:hover { background: #d6e8de; text-decoration: none; }
-    .micro-nav .sep { color: var(--rule-strong); }
+    .micro-nav { padding-top: 2px; }
     .result-guide-link { font-size: 0.8rem; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 4px 8px; }
     .result-guide-link:hover { color: var(--green); }
 
@@ -823,9 +791,11 @@
         <div class="rail-spec-row"><span id="rail-spec3-l">近いと回復（ズレ15%以内）</span><strong id="rail-spec3-v">+10 回復</strong></div>
         <div class="rail-spec-row"><span id="rail-spec4-l">為替の目安</span><strong id="rail-spec4-v">1ドル = 150円</strong></div>
       </div>
-      <nav class="rail-nav" aria-label="関連ページ">
+      <nav class="rail-nav ss-footer-nav ss-footer-nav--rail" aria-label="関連ページ">
+        <a href="https://saru-studio.com/">Saru Studio</a>
+        <a href="higher-or-lower/index.html" id="rail-nav-hol" class="ss-nav-chip">2択クイズ（第2弾）</a>
+        <a href="prices/price-map-chart.html" id="rail-nav-chart">価格チャート</a>
         <a href="how-to-play.html" id="rail-nav-howto">遊び方・ルール</a>
-        <a href="higher-or-lower/index.html" id="rail-nav-hol">2択クイズ（第2弾）</a>
         <a href="prices/index.html" id="rail-nav-prices">世界の物価解説</a>
         <a href="contact.html" id="rail-nav-contact">お問い合わせ</a>
         <a href="privacy.html" id="rail-nav-privacy">プライバシーポリシー</a>
@@ -864,8 +834,9 @@
         <button class="btn-editorial" id="start-btn" type="button"><span id="start-label">ゲームを始める</span><span>→</span></button>
         <button class="btn-daily" id="daily-btn" type="button"><span id="daily-label">今日の10問で競う</span><span class="daily-badge" id="daily-streak-badge" style="display:none;"></span></button>
         <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
-        <nav class="micro-nav" aria-label="サイト情報">
-          <a href="higher-or-lower/index.html" id="nav-hol" class="nav-highlight">2択クイズ</a>
+        <nav class="micro-nav ss-footer-nav ss-footer-nav--compact" aria-label="サイト情報">
+          <a href="https://saru-studio.com/">Saru Studio</a>
+          <a href="higher-or-lower/index.html" id="nav-hol" class="ss-nav-chip">2択クイズ</a>
           <a href="prices/price-map-chart.html" id="nav-chart">価格チャート</a>
           <a href="how-to-play.html" id="nav-howto">遊び方</a>
           <a href="prices/index.html" id="nav-prices">物価解説</a>
@@ -1685,6 +1656,7 @@ ${cause}
       document.getElementById("rail-spec4-v").textContent = t.railSpec4V;
       document.getElementById("rail-nav-howto").textContent = t.railNavHowto;
       document.getElementById("rail-nav-hol").textContent = t.railNavHol;
+      document.getElementById("rail-nav-chart").textContent = t.navChart;
       document.getElementById("rail-nav-prices").textContent = t.railNavPrices;
       document.getElementById("rail-nav-contact").textContent = t.railNavContact;
       document.getElementById("rail-nav-privacy").textContent = t.railNavPrivacy;
@@ -1706,6 +1678,7 @@ ${cause}
       const navHowtoEl = document.getElementById("nav-howto");
       const railHolEl = document.getElementById("rail-nav-hol");
       const navHolEl = document.getElementById("nav-hol");
+      const railChartEl = document.getElementById("rail-nav-chart");
       const navChartEl = document.getElementById("nav-chart");
       if (railPricesEl) railPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
       if (navPricesEl) navPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
@@ -1713,6 +1686,7 @@ ${cause}
       if (navHowtoEl) navHowtoEl.href = lang === "en" ? "en/how-to-play.html" : "how-to-play.html";
       if (railHolEl) railHolEl.href = lang === "en" ? "higher-or-lower/index.html?lang=en" : "higher-or-lower/index.html";
       if (navHolEl) navHolEl.href = lang === "en" ? "higher-or-lower/index.html?lang=en" : "higher-or-lower/index.html";
+      if (railChartEl) railChartEl.href = lang === "en" ? "en/prices/price-chart.html" : "prices/price-map-chart.html";
       if (navChartEl) navChartEl.href = lang === "en" ? "en/prices/price-chart.html" : "prices/price-map-chart.html";
       document.getElementById("title-meta").textContent = t.titleMeta;
       document.getElementById("hud-stage").innerHTML = t.stageLabel(currentIndex + 1);
