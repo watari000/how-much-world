@@ -63,6 +63,8 @@
   padding: 6px 12px;
   min-height: 36px;
   border-radius: var(--radius-pill);
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
   text-decoration: none;
   display: inline-flex;

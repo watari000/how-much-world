@@ -72,9 +72,14 @@
       align-items: center;
       gap: 10px;
     }
-    .brand { font-family: var(--font-serif); font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; }
+    .brand { font-family: var(--font-serif); font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
     .brand span { color: var(--green); }
-    .top-btns { display: flex; gap: 8px; }
+    .top-btns { display: flex; gap: 6px; flex-shrink: 0; }
+    @media (max-width: 420px) {
+      header { padding: 10px 12px; gap: 8px; }
+      .brand { font-size: 0.94rem; }
+      .ss-pill { padding: 5px 10px; font-size: 0.72rem; min-height: 34px; }
+    }
     main {
       flex: 1;
       max-width: 720px;
@@ -158,10 +163,10 @@
 </head>
 <body>
   <header>
-    <a class="brand" href="../index.html">HOW MUCH,<span>WORLD?</span></a>
+    <a class="brand" href="https://saru-studio.com/">Saru <span>Studio</span></a>
     <div class="top-btns">
       <button class="ss-pill" id="lang-btn" type="button">English ($)</button>
-      <a class="ss-pill" href="../index.html" id="back-btn">10問サバイバルへ</a>
+      <a class="ss-pill" href="../index.html" id="back-btn">10問版へ</a>
     </div>
   </header>
 
@@ -246,7 +251,7 @@
 
     const T = {
       ja: {
-        toggle: "English ($)", back: "10問サバイバルへ", eye: "2択クイズ・第2弾",
+        toggle: "English ($)", back: "10問版へ", eye: "2択クイズ・第2弾",
         sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
         start: "スタート →", prompt: "どっちのほうが価格が高い？",
         streak: "連続正解", best: "BEST", ok: "正解！", ng: "ざんねん！",
@@ -260,7 +265,7 @@
         fDb: "物価解説", fContact: "お問い合わせ", fPrivacy: "プライバシー", fTerms: "利用規約"
       },
       en: {
-        toggle: "日本語 (¥)", back: "Survival Quiz", eye: "2-CHOICE QUIZ · GAME #2",
+        toggle: "日本語 (¥)", back: "10-Q Quiz", eye: "2-CHOICE QUIZ · GAME #2",
         sub: "Two global items appear side by side. Tap the pricier one! One miss ends your streak.",
         start: "START →", prompt: "Which one costs MORE?",
         streak: "STREAK", best: "BEST", ok: "CORRECT!", ng: "NOPE!",
