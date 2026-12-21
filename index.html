@@ -420,6 +420,36 @@
       body.is-title-view #title-screen {
         min-height: 100dvh;
       }
+      body.is-title-view .title-main {
+        min-height: 100dvh;
+        padding: 82px 20px 28px;
+        gap: 10px;
+      }
+      body.is-title-view .mascot-box.hero-mascot {
+        width: 132px;
+        height: 132px;
+      }
+      body.is-title-view .hero-title {
+        font-size: 2.3rem;
+      }
+      body.is-title-view .hero-jp {
+        font-size: 1rem;
+      }
+      body.is-title-view .hero-block {
+        gap: 9px;
+      }
+      body.is-title-view .hero-desc {
+        font-size: 0.86rem;
+        line-height: 1.65;
+      }
+      body.is-title-view .spec-grid {
+        padding: 10px 0;
+        margin-top: 4px;
+      }
+      body.is-title-view .title-footer {
+        gap: 9px;
+        margin-top: 6px;
+      }
     }
     .hero-block { display: flex; flex-direction: column; gap: 8px; text-align: center; }
     .hero-title {
@@ -779,15 +809,6 @@
 
     /* Compact viewport tuning (iPhone SE / short browser viewports) */
     @media (max-height: 700px) {
-      .title-main { padding: 54px 18px 8px; gap: 5px; }
-      .mascot-box.hero-mascot { width: 96px; height: 96px; }
-      .hero-title { font-size: 1.98rem; }
-      .hero-jp { font-size: 0.95rem; }
-      .hero-block { gap: 4px; }
-      .hero-desc { font-size: 0.8rem; line-height: 1.48; }
-      .spec-grid { padding: 5px 0; margin-top: 2px; }
-      .title-footer { gap: 6px; margin-top: 2px; }
-      #title-screen .ss-site-footer { padding: 9px 10px max(10px, env(safe-area-inset-bottom)); gap: 4px; }
       .zone-top { padding: 48px 16px 4px; gap: 4px; }
       .zone-mid { padding: 5px 16px; }
       .ticket-card { padding: 12px 13px 9px; }
