@@ -51,7 +51,6 @@
   </script>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    html, body { height: 100%; }
     body {
       font-family: var(--font-sans);
       background: var(--paper);
@@ -89,9 +88,9 @@
     h1 { font-family: var(--font-serif); font-size: clamp(2rem, 6vw, 2.9rem); line-height: 1.05; font-weight: 800; }
     h1 span { color: var(--green); }
     .hero-jp { font-size: 1rem; font-weight: 900; letter-spacing: 0.04em; color: var(--ink); margin-top: -6px; }
-    .sub { font-size: 0.94rem; color: var(--ink-secondary); line-height: 1.65; max-width: 46ch; }
+    .sub { font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.6; max-width: 340px; }
     .mascot {
-      width: 120px; height: 120px; object-fit: contain;
+      width: 112px; height: 112px; object-fit: contain;
       animation: bounce 1.4s ease-in-out infinite;
     }
     @keyframes bounce { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
@@ -181,6 +180,19 @@
     .btn-retry:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-dark); }
     .cross-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem; font-weight: 700; margin-top: 4px; }
     .cross-links a { color: var(--green); }
+    @media (max-height: 700px) {
+      main { padding: 4px 16px 10px; gap: 10px; }
+      #title-sec { gap: 8px; }
+      .mascot { width: 96px; height: 96px; }
+      h1 { font-size: 1.98rem; }
+      .hero-jp { font-size: 0.95rem; margin-top: -4px; }
+      .sub { font-size: 0.8rem; line-height: 1.48; }
+      .hud { padding: 7px 12px; }
+      .btn-primary { padding: 12px 16px; font-size: 0.94rem; }
+      .ss-site-footer { padding: 9px 10px max(10px, env(safe-area-inset-bottom)); gap: 4px; }
+      .result-box { padding: 16px 16px; gap: 8px; }
+      .big-score { font-size: 2.6rem; }
+    }
   </style>
 </head>
 <body>
@@ -198,7 +210,7 @@
       <img class="mascot" src="../images/monkey_wait_bounce.webp" alt="" />
       <h1 id="t-title">HIGHER OR <span>LOWER?</span></h1>
       <p class="hero-jp" id="t-jp">世界の物価2択クイズ</p>
-      <p class="sub" id="t-sub">世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！</p>
+      <p class="sub" id="t-sub">世界100品目から2つが登場。「どっちが高い？」を<br />タップして連続正解記録に挑戦！</p>
       <div class="hud" style="max-width:340px;justify-content:center;gap:14px;">
         <span id="best-label-title">BEST</span>
         <strong id="best-val-title">0</strong>
@@ -282,7 +294,7 @@
         toggle: "English ($)", soundOn: "音あり", soundOff: "音なし",
         ariaLang: "表示言語と通貨を切り替える", ariaSfx: "BGMのオン・オフを切り替える", eye: "GAME #2",
         jp: "世界の物価2択クイズ",
-        sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
+        sub: "世界100品目から2つが登場。「どっちが高い？」を<br />タップして連続正解記録に挑戦！",
         start: "ゲームを始める →", prompt: "どっちのほうが価格が高い？",
         streak: "連続正解", best: "BEST", ok: "正解！", ng: "ざんねん！",
         next: "次の2択へ →", seeRes: "結果を見る →", retry: "もう一度遊ぶ",
@@ -368,7 +380,7 @@
       updateSfxBtn();
       document.getElementById("t-eye").textContent = t.eye;
       document.getElementById("t-jp").textContent = t.jp;
-      document.getElementById("t-sub").textContent = t.sub;
+      document.getElementById("t-sub").innerHTML = t.sub;
       document.getElementById("start-btn").textContent = t.start;
       document.getElementById("prompt-txt").textContent = t.prompt;
       document.getElementById("lbl-streak").textContent = t.streak;
