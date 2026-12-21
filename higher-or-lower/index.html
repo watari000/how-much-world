@@ -166,8 +166,8 @@
   <header>
     <a class="brand" href="https://saru-studio.com/">Saru <span>Studio</span></a>
     <div class="top-btns">
-      <button class="ss-pill" id="lang-btn" type="button">English ($)</button>
-      <a class="ss-pill" href="../index.html" id="back-btn">物価当てクイズ</a>
+      <button class="ss-pill" id="lang-btn" type="button" aria-label="表示言語と通貨を切り替える">English ($)</button>
+      <button class="ss-pill" id="sfx-btn" type="button" aria-pressed="true" aria-label="BGMのオン・オフを切り替える">音あり</button>
     </div>
   </header>
 
@@ -242,6 +242,7 @@
     </nav>
     <p class="ss-footer-copy">&copy; 2026 Saru Studio</p>
   </footer>
+  <audio id="bgm-audio" src="../audio/bgm_hol.mp3" loop preload="metadata"></audio>
 
   <script>
     const ITEMS = [{"code":"BKK","emoji":"💧","jaC":"🇹🇭 タイ・バンコク","enC":"🇹🇭 Bangkok, Thailand","jaI":"コンビニの500mlの水 1本","enI":"500ml bottled water","jpy":50,"usd":1},{"code":"SGN","emoji":"🍜","jaC":"🇻🇳 ベトナム・ホーチミン","enC":"🇻🇳 Ho Chi Minh, Vietnam","jaI":"屋台のフォー 1杯","enI":"Bowl of street pho","jpy":300,"usd":2},{"code":"BER","emoji":"🍺","jaC":"🇩🇪 ドイツ・ベルリン","enC":"🇩🇪 Berlin, Germany","jaI":"スーパーの500mlビール","enI":"500ml store beer","jpy":200,"usd":1},{"code":"TPE","emoji":"🧋","jaC":"🇹🇼 台湾・台北","enC":"🇹🇼 Taipei, Taiwan","jaI":"タピオカミルクティー 1杯","enI":"Bubble milk tea","jpy":300,"usd":2},{"code":"KUL","emoji":"🍛","jaC":"🇲🇾 マレーシア・クアラルンプール","enC":"🇲🇾 Kuala Lumpur, Malaysia","jaI":"食堂のナシゴレン 1皿","enI":"Local nasi goreng","jpy":250,"usd":2},{"code":"MEX","emoji":"🌮","jaC":"🇲🇽 メキシコ・メキシコシティ","enC":"🇲🇽 Mexico City, Mexico","jaI":"屋台のタコス 1個","enI":"Single street taco","jpy":150,"usd":1},{"code":"IST","emoji":"🥖","jaC":"🇹🇷 トルコ・イスタンブール","enC":"🇹🇷 Istanbul, Turkey","jaI":"屋台のサバサンド 1本","enI":"Street fish sandwich","jpy":450,"usd":3},{"code":"MNL","emoji":"🍗","jaC":"🇵🇭 フィリピン・マニラ","enC":"🇵🇭 Manila, Philippines","jaI":"定番ファストフードのチキンセット","enI":"Fast-food chicken meal","jpy":400,"usd":3},{"code":"BCN","emoji":"🥐","jaC":"🇪🇸 スペイン・バルセロナ","enC":"🇪🇸 Barcelona, Spain","jaI":"街のパン屋のクロワッサン","enI":"Bakery croissant","jpy":300,"usd":2},{"code":"SIN","emoji":"🍚","jaC":"🇸🇬 シンガポール・中心部","enC":"🇸🇬 Singapore","jaI":"ホーカーのチキンライス 1皿","enI":"Hawker chicken rice","jpy":650,"usd":4},{"code":"CNX","emoji":"🥭","jaC":"🇹🇭 タイ・チェンマイ","enC":"🇹🇭 Chiang Mai, Thailand","jaI":"屋台のマンゴーもち米","enI":"Mango sticky rice","jpy":300,"usd":2},{"code":"HAN","emoji":"🥪","jaC":"🇻🇳 ベトナム・ハノイ","enC":"🇻🇳 Hanoi, Vietnam","jaI":"路上のバインミー 1本","enI":"Street banh mi","jpy":200,"usd":1},{"code":"DPS","emoji":"🥥","jaC":"🇮🇩 インドネシア・バリ","enC":"🇮🇩 Bali, Indonesia","jaI":"ワルンのナシチャンプル","enI":"Warung nasi campur","jpy":350,"usd":2},{"code":"JKT","emoji":"🥤","jaC":"🇮🇩 インドネシア・ジャカルタ","enC":"🇮🇩 Jakarta, Indonesia","jaI":"コンビニの500mlコーラ","enI":"500ml bottled cola","jpy":80,"usd":1},{"code":"DEL","emoji":"🫓","jaC":"🇮🇳 インド・ニューデリー","enC":"🇮🇳 New Delhi, India","jaI":"ローカル食堂のカレー定食","enI":"Local thali set","jpy":250,"usd":2},{"code":"BOM","emoji":"☕","jaC":"🇮🇳 インド・ムンバイ","enC":"🇮🇳 Mumbai, India","jaI":"屋台のマサラチャイ 1杯","enI":"Street masala chai","jpy":50,"usd":1},{"code":"KHH","emoji":"🥟","jaC":"🇹🇼 台湾・高雄","enC":"🇹🇼 Kaohsiung, Taiwan","jaI":"屋台のルーロー飯（小）","enI":"Small braised pork rice","jpy":200,"usd":1},{"code":"PEN","emoji":"🍜","jaC":"🇲🇾 マレーシア・ペナン","enC":"🇲🇾 Penang, Malaysia","jaI":"屋台の焼きそば（チャークイティオ）","enI":"Street char kway teow","jpy":300,"usd":2},{"code":"CEB","emoji":"💧","jaC":"🇵🇭 フィリピン・セブ","enC":"🇵🇭 Cebu, Philippines","jaI":"スーパーの1Lの水 1本","enI":"1L bottled water","jpy":70,"usd":1},{"code":"SHA","emoji":"🥟","jaC":"🇨🇳 中国・上海","enC":"🇨🇳 Shanghai, China","jaI":"地元店の焼き小籠包 4個","enI":"4 pan-fried soup buns","jpy":250,"usd":2},{"code":"PEK","emoji":"🚇","jaC":"🇨🇳 中国・北京","enC":"🇨🇳 Beijing, China","jaI":"地下鉄の初乗り運賃","enI":"Subway base fare","jpy":60,"usd":1},{"code":"PUS","emoji":"🐟","jaC":"🇰🇷 韓国・釜山","enC":"🇰🇷 Busan, South Korea","jaI":"屋台のトッポッキ 1皿","enI":"Street tteokbokki","jpy":450,"usd":3},{"code":"LIS","emoji":"🧁","jaC":"🇵🇹 ポルトガル・リスボン","enC":"🇵🇹 Lisbon, Portugal","jaI":"名物のエッグタルト 1個","enI":"Pastel de nata (1 pc)","jpy":250,"usd":2},{"code":"NAP","emoji":"☕","jaC":"🇮🇹 イタリア・ナポリ","enC":"🇮🇹 Naples, Italy","jaI":"バールの立飲エスプレッソ","enI":"Standing espresso","jpy":200,"usd":1},{"code":"PRG","emoji":"🍺","jaC":"🇨🇿 チェコ・プラハ","enC":"🇨🇿 Prague, Czechia","jaI":"パブの生ビール 500ml","enI":"Pub draft beer (500ml)","jpy":450,"usd":3},{"code":"BUD","emoji":"🥐","jaC":"🇭🇺 ハンガリー・ブダペスト","enC":"🇭🇺 Budapest, Hungary","jaI":"パン屋のデニッシュ 1個","enI":"Bakery pastry","jpy":250,"usd":2},{"code":"WAW","emoji":"🥟","jaC":"🇵🇱 ポーランド・ワルシャワ","enC":"🇵🇱 Warsaw, Poland","jaI":"食堂のピエロギ 1皿","enI":"Plate of pierogi","jpy":750,"usd":5},{"code":"ATH","emoji":"🥙","jaC":"🇬🇷 ギリシャ・アテネ","enC":"🇬🇷 Athens, Greece","jaI":"街角のギロス（ピタパン）","enI":"Street gyros wrap","jpy":600,"usd":4},{"code":"CAI","emoji":"🥙","jaC":"🇪🇬 エジプト・カイロ","enC":"🇪🇬 Cairo, Egypt","jaI":"国民食コシャリ 1杯","enI":"Bowl of koshary","jpy":150,"usd":1},{"code":"RAK","emoji":"🍊","jaC":"🇲🇦 モロッコ・マラケシュ","enC":"🇲🇦 Marrakech, Morocco","jaI":"屋台の搾りたてオレンジジュース","enI":"Fresh orange juice","jpy":150,"usd":1},{"code":"BOG","emoji":"☕","jaC":"🇨🇴 コロンビア・ボゴタ","enC":"🇨🇴 Bogota, Colombia","jaI":"街のコーヒーショップのドリップ","enI":"Local drip coffee","jpy":200,"usd":1},{"code":"LIM","emoji":"🍋","jaC":"🇵🇪 ペルー・リマ","enC":"🇵🇪 Lima, Peru","jaI":"地元食堂のランチ定食（メニュー）","enI":"Local lunch set (menu)","jpy":600,"usd":4},{"code":"GIG","emoji":"🥤","jaC":"🇧🇷 ブラジル・リオ","enC":"🇧🇷 Rio de Janeiro, Brazil","jaI":"ビーチのココナッツジュース","enI":"Beach coconut water","jpy":300,"usd":2},{"code":"CPT","emoji":"☕","jaC":"🇿🇦 南アフリカ・ケープタウン","enC":"🇿🇦 Cape Town, South Africa","jaI":"カフェのカプチーノ 1杯","enI":"Cafe cappuccino","jpy":350,"usd":2},{"code":"SEL","emoji":"🚕","jaC":"🇰🇷 韓国・ソウル","enC":"🇰🇷 Seoul, South Korea","jaI":"タクシーの初乗り運賃","enI":"Taxi base fare","jpy":550,"usd":4},{"code":"LHR","emoji":"☕","jaC":"🇬🇧 イギリス・ロンドン","enC":"🇬🇧 London, UK","jaI":"街のカフェのラテ 1杯","enI":"Cafe latte (regular)","jpy":850,"usd":6},{"code":"ZRH","emoji":"🍔","jaC":"🇨🇭 スイス・チューリッヒ","enC":"🇨🇭 Zurich, Switzerland","jaI":"ビッグマック単品 1個","enI":"Big Mac (a la carte)","jpy":1350,"usd":9},{"code":"OSL","emoji":"🎬","jaC":"🇳🇴 ノルウェー・オスロ","enC":"🇳🇴 Oslo, Norway","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2500,"usd":17},{"code":"FCO","emoji":"🍨","jaC":"🇮🇹 イタリア・ローマ","enC":"🇮🇹 Rome, Italy","jaI":"ジェラート（カップ2種）","enI":"Gelato (2-scoop cup)","jpy":650,"usd":4},{"code":"CDG","emoji":"🚇","jaC":"🇫🇷 フランス・パリ","enC":"🇫🇷 Paris, France","jaI":"地下鉄メトロ 1回券","enI":"Single Metro ticket","jpy":400,"usd":3},{"code":"HKG","emoji":"🥢","jaC":"🇭🇰 香港・市街地","enC":"🇭🇰 Hong Kong","jaI":"茶餐廳（食堂）のランチ","enI":"Cha chaan teng lunch","jpy":1100,"usd":7},{"code":"DXB","emoji":"🥤","jaC":"🇦🇪 UAE・ドバイ","enC":"🇦🇪 Dubai, UAE","jaI":"カフェのトールラテ 1杯","enI":"Tall cafe latte","jpy":900,"usd":6},{"code":"YVR","emoji":"🥪","jaC":"🇨🇦 カナダ・バンクーバー","enC":"🇨🇦 Vancouver, Canada","jaI":"ベーカリーのサンドイッチ","enI":"Bakery sandwich","jpy":1800,"usd":12},{"code":"HNL","emoji":"🥣","jaC":"🇺🇸 アメリカ・ホノルル","enC":"🇺🇸 Honolulu, Hawaii","jaI":"アサイボウル 1個","enI":"Acai bowl","jpy":2400,"usd":16},{"code":"MEL","emoji":"☕","jaC":"🇦🇺 オーストラリア・メルボルン","enC":"🇦🇺 Melbourne, Australia","jaI":"カフェのフラットホワイト","enI":"Flat white coffee","jpy":650,"usd":4},{"code":"AKL","emoji":"🐟","jaC":"🇳🇿 ニュージーランド・オークランド","enC":"🇳🇿 Auckland, New Zealand","jaI":"フィッシュ＆チップス 1人前","enI":"Fish & chips serving","jpy":1500,"usd":10},{"code":"MAD","emoji":"🍻","jaC":"🇪🇸 スペイン・マドリード","enC":"🇪🇸 Madrid, Spain","jaI":"バルの生ビール 1杯","enI":"Bar draft beer","jpy":650,"usd":4},{"code":"MXP","emoji":"🍕","jaC":"🇮🇹 イタリア・ミラノ","enC":"🇮🇹 Milan, Italy","jaI":"ピッツェリアのマルゲリータ","enI":"Margherita pizza","jpy":2100,"usd":14},{"code":"MUC","emoji":"🥨","jaC":"🇩🇪 ドイツ・ミュンヘン","enC":"🇩🇪 Munich, Germany","jaI":"ビアホールのビール 1L","enI":"1L beer hall stein","jpy":1900,"usd":13},{"code":"VIE","emoji":"🍰","jaC":"🇦🇹 オーストリア・ウィーン","enC":"🇦🇹 Vienna, Austria","jaI":"老舗カフェのケーキ 1個","enI":"Traditional cafe cake","jpy":1100,"usd":7},{"code":"BRU","emoji":"🧇","jaC":"🇧🇪 ベルギー・ブリュッセル","enC":"🇧🇪 Brussels, Belgium","jaI":"街角のベルギーワッフル（トッピング込）","enI":"Belgian waffle w/ topping","jpy":950,"usd":6},{"code":"ARN","emoji":"☕","jaC":"🇸🇪 スウェーデン・ストックホルム","enC":"🇸🇪 Stockholm, Sweden","jaI":"フィーカ（ラテ＋シナモンロール）","enI":"Latte + cinnamon bun","jpy":1500,"usd":10},{"code":"HEL","emoji":"🚌","jaC":"🇫🇮 フィンランド・ヘルシンキ","enC":"🇫🇮 Helsinki, Finland","jaI":"市電・バスの1回券","enI":"Single transit ticket","jpy":550,"usd":4},{"code":"MAN","emoji":"🍔","jaC":"🇬🇧 イギリス・マンチェスター","enC":"🇬🇧 Manchester, UK","jaI":"ファストフードのセット","enI":"Fast-food combo meal","jpy":1500,"usd":10},{"code":"EDI","emoji":"🎬","jaC":"🇬🇧 イギリス・エディンバラ","enC":"🇬🇧 Edinburgh, UK","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2200,"usd":15},{"code":"ORD","emoji":"🌭","jaC":"🇺🇸 アメリカ・シカゴ","enC":"🇺🇸 Chicago, USA","jaI":"名物ホットドッグ＋飲み物","enI":"Hot dog + drink","jpy":1650,"usd":11},{"code":"SEA","emoji":"☕","jaC":"🇺🇸 アメリカ・シアトル","enC":"🇺🇸 Seattle, USA","jaI":"カフェのトールラテ（税込）","enI":"Tall cafe latte (w/ tax)","jpy":950,"usd":6},{"code":"MIA","emoji":"🍹","jaC":"🇺🇸 アメリカ・マイアミ","enC":"🇺🇸 Miami, USA","jaI":"カフェのスムージー 1杯","enI":"Cafe smoothie","jpy":1500,"usd":10},{"code":"LAS","emoji":"🍔","jaC":"🇺🇸 アメリカ・ラスベガス","enC":"🇺🇸 Las Vegas, USA","jaI":"大通りのハンバーガー単品","enI":"Strip burger (a la carte)","jpy":2200,"usd":15},{"code":"YUL","emoji":"🥯","jaC":"🇨🇦 カナダ・モントリオール","enC":"🇨🇦 Montreal, Canada","jaI":"カフェのベーグル＋コーヒー","enI":"Bagel + coffee","jpy":1200,"usd":8},{"code":"DOH","emoji":"🚇","jaC":"🇶🇦 カタール・ドーハ","enC":"🇶🇦 Doha, Qatar","jaI":"地下鉄メトロの1日乗車券","enI":"Metro day pass","jpy":300,"usd":2},{"code":"TLV","emoji":"🥙","jaC":"🇮🇱 イスラエル・テルアビブ","enC":"🇮🇱 Tel Aviv, Israel","jaI":"街角のファラフェルサンド","enI":"Street falafel pita","jpy":1400,"usd":9},{"code":"MFM","emoji":"🥧","jaC":"🇲🇴 マカオ・市街地","enC":"🇲🇴 Macau","jaI":"カフェのドリンク＋エッグタルト","enI":"Drink + egg tart","jpy":1050,"usd":7},{"code":"SCL","emoji":"🚇","jaC":"🇨🇱 チリ・サンティアゴ","enC":"🇨🇱 Santiago, Chile","jaI":"地下鉄の片道運賃","enI":"Single metro ride","jpy":150,"usd":1},{"code":"EZE","emoji":"🥩","jaC":"🇦🇷 アルゼンチン・ブエノスアイレス","enC":"🇦🇷 Buenos Aires, Argentina","jaI":"レストランのステーキ 1皿","enI":"Steakhouse plate","jpy":3200,"usd":21},{"code":"GRU","emoji":"🍱","jaC":"🇧🇷 ブラジル・サンパウロ","enC":"🇧🇷 Sao Paulo, Brazil","jaI":"ビジネス街の量り売りランチ","enI":"Pay-by-weight lunch","jpy":1400,"usd":9},{"code":"BNE","emoji":"🎬","jaC":"🇦🇺 オーストラリア・ブリスベン","enC":"🇦🇺 Brisbane, Australia","jaI":"映画館の大人チケット","enI":"Adult movie ticket","jpy":2400,"usd":16},{"code":"JFK","emoji":"🍥","jaC":"🇺🇸 アメリカ・ニューヨーク","enC":"🇺🇸 New York, USA","jaI":"ラーメン1杯（税・チップ込）","enI":"Ramen (tax + tip)","jpy":3800,"usd":25},{"code":"SYD","emoji":"💇","jaC":"🇦🇺 オーストラリア・シドニー","enC":"🇦🇺 Sydney, Australia","jaI":"美容院の男性カット代","enI":"Men's haircut","jpy":6500,"usd":43},{"code":"SFO","emoji":"🏙️","jaC":"🇺🇸 アメリカ・サンフランシスコ","enC":"🇺🇸 San Francisco, USA","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":420000,"usd":2800},{"code":"KEF","emoji":"🍲","jaC":"🇮🇸 アイスランド・レイキャビク","enC":"🇮🇸 Reykjavik, Iceland","jaI":"レストランのラムスープ 1杯","enI":"Restaurant lamb soup","jpy":3500,"usd":23},{"code":"CPH","emoji":"🍽️","jaC":"🇩🇰 デンマーク・コペンハーゲン","enC":"🇩🇰 Copenhagen, Denmark","jaI":"カフェのランチセット","enI":"Cafe lunch set","jpy":3300,"usd":22},{"code":"GVA","emoji":"🧀","jaC":"🇨🇭 スイス・ジュネーブ","enC":"🇨🇭 Geneva, Switzerland","jaI":"チーズフォンデュ 1人前","enI":"Cheese fondue (per person)","jpy":6000,"usd":40},{"code":"LAX","emoji":"🚗","jaC":"🇺🇸 アメリカ・ロサンゼルス","enC":"🇺🇸 Los Angeles, USA","jaI":"空港→市内の配車（Uber等）","enI":"Airport-to-city rideshare","jpy":9500,"usd":63},{"code":"AMS","emoji":"🏨","jaC":"🇳🇱 オランダ・アムステルダム","enC":"🇳🇱 Amsterdam, Netherlands","jaI":"中心部の普通ホテル 1泊","enI":"Mid-range hotel (1 night)","jpy":38000,"usd":250},{"code":"YYZ","emoji":"🏢","jaC":"🇨🇦 カナダ・トロント","enC":"🇨🇦 Toronto, Canada","jaI":"都会のワンルーム月家賃","enI":"Downtown studio rent","jpy":280000,"usd":1900},{"code":"DUB","emoji":"🏠","jaC":"🇮🇪 アイルランド・ダブリン","enC":"🇮🇪 Dublin, Ireland","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":330000,"usd":2200},{"code":"LCY","emoji":"🏢","jaC":"🇬🇧 イギリス・ロンドン","enC":"🇬🇧 London, UK","jaI":"都会のワンルーム月家賃","enI":"Central studio rent","jpy":380000,"usd":2500},{"code":"NYC","emoji":"🏨","jaC":"🇺🇸 アメリカ・ニューヨーク","enC":"🇺🇸 New York, USA","jaI":"マンハッタン普通ホテル 1泊","enI":"Manhattan hotel (1 night)","jpy":48000,"usd":320},{"code":"BOS","emoji":"🦞","jaC":"🇺🇸 アメリカ・ボストン","enC":"🇺🇸 Boston, USA","jaI":"ロブスターロール 1個（税・チップ込）","enI":"Lobster roll (tax + tip)","jpy":5400,"usd":36},{"code":"OGG","emoji":"🏨","jaC":"🇺🇸 アメリカ・ホノルル","enC":"🇺🇸 Honolulu, Hawaii","jaI":"ワイキキ周辺ホテル 1泊","enI":"Waikiki hotel (1 night)","jpy":52000,"usd":350},{"code":"SAN","emoji":"💇","jaC":"🇺🇸 アメリカ・サンディエゴ","enC":"🇺🇸 San Diego, USA","jaI":"美容院の男性カット（チップ込）","enI":"Men's haircut (w/ tip)","jpy":7500,"usd":50},{"code":"BSL","emoji":"💇","jaC":"🇨🇭 スイス・チューリッヒ","enC":"🇨🇭 Zurich, Switzerland","jaI":"美容院の男性カット代","enI":"Men's haircut","jpy":11000,"usd":73},{"code":"BRN","emoji":"🏨","jaC":"🇨🇭 スイス・ベルン","enC":"🇨🇭 Bern, Switzerland","jaI":"中心部の普通ホテル 1泊","enI":"Mid-range hotel (1 night)","jpy":42000,"usd":280},{"code":"ORY","emoji":"🏨","jaC":"🇫🇷 フランス・パリ","enC":"🇫🇷 Paris, France","jaI":"中心部の普通ホテル 1泊","enI":"Central Paris hotel (1 night)","jpy":36000,"usd":240},{"code":"NCE","emoji":"🍽️","jaC":"🇫🇷 フランス・ニース","enC":"🇫🇷 Nice, France","jaI":"海沿いレストランのディナー 1人","enI":"Seafront dinner (1 person)","jpy":8500,"usd":57},{"code":"MCM","emoji":"☕","jaC":"🇲🇨 モナコ・モンテカルロ","enC":"🇲🇨 Monte Carlo, Monaco","jaI":"高級広場カフェのエスプレッソ","enI":"Square-side espresso","jpy":1400,"usd":9},{"code":"LUX","emoji":"🏠","jaC":"🇱🇺 ルクセンブルク・市街地","enC":"🇱🇺 Luxembourg City","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":300000,"usd":2000},{"code":"BGO","emoji":"🍣","jaC":"🇳🇴 ノルウェー・ベルゲン","enC":"🇳🇴 Bergen, Norway","jaI":"魚市場のシーフードプレート","enI":"Fish market seafood plate","jpy":5200,"usd":35},{"code":"GOT","emoji":"🏋️","jaC":"🇸🇪 スウェーデン・ヨーテボリ","enC":"🇸🇪 Gothenburg, Sweden","jaI":"一般的なジムの月額会費","enI":"Monthly gym membership","jpy":7500,"usd":50},{"code":"FRA","emoji":"🚕","jaC":"🇩🇪 ドイツ・フランクフルト","enC":"🇩🇪 Frankfurt, Germany","jaI":"空港→中央駅のタクシー","enI":"Airport-to-city taxi","jpy":7000,"usd":47},{"code":"VCE","emoji":"🛶","jaC":"🇮🇹 イタリア・ベネチア","enC":"🇮🇹 Venice, Italy","jaI":"ゴンドラ貸切（昼・30分目安）","enI":"Gondola ride (30 min)","jpy":15000,"usd":100},{"code":"SIN2","emoji":"🏠","jaC":"🇸🇬 シンガポール・中心部","enC":"🇸🇬 Singapore","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":360000,"usd":2400},{"code":"SIN3","emoji":"🍹","jaC":"🇸🇬 シンガポール・マリーナ地区","enC":"🇸🇬 Marina Bay, Singapore","jaI":"高層バーのカクテル 1杯","enI":"Rooftop bar cocktail","jpy":4200,"usd":28},{"code":"HKG2","emoji":"🏠","jaC":"🇭🇰 香港・市街地","enC":"🇭🇰 Hong Kong","jaI":"都会のワンルーム月家賃","enI":"City studio rent","jpy":290000,"usd":1950},{"code":"DXB2","emoji":"🏨","jaC":"🇦🇪 UAE・ドバイ","enC":"🇦🇪 Dubai, UAE","jaI":"市街地の4つ星ホテル 1泊","enI":"4-star city hotel (1 night)","jpy":32000,"usd":210},{"code":"PER","emoji":"🚗","jaC":"🇦🇺 オーストラリア・パース","enC":"🇦🇺 Perth, Australia","jaI":"空港→市内のタクシー","enI":"Airport-to-city taxi","jpy":5500,"usd":37},{"code":"ZQN","emoji":"🏨","jaC":"🇳🇿 ニュージーランド・クイーンズタウン","enC":"🇳🇿 Queenstown, New Zealand","jaI":"湖畔エリアの普通ホテル 1泊","enI":"Lake-town hotel (1 night)","jpy":31000,"usd":210},{"code":"BKK2","emoji":"🍹","jaC":"🇹🇭 タイ・バンコク","enC":"🇹🇭 Bangkok, Thailand","jaI":"高級ルーフトップバーのカクテル","enI":"Luxury rooftop cocktail","jpy":2600,"usd":17},{"code":"TPE2","emoji":"🏨","jaC":"🇹🇼 台湾・台北","enC":"🇹🇼 Taipei, Taiwan","jaI":"中心部の普通ビジネスホテル 1泊","enI":"Central city hotel (1 night)","jpy":16000,"usd":107}];
@@ -253,7 +254,8 @@
 
     const T = {
       ja: {
-        toggle: "English ($)", back: "物価当てクイズ", eye: "SARU STUDIO · GAME #2",
+        toggle: "English ($)", soundOn: "音あり", soundOff: "音なし",
+        ariaLang: "表示言語と通貨を切り替える", ariaSfx: "BGMのオン・オフを切り替える", eye: "SARU STUDIO · GAME #2",
         jp: "世界の物価2択クイズ",
         sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
         start: "スタート →", prompt: "どっちのほうが価格が高い？",
@@ -268,7 +270,8 @@
         fDb: "物価解説", fContact: "お問い合わせ", fPrivacy: "プライバシー", fTerms: "利用規約"
       },
       en: {
-        toggle: "日本語 (¥)", back: "Price Guess", eye: "SARU STUDIO · GAME #2",
+        toggle: "日本語 (¥)", soundOn: "Sound: ON", soundOff: "Sound: OFF",
+        ariaLang: "Switch language and currency", ariaSfx: "Toggle BGM on or off", eye: "SARU STUDIO · GAME #2",
         jp: "2-Choice Global Price Quiz",
         sub: "Two global items appear side by side. Tap the pricier one! One miss ends your streak.",
         start: "START →", prompt: "Which one costs MORE?",
@@ -296,6 +299,32 @@
     function setBest(v) { try { localStorage.setItem("hmw_hol_best", String(v)); } catch (_) {} }
 
     let streak = 0, best = getBest(), pair = [null, null], locked = false, lastWrong = "", nextAction = null;
+    let sfxEnabled = true, bgmStarted = false;
+    const bgmAudio = document.getElementById("bgm-audio");
+    if (bgmAudio) bgmAudio.volume = 0.28;
+
+    function startBgm() {
+      if (!sfxEnabled || !bgmAudio) return;
+      bgmStarted = true;
+      const p = bgmAudio.play();
+      if (p && typeof p.catch === "function") p.catch(() => {});
+    }
+    function stopBgm() {
+      if (!bgmAudio) return;
+      bgmAudio.pause();
+    }
+    function updateSfxBtn() {
+      const btn = document.getElementById("sfx-btn");
+      if (!btn) return;
+      btn.textContent = sfxEnabled ? T[lang].soundOn : T[lang].soundOff;
+      btn.setAttribute("aria-pressed", String(sfxEnabled));
+      btn.setAttribute("aria-label", T[lang].ariaSfx);
+      btn.classList.toggle("muted", !sfxEnabled);
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopBgm();
+      else if (sfxEnabled && bgmStarted) startBgm();
+    });
 
     function show(id) {
       ["title-sec", "play-sec", "res-sec"].forEach(s => document.getElementById(s).classList.toggle("active", s === id));
@@ -304,8 +333,8 @@
       const t = T[lang];
       document.documentElement.lang = lang;
       document.getElementById("lang-btn").textContent = t.toggle;
-      document.getElementById("back-btn").textContent = t.back;
-      document.getElementById("back-btn").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
+      document.getElementById("lang-btn").setAttribute("aria-label", t.ariaLang);
+      updateSfxBtn();
       document.getElementById("t-eye").textContent = t.eye;
       document.getElementById("t-jp").textContent = t.jp;
       document.getElementById("t-sub").textContent = t.sub;
@@ -416,6 +445,7 @@
     }
 
     function start() {
+      startBgm();
       streak = 0;
       document.getElementById("streak-val").textContent = "0";
       show("play-sec");
@@ -424,6 +454,12 @@
     }
 
     document.getElementById("lang-btn").addEventListener("click", () => { lang = lang === "ja" ? "en" : "ja"; applyLang(); });
+    document.getElementById("sfx-btn").addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      updateSfxBtn();
+      if (sfxEnabled) startBgm();
+      else stopBgm();
+    });
     document.getElementById("start-btn").addEventListener("click", start);
     document.getElementById("retry-btn").addEventListener("click", start);
     document.getElementById("next-btn").addEventListener("click", () => { if (typeof nextAction === "function") nextAction(); });
