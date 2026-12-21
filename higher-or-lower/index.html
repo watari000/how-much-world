@@ -66,18 +66,10 @@
       max-width: 720px;
       width: 100%;
       margin: 0 auto;
-      padding: 12px 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
     }
-    .brand { font-family: var(--font-serif); font-weight: 800; font-size: 1rem; color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
-    .brand span { color: var(--green); }
-    .top-btns { display: flex; gap: 6px; flex-shrink: 0; }
     @media (max-width: 420px) {
-      header { padding: 10px 12px; gap: 8px; }
-      .brand { font-size: 0.94rem; }
+      .ss-game-header { padding: 10px 12px; }
+      .ss-brand { font-size: 0.94rem; }
       .ss-pill { padding: 5px 10px; font-size: 0.72rem; min-height: 34px; }
     }
     main {
@@ -163,9 +155,9 @@
   </style>
 </head>
 <body>
-  <header>
-    <a class="brand" href="https://saru-studio.com/">Saru <span>Studio</span></a>
-    <div class="top-btns">
+  <header class="ss-game-header">
+    <a class="ss-brand" href="https://saru-studio.com/">Saru<span>Studio</span></a>
+    <div class="ss-game-controls">
       <button class="ss-pill" id="lang-btn" type="button" aria-label="表示言語と通貨を切り替える">English ($)</button>
       <button class="ss-pill" id="sfx-btn" type="button" aria-pressed="true" aria-label="BGMのオン・オフを切り替える">音あり</button>
     </div>
@@ -173,7 +165,7 @@
 
   <main>
     <section class="screen active" id="title-sec">
-      <div class="eyebrow" id="t-eye">SARU STUDIO · GAME #2</div>
+      <div class="ss-eyebrow" id="t-eye">GAME #2</div>
       <img class="mascot" src="../images/monkey_wait_bounce.webp" alt="" />
       <h1 id="t-title">HIGHER OR <span>LOWER?</span></h1>
       <p class="hero-jp" id="t-jp">世界の物価2択クイズ</p>
@@ -230,7 +222,7 @@
   </main>
 
   <footer class="ss-site-footer">
-    <nav class="ss-footer-nav" aria-label="サイト情報">
+    <nav class="ss-footer-nav ss-footer-nav--compact" aria-label="サイト情報">
       <a href="https://saru-studio.com/">Saru Studio</a>
       <a href="../index.html" id="f-main" class="ss-nav-chip">物価当てクイズ</a>
       <a href="../prices/price-map-chart.html" id="f-chart">価格チャート</a>
@@ -255,7 +247,7 @@
     const T = {
       ja: {
         toggle: "English ($)", soundOn: "音あり", soundOff: "音なし",
-        ariaLang: "表示言語と通貨を切り替える", ariaSfx: "BGMのオン・オフを切り替える", eye: "SARU STUDIO · GAME #2",
+        ariaLang: "表示言語と通貨を切り替える", ariaSfx: "BGMのオン・オフを切り替える", eye: "GAME #2",
         jp: "世界の物価2択クイズ",
         sub: "世界100品目から2つが登場。「どっちが高い？」をタップするだけ。1回ミスするまで連続正解記録に挑戦！",
         start: "スタート →", prompt: "どっちのほうが価格が高い？",
@@ -271,7 +263,7 @@
       },
       en: {
         toggle: "日本語 (¥)", soundOn: "Sound: ON", soundOff: "Sound: OFF",
-        ariaLang: "Switch language and currency", ariaSfx: "Toggle BGM on or off", eye: "SARU STUDIO · GAME #2",
+        ariaLang: "Switch language and currency", ariaSfx: "Toggle BGM on or off", eye: "GAME #2",
         jp: "2-Choice Global Price Quiz",
         sub: "Two global items appear side by side. Tap the pricier one! One miss ends your streak.",
         start: "START →", prompt: "Which one costs MORE?",

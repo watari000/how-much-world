@@ -232,6 +232,12 @@
         display: none;
       }
     }
+    @media (max-width: 420px) {
+      .ss-brand { font-size: 0.94rem; }
+      .top-controls { top: 10px; right: 12px; }
+      .brand-home, .back-btn { top: 10px; left: 12px; }
+      .pill-btn { padding: 5px 10px; font-size: 0.72rem; min-height: 34px; }
+    }
 
     .top-controls {
       position: absolute;
@@ -304,8 +310,8 @@
       transition: transform 0.2s ease;
     }
     .mascot-box.hero-mascot {
-      width: 150px;
-      height: 150px;
+      width: 128px;
+      height: 128px;
       margin: 0 auto 2px;
       border-radius: 0;
       border: none;
@@ -384,17 +390,17 @@
     .screen.active { display: flex; }
 
     /* TITLE SCREEN */
-    #title-screen { justify-content: space-between; padding: 20px 24px 18px; background-color: var(--paper); }
-    .eyebrow {
-      font-family: var(--font-sans);
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--green);
-      padding-top: 6px;
-      padding-right: 168px;
+    #title-screen { justify-content: space-between; padding: 0; background-color: var(--paper); }
+    .title-main {
+      flex: 1 1 auto;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 20px 10px;
+      gap: 8px;
     }
-    .hero-block { margin: auto 0; display: flex; flex-direction: column; gap: 12px; text-align: center; }
+    .hero-block { display: flex; flex-direction: column; gap: 8px; text-align: center; }
     .hero-title {
       font-family: var(--font-serif);
       font-size: 2.45rem;
@@ -419,7 +425,21 @@
     .spec-item:last-child { border-right: none; }
     .spec-item small { display: block; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
     .spec-item strong { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-    .title-footer { display: flex; flex-direction: column; gap: 9px; }
+    .title-footer { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
+    #title-screen .ss-site-footer { padding: 11px 12px max(12px, env(safe-area-inset-bottom)); gap: 5px; }
+    .brand-home {
+      position: absolute;
+      top: 12px;
+      left: 14px;
+      z-index: 60;
+      display: none;
+    }
+    .brand-home.visible { display: inline-flex; }
+    @media (min-width: 900px) {
+      .brand-home.visible { display: none; }
+      #title-screen .ss-site-footer { display: none; }
+      .title-main { padding: 62px 24px 24px; justify-content: center; }
+    }
 
     .btn-daily {
       width: 100%;
@@ -739,12 +759,14 @@
 
     /* Compact viewport tuning (iPhone SE / short browser viewports) */
     @media (max-height: 700px) {
-      #title-screen { padding: 14px 20px max(14px, env(safe-area-inset-bottom)); }
-      .mascot-box.hero-mascot { width: 118px; height: 118px; }
-      .hero-title { font-size: 2.05rem; }
-      .hero-block { gap: 8px; }
-      .hero-desc { font-size: 0.82rem; line-height: 1.55; }
-      .spec-grid { padding: 8px 0; }
+      .title-main { padding: 54px 18px 8px; gap: 5px; }
+      .mascot-box.hero-mascot { width: 100px; height: 100px; }
+      .hero-title { font-size: 1.98rem; }
+      .hero-block { gap: 5px; }
+      .hero-desc { font-size: 0.8rem; line-height: 1.48; }
+      .spec-grid { padding: 6px 0; margin-top: 2px; }
+      .title-footer { gap: 6px; margin-top: 2px; }
+      #title-screen .ss-site-footer { padding: 8px 10px max(9px, env(safe-area-inset-bottom)); gap: 4px; }
       .zone-top { padding: 48px 16px 4px; gap: 4px; }
       .zone-mid { padding: 5px 16px; }
       .ticket-card { padding: 12px 13px 9px; }
@@ -780,7 +802,7 @@
   <div class="stage-layout">
     <aside class="desktop-rail" id="desktop-rail" aria-label="サイト案内">
       <div class="rail-issue">
-        <span id="rail-eyebrow">SARU STUDIO · GAME #1</span>
+        <span id="rail-eyebrow">GAME #1</span>
         <span>2026</span>
       </div>
       <div class="rail-title">HOW MUCH,<span>WORLD?</span></div>
@@ -809,6 +831,7 @@
     </aside>
 
     <div class="app-shell" id="app-shell">
+      <a class="ss-brand brand-home visible" id="brand-home" href="https://saru-studio.com/">Saru<span>Studio</span></a>
       <button class="back-btn" id="back-title-btn" type="button" aria-label="最初の画面に戻る">← 戻る</button>
       <div class="top-controls">
         <button class="pill-btn" id="lang-toggle" type="button" aria-label="表示言語と通貨を切り替える">English ($)</button>
@@ -817,39 +840,45 @@
       <div class="damage-flash" id="damage-flash"></div>
 
       <section id="title-screen" class="screen active">
-        <div class="eyebrow" id="eyebrow-text">SARU STUDIO · GAME #1</div>
+        <div class="title-main">
+          <div class="ss-eyebrow" id="eyebrow-text">GAME #1</div>
 
-      <div class="hero-block">
-        <div class="mascot-box hero-mascot pose-thinking"></div>
-        <h1 class="hero-title">HOW MUCH,<span>WORLD?</span></h1>
-        <p class="hero-jp" id="hero-sub">世界の物価当てクイズ</p>
-        <p class="hero-desc" id="hero-desc">
-          世界のモノやサービスの値段を予想しよう。<br />
-          正解との<strong>ズレ</strong>が大きいほど、ライフが減ります。
-        </p>
-        <div class="spec-grid">
-          <div class="spec-item"><small id="spec-pool-label">問題数</small><strong>100 → 10</strong></div>
-          <div class="spec-item"><small id="spec-dmg-label">最大ダメージ</small><strong>-25</strong></div>
-          <div class="spec-item"><small id="spec-heal-label">近いと回復</small><strong>+10</strong></div>
+          <div class="hero-block">
+            <div class="mascot-box hero-mascot pose-thinking"></div>
+            <h1 class="hero-title">HOW MUCH,<span>WORLD?</span></h1>
+            <p class="hero-jp" id="hero-sub">世界の物価当てクイズ</p>
+            <p class="hero-desc" id="hero-desc">
+              世界のモノやサービスの値段を予想しよう。<br />
+              正解との<strong>ズレ</strong>が大きいほど、ライフが減ります。
+            </p>
+            <div class="spec-grid">
+              <div class="spec-item"><small id="spec-pool-label">問題数</small><strong>100 → 10</strong></div>
+              <div class="spec-item"><small id="spec-dmg-label">最大ダメージ</small><strong>-25</strong></div>
+              <div class="spec-item"><small id="spec-heal-label">近いと回復</small><strong>+10</strong></div>
+            </div>
+          </div>
+
+          <div class="title-footer">
+            <button class="btn-editorial" id="start-btn" type="button"><span id="start-label">ゲームを始める</span><span>→</span></button>
+            <button class="btn-daily" id="daily-btn" type="button"><span id="daily-label">今日の10問で競う</span><span class="daily-badge" id="daily-streak-badge" style="display:none;"></span></button>
+            <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
+          </div>
         </div>
-      </div>
 
-      <div class="title-footer">
-        <button class="btn-editorial" id="start-btn" type="button"><span id="start-label">ゲームを始める</span><span>→</span></button>
-        <button class="btn-daily" id="daily-btn" type="button"><span id="daily-label">今日の10問で競う</span><span class="daily-badge" id="daily-streak-badge" style="display:none;"></span></button>
-        <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
-        <nav class="micro-nav ss-footer-nav ss-footer-nav--compact" aria-label="サイト情報">
-          <a href="https://saru-studio.com/">Saru Studio</a>
-          <a href="higher-or-lower/index.html" id="nav-hol" class="ss-nav-chip">2択クイズ</a>
-          <a href="prices/price-map-chart.html" id="nav-chart">価格チャート</a>
-          <a href="how-to-play.html" id="nav-howto">遊び方</a>
-          <a href="prices/index.html" id="nav-prices">物価解説</a>
-          <a href="contact.html" id="nav-contact">お問い合わせ</a>
-          <a href="privacy.html" id="nav-privacy">プライバシー</a>
-          <a href="terms.html" id="nav-terms">利用規約</a>
-        </nav>
-      </div>
-    </section>
+        <footer class="ss-site-footer">
+          <nav class="micro-nav ss-footer-nav ss-footer-nav--compact" aria-label="サイト情報">
+            <a href="https://saru-studio.com/">Saru Studio</a>
+            <a href="higher-or-lower/index.html" id="nav-hol" class="ss-nav-chip">2択クイズ</a>
+            <a href="prices/price-map-chart.html" id="nav-chart">価格チャート</a>
+            <a href="how-to-play.html" id="nav-howto">遊び方</a>
+            <a href="prices/index.html" id="nav-prices">物価解説</a>
+            <a href="contact.html" id="nav-contact">お問い合わせ</a>
+            <a href="privacy.html" id="nav-privacy">プライバシー</a>
+            <a href="terms.html" id="nav-terms">利用規約</a>
+          </nav>
+          <p class="ss-footer-copy">&copy; 2026 Saru Studio</p>
+        </footer>
+      </section>
 
     <section id="play-screen" class="screen">
       <div class="zone-top">
@@ -1069,7 +1098,7 @@
         railNavContact: "お問い合わせ",
         railNavPrivacy: "プライバシー",
         railNavTerms: "利用規約",
-        eyebrow: "SARU STUDIO · GAME #1",
+        eyebrow: "GAME #1",
         symbol: "¥",
         guessCaption: "あなたの予想（円）",
         guessHint: "バーを動かすか、− / ＋ で調整",
@@ -1181,7 +1210,7 @@ ${cause}
         railNavContact: "Contact",
         railNavPrivacy: "Privacy",
         railNavTerms: "Terms",
-        eyebrow: "SARU STUDIO · GAME #1",
+        eyebrow: "GAME #1",
         symbol: "$",
         guessCaption: "Your Guess (USD)",
         guessHint: "Drag the bar or tap − / +",
@@ -1519,6 +1548,7 @@ ${cause}
     const playScreen = document.getElementById("play-screen");
     const resultScreen = document.getElementById("result-screen");
     const backTitleBtn = document.getElementById("back-title-btn");
+    const brandHome = document.getElementById("brand-home");
     const langToggle = document.getElementById("lang-toggle");
     const sfxToggle = document.getElementById("sfx-toggle");
 
@@ -1758,6 +1788,7 @@ ${cause}
       [titleScreen, playScreen, resultScreen].forEach(s => s.classList.remove("active"));
       screen.classList.add("active");
       backTitleBtn.classList.toggle("visible", screen !== titleScreen);
+      if (brandHome) brandHome.classList.toggle("visible", screen === titleScreen);
     }
 
     function updateSliderFill() {
