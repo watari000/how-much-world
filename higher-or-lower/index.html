@@ -142,14 +142,43 @@
       border-radius: 14px; padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; align-items: center;
     }
     .big-score { font-family: var(--font-serif); font-size: 3.4rem; font-weight: 800; line-height: 1; color: var(--ink); }
+    .share-toast {
+      min-height: 1.2em;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--green);
+      text-align: center;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    .share-toast.show { opacity: 1; }
     .share-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 380px; }
     .btn-share {
-      padding: 10px 8px; border-radius: 8px; border: none; color: #fff; font-family: var(--font-sans);
-      font-size: 0.8rem; font-weight: 700; cursor: pointer; min-height: 40px;
+      padding: 10px 6px; border-radius: 8px; border: none; color: #fff; font-family: var(--font-sans);
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; min-height: 42px;
+      display: inline-flex; justify-content: center; align-items: center;
+      transition: opacity 0.15s ease, transform 0.1s ease;
     }
+    .btn-share:active { transform: translateY(1px); }
+    .btn-share:hover { opacity: 0.92; }
     .btn-x { background: var(--ink); }
     .btn-line { background: #06a752; }
-    .btn-copy { background: #fff; color: var(--ink); border: 1.5px solid var(--rule-strong); }
+    .btn-ig { background: #b8326a; }
+    .result-actions { width: 100%; max-width: 380px; display: flex; gap: 8px; }
+    .btn-copy {
+      flex: 1; padding: 10px 8px; min-height: 42px; border-radius: 8px;
+      border: 1.5px solid var(--rule-strong); background: var(--paper-card);
+      color: var(--ink-secondary); font-family: var(--font-sans); font-size: 0.8rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-copy:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-retry {
+      flex: 1.3; padding: 10px 10px; min-height: 42px; border-radius: 8px;
+      border: 1.5px solid var(--green-dark); background: var(--green); color: #fff;
+      font-family: var(--font-sans); font-size: 0.86rem; font-weight: 700; cursor: pointer;
+      box-shadow: 0 2px 0 var(--green-dark);
+    }
+    .btn-retry:hover { background: #186247; }
+    .btn-retry:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--green-dark); }
     .cross-links { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; font-size: 0.82rem; font-weight: 700; margin-top: 4px; }
     .cross-links a { color: var(--green); }
   </style>
@@ -208,12 +237,16 @@
         <div id="res-sub" style="font-weight:700;color:var(--ink-secondary);">連続正解！</div>
         <div id="res-detail" style="font-size:0.86rem;color:var(--ink-secondary);line-height:1.6;"></div>
       </div>
+      <div class="share-toast" id="share-toast" role="status" aria-live="polite"></div>
       <div class="share-row">
         <button class="btn-share btn-x" id="sh-x" type="button">𝕏 で共有</button>
         <button class="btn-share btn-line" id="sh-line" type="button">LINE</button>
-        <button class="btn-share btn-copy" id="sh-copy" type="button">コピー</button>
+        <button class="btn-share btn-ig" id="sh-ig" type="button">Instagram</button>
       </div>
-      <button class="btn-primary" id="retry-btn" type="button">もう一度遊ぶ</button>
+      <div class="result-actions">
+        <button class="btn-copy" id="sh-copy" type="button">結果をコピー</button>
+        <button class="btn-retry" id="retry-btn" type="button">もう一度遊ぶ</button>
+      </div>
       <div class="cross-links">
         <a href="../index.html" id="res-link-main">物価当てクイズで遊ぶ →</a>
         <a href="../prices/price-map-chart.html" id="res-link-chart">価格チャートを見る →</a>
@@ -256,7 +289,10 @@
         resSub: (n) => n + "問 連続正解！",
         resMain: "物価当てクイズで遊ぶ →", resChart: "価格チャートを見る →",
         share: (n) => "【HIGHER OR LOWER? 世界の物価2択クイズ】\n" + n + "問 連続正解しました！\n#HowMuchWorld #SaruStudio",
-        copied: "結果とURLをコピーしました！", shX: "𝕏 で共有", shCopy: "コピー",
+        copied: "結果とURLをコピーしました！",
+        toastIgSaved: "画像を保存＆文章をコピーしました！Instagramで投稿してね",
+        toastIgCopyOnly: "結果とURLをコピーしました！画面をスクショしてInstagramへ投稿してね",
+        shX: "𝕏 で共有", shLine: "LINE", shIg: "Instagram", shCopy: "結果をコピー",
         db: "物価解説", main: "物価当てクイズ",
         fMain: "物価当てクイズ", fChart: "価格チャート", fHowto: "遊び方",
         fDb: "物価解説", fContact: "お問い合わせ", fPrivacy: "プライバシー", fTerms: "利用規約"
@@ -272,7 +308,10 @@
         resSub: (n) => n + " in a row!",
         resMain: "Play Price Guess →", resChart: "View Price Chart →",
         share: (n) => "[HIGHER OR LOWER? — 2-Choice Quiz]\nI got " + n + " in a row!\n#HowMuchWorld #SaruStudio",
-        copied: "Copied result & link!", shX: "Share on 𝕏", shCopy: "Copy",
+        copied: "Copied result & link!",
+        toastIgSaved: "Saved image & copied text! Ready for Instagram.",
+        toastIgCopyOnly: "Copied result & link! Screenshot the card for Instagram.",
+        shX: "Share on 𝕏", shLine: "LINE", shIg: "Instagram", shCopy: "Copy Text",
         db: "Price Guide", main: "Price Guess",
         fMain: "Price Guess", fChart: "Price Chart", fHowto: "How to Play",
         fDb: "Price Guide", fContact: "Contact", fPrivacy: "Privacy", fTerms: "Terms"
@@ -339,6 +378,8 @@
       document.getElementById("best-val").textContent = best;
       document.getElementById("retry-btn").textContent = t.retry;
       document.getElementById("sh-x").textContent = t.shX;
+      document.getElementById("sh-line").textContent = t.shLine;
+      document.getElementById("sh-ig").textContent = t.shIg;
       document.getElementById("sh-copy").textContent = t.shCopy;
       document.getElementById("res-link-main").textContent = t.resMain;
       document.getElementById("res-link-main").href = lang === "en" ? "../index.html?lang=en" : "../index.html";
@@ -458,6 +499,133 @@
     document.getElementById("btn-a").addEventListener("click", () => choose(0));
     document.getElementById("btn-b").addEventListener("click", () => choose(1));
 
+    let toastTimer = null;
+    function showShareToast(msg) {
+      const el = document.getElementById("share-toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3600);
+    }
+
+    async function copyTextSafe(text) {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 4) {
+      const chars = Array.from(text || "");
+      let line = "", lineIdx = 0;
+      for (let i = 0; i < chars.length; i++) {
+        const test = line + chars[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y + lineIdx * lineHeight);
+          line = chars[i];
+          lineIdx++;
+          if (lineIdx >= maxLines) return y + lineIdx * lineHeight;
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y + lineIdx * lineHeight);
+        lineIdx++;
+      }
+      return y + lineIdx * lineHeight;
+    }
+
+    async function createHolPosterBlob() {
+      const W = 720, H = 900;
+      const canvas = document.createElement("canvas");
+      canvas.width = W; canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#fffdf9";
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, W - 40, H - 40);
+      ctx.fillStyle = streak >= 5 ? "#14533c" : "#b93829";
+      ctx.fillRect(20, 20, W - 40, 14);
+
+      ctx.fillStyle = "#14533c";
+      ctx.font = "700 22px monospace";
+      ctx.fillText("GAME #2  ·  HIGHER OR LOWER?", 56, 84);
+
+      ctx.fillStyle = "#1c1917";
+      ctx.font = "800 132px Georgia, serif";
+      ctx.fillText(String(streak), 56, 232);
+      ctx.fillStyle = "#44403c";
+      ctx.font = "700 32px 'Noto Sans JP', sans-serif";
+      ctx.fillText(T[lang].resSub(streak), 56, 284);
+
+      ctx.fillStyle = "#14533c";
+      ctx.font = "700 22px monospace";
+      ctx.fillText("BEST: " + best, 56, 326);
+
+      try {
+        const img = new Image();
+        img.src = streak >= 5 ? "../images/monkey_wait_bounce.webp" : "../images/monkey_wait_groove.webp";
+        await new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
+        if (img.naturalWidth > 0) ctx.drawImage(img, W - 246, 108, 190, 190);
+      } catch (_) {}
+
+      ctx.strokeStyle = "#1c1917";
+      ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(56, 370); ctx.lineTo(W - 56, 370); ctx.stroke();
+
+      ctx.fillStyle = "#5f5953";
+      ctx.font = "700 20px 'Noto Sans JP', sans-serif";
+      ctx.fillText(lang === "ja" ? "記録が止まった2択" : "FINAL PAIR", 56, 424);
+
+      ctx.fillStyle = "#ede7db";
+      ctx.fillRect(56, 450, W - 112, 220);
+      ctx.fillStyle = "#b93829";
+      ctx.fillRect(56, 450, 8, 220);
+      ctx.fillStyle = "#1c1917";
+      ctx.font = "700 26px 'Noto Sans JP', sans-serif";
+      wrapCanvasText(ctx, lastWrong, 82, 502, W - 156, 40, 4);
+
+      ctx.setLineDash([8, 6]);
+      ctx.strokeStyle = "#b9ae9a";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(56, H - 102); ctx.lineTo(W - 56, H - 102); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#44403c";
+      ctx.font = "700 22px 'Noto Sans JP', sans-serif";
+      ctx.fillText("#HowMuchWorld", 56, H - 62);
+      ctx.textAlign = "right";
+      ctx.fillText("HIGHER OR LOWER?", W - 56, H - 62);
+      ctx.fillStyle = "#14533c";
+      ctx.font = "700 18px monospace";
+      ctx.fillText("saru-studio.com/how-much-world/higher-or-lower", W - 56, H - 34);
+      ctx.textAlign = "left";
+
+      try {
+        return await new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
+      } catch (_) {
+        return null;
+      }
+    }
+
     const getShareUrl = () => GAME_URL_BASE + (lang === "en" ? "?lang=en" : "");
     document.getElementById("sh-x").addEventListener("click", async () => {
       track("hol_share_click", { method: "x", streak, lang });
@@ -473,12 +641,33 @@
       track("hol_share_click", { method: "line", streak, lang });
       window.open("https://line.me/R/share?text=" + encodeURIComponent(T[lang].share(streak) + "\n" + getShareUrl()), "_blank", "noopener,noreferrer");
     });
+    document.getElementById("sh-ig").addEventListener("click", async () => {
+      track("hol_share_click", { method: "instagram", streak, lang });
+      const fullText = T[lang].share(streak) + "\n" + getShareUrl();
+      await copyTextSafe(fullText);
+      const blob = await createHolPosterBlob();
+      if (blob) {
+        const file = new File([blob], "higher-or-lower-result.png", { type: "image/png" });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          try { await navigator.share({ files: [file], title: "HIGHER OR LOWER?", text: fullText }); return; } catch (e) { if (e && e.name === "AbortError") return; }
+        }
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "higher-or-lower-result.png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+        showShareToast(T[lang].toastIgSaved);
+      } else {
+        showShareToast(T[lang].toastIgCopyOnly);
+      }
+    });
     document.getElementById("sh-copy").addEventListener("click", async () => {
       track("hol_share_click", { method: "copy", streak, lang });
       const txt = T[lang].share(streak) + "\n" + getShareUrl();
-      try { await navigator.clipboard.writeText(txt); } catch (_) {}
-      document.getElementById("sh-copy").textContent = T[lang].copied;
-      setTimeout(() => { document.getElementById("sh-copy").textContent = T[lang].shCopy; }, 2000);
+      await copyTextSafe(txt);
+      showShareToast(T[lang].copied);
     });
 
     applyLang();
