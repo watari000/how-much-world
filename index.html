@@ -397,7 +397,7 @@
       display: flex;
       flex-direction: column;
       justify-content: center;
-      padding: 64px 20px 10px;
+      padding: 78px 20px 20px;
       gap: 8px;
     }
     .hero-block { display: flex; flex-direction: column; gap: 8px; text-align: center; }
@@ -426,7 +426,6 @@
     .spec-item small { display: block; font-family: var(--font-sans); font-size: 0.68rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 2px; }
     .spec-item strong { font-family: var(--font-mono); font-size: 0.92rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
     .title-footer { display: flex; flex-direction: column; gap: 8px; margin-top: 4px; }
-    #title-screen .ss-site-footer { padding: 11px 12px max(12px, env(safe-area-inset-bottom)); gap: 5px; }
     .brand-home {
       position: absolute;
       top: 12px;
@@ -438,7 +437,7 @@
     @media (min-width: 900px) {
       .brand-home.visible { display: none; }
       #title-screen .ss-site-footer { display: none; }
-      .title-main { padding: 62px 24px 24px; justify-content: center; }
+      .title-main { padding: 68px 24px 24px; justify-content: center; }
     }
 
     .btn-daily {
@@ -759,7 +758,7 @@
 
     /* Compact viewport tuning (iPhone SE / short browser viewports) */
     @media (max-height: 700px) {
-      .title-main { padding: 54px 18px 8px; gap: 5px; }
+      .title-main { padding: 58px 18px 10px; gap: 5px; }
       .mascot-box.hero-mascot { width: 100px; height: 100px; }
       .hero-title { font-size: 1.98rem; }
       .hero-block { gap: 5px; }
