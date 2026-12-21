@@ -50,11 +50,11 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
-  <link rel="preload" as="image" href="images/monkey_sheet.jpg" />
-  <link rel="preload" as="image" href="images/monkey_wait_front.jpg" />
-  <link rel="preload" as="image" href="images/monkey_wait_butt.jpg" />
-  <link rel="preload" as="image" href="images/monkey_wait_bounce.jpg" />
-  <link rel="preload" as="image" href="images/monkey_wait_groove.jpg" />
+  <link rel="preload" as="image" href="images/monkey_sheet.webp" />
+  <link rel="preload" as="image" href="images/monkey_wait_front.webp" />
+  <link rel="preload" as="image" href="images/monkey_wait_butt.webp" />
+  <link rel="preload" as="image" href="images/monkey_wait_bounce.webp" />
+  <link rel="preload" as="image" href="images/monkey_wait_groove.webp" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -314,10 +314,8 @@
       overflow: hidden;
       border: none;
       background-color: transparent;
-      background-image: url("images/monkey_sheet.jpg");
+      background-image: url("images/monkey_sheet.webp");
       background-repeat: no-repeat;
-      mix-blend-mode: multiply;
-      filter: brightness(1.06) contrast(1.06);
       flex-shrink: 0;
       transition: transform 0.2s ease;
     }
@@ -339,13 +337,12 @@
     .pose-dance-groove {
       background-size: contain;
       background-position: center bottom;
-      filter: brightness(1.03) contrast(1.03);
       transform-origin: 50% 88%;
     }
-    .pose-dance-front  { background-image: url("images/monkey_wait_front.jpg");  animation: frontHipDance 0.68s ease-in-out infinite; }
-    .pose-dance-butt   { background-image: url("images/monkey_wait_butt.jpg");   animation: buttWiggle 0.6s ease-in-out infinite; }
-    .pose-dance-bounce { background-image: url("images/monkey_wait_bounce.jpg"); animation: happyBounce 0.58s ease-in-out infinite; }
-    .pose-dance-groove { background-image: url("images/monkey_wait_groove.jpg"); animation: grooveSway 0.85s ease-in-out infinite; }
+    .pose-dance-front  { background-image: url("images/monkey_wait_front.webp");  animation: frontHipDance 0.68s ease-in-out infinite; }
+    .pose-dance-butt   { background-image: url("images/monkey_wait_butt.webp");   animation: buttWiggle 0.6s ease-in-out infinite; }
+    .pose-dance-bounce { background-image: url("images/monkey_wait_bounce.webp"); animation: happyBounce 0.58s ease-in-out infinite; }
+    .pose-dance-groove { background-image: url("images/monkey_wait_groove.webp"); animation: grooveSway 0.85s ease-in-out infinite; }
 
     @keyframes breathe { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
     @keyframes clapBounce { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.03); } }
@@ -501,9 +498,18 @@
     .btn-editorial.danger-mode:hover { background: #a53022; }
 
     .tiny-meta { font-size: 0.72rem; color: var(--ink-muted); text-align: center; }
-    .micro-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 12px; font-size: 0.78rem; color: var(--ink-muted); padding-top: 2px; }
-    .micro-nav a { color: var(--ink-secondary); text-decoration: none; font-weight: 600; padding: 2px 0; }
+    .micro-nav { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 10px; font-size: 0.76rem; color: var(--ink-muted); padding-top: 2px; line-height: 1.6; }
+    .micro-nav a { color: var(--ink-secondary); text-decoration: none; font-weight: 600; padding: 1px 0; }
     .micro-nav a:hover { color: var(--green); text-decoration: underline; }
+    .micro-nav a.nav-highlight {
+      color: var(--green-dark);
+      background: var(--green-soft);
+      border: 1px solid rgba(20, 83, 60, 0.28);
+      border-radius: 999px;
+      padding: 1px 9px;
+      font-weight: 700;
+    }
+    .micro-nav a.nav-highlight:hover { background: #d6e8de; text-decoration: none; }
     .micro-nav .sep { color: var(--rule-strong); }
     .result-guide-link { font-size: 0.8rem; color: var(--ink-secondary); text-decoration: underline; text-underline-offset: 3px; font-weight: 700; padding: 4px 8px; }
     .result-guide-link:hover { color: var(--green); }
@@ -859,10 +865,12 @@
         <button class="btn-daily" id="daily-btn" type="button"><span id="daily-label">今日の10問で競う</span><span class="daily-badge" id="daily-streak-badge" style="display:none;"></span></button>
         <p class="tiny-meta" id="title-meta">※ 2026年ごろの各都市の参考価格（円）です</p>
         <nav class="micro-nav" aria-label="サイト情報">
-          <a href="how-to-play.html" id="nav-howto">遊び方</a><span class="sep">·</span>
-          <a href="prices/index.html" id="nav-prices">物価解説</a><span class="sep">·</span>
-          <a href="contact.html" id="nav-contact">お問い合わせ</a><span class="sep">·</span>
-          <a href="privacy.html" id="nav-privacy">プライバシー</a><span class="sep">·</span>
+          <a href="higher-or-lower/index.html" id="nav-hol" class="nav-highlight">2択クイズ</a>
+          <a href="prices/price-map-chart.html" id="nav-chart">価格チャート</a>
+          <a href="how-to-play.html" id="nav-howto">遊び方</a>
+          <a href="prices/index.html" id="nav-prices">物価解説</a>
+          <a href="contact.html" id="nav-contact">お問い合わせ</a>
+          <a href="privacy.html" id="nav-privacy">プライバシー</a>
           <a href="terms.html" id="nav-terms">利用規約</a>
         </nav>
       </div>
@@ -1081,6 +1089,7 @@
         railSpec4L: "為替の目安",
         railSpec4V: "1ドル = 150円",
         railNavHowto: "遊び方・ルール",
+        railNavHol: "2択クイズ（第2弾）",
         railNavPrices: "世界の物価解説",
         railNavContact: "お問い合わせ",
         railNavPrivacy: "プライバシーポリシー",
@@ -1124,6 +1133,8 @@
         resGuessLabel: "あなたの予想",
         resAnswerLabel: "正解の目安",
         remainingHpLabel: (v) => `残りライフ ${v}`,
+        navHol: "2択クイズ",
+        navChart: "価格チャート",
         navHowto: "遊び方",
         navPrices: "物価解説",
         navContact: "お問い合わせ",
@@ -1189,8 +1200,9 @@ ${cause}
         railSpec3V: "+10 LIFE",
         railSpec4L: "FX reference",
         railSpec4V: "$1 = ¥150",
-        railNavHowto: "How to Play (JP)",
-        railNavPrices: "Price Guide (JP)",
+        railNavHowto: "How to Play",
+        railNavHol: "2-Choice Quiz",
+        railNavPrices: "Price Database",
         railNavContact: "Contact (JP)",
         railNavPrivacy: "Privacy (JP)",
         railNavTerms: "Terms (JP)",
@@ -1233,6 +1245,8 @@ ${cause}
         resGuessLabel: "YOUR GUESS",
         resAnswerLabel: "ACTUAL PRICE",
         remainingHpLabel: (v) => `LIFE LEFT: ${v}`,
+        navHol: "2-Choice",
+        navChart: "Price Chart",
         navHowto: "How to Play",
         navPrices: "Price Guide",
         navContact: "Contact",
@@ -1670,6 +1684,7 @@ ${cause}
       document.getElementById("rail-spec4-l").textContent = t.railSpec4L;
       document.getElementById("rail-spec4-v").textContent = t.railSpec4V;
       document.getElementById("rail-nav-howto").textContent = t.railNavHowto;
+      document.getElementById("rail-nav-hol").textContent = t.railNavHol;
       document.getElementById("rail-nav-prices").textContent = t.railNavPrices;
       document.getElementById("rail-nav-contact").textContent = t.railNavContact;
       document.getElementById("rail-nav-privacy").textContent = t.railNavPrivacy;
@@ -1689,10 +1704,16 @@ ${cause}
       const navPricesEl = document.getElementById("nav-prices");
       const railHowtoEl = document.getElementById("rail-nav-howto");
       const navHowtoEl = document.getElementById("nav-howto");
+      const railHolEl = document.getElementById("rail-nav-hol");
+      const navHolEl = document.getElementById("nav-hol");
+      const navChartEl = document.getElementById("nav-chart");
       if (railPricesEl) railPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
       if (navPricesEl) navPricesEl.href = lang === "en" ? "en/prices/index.html" : "prices/index.html";
-      if (railHowtoEl) railHowtoEl.href = lang === "en" ? "en/index.html" : "how-to-play.html";
-      if (navHowtoEl) navHowtoEl.href = lang === "en" ? "en/index.html" : "how-to-play.html";
+      if (railHowtoEl) railHowtoEl.href = lang === "en" ? "en/how-to-play.html" : "how-to-play.html";
+      if (navHowtoEl) navHowtoEl.href = lang === "en" ? "en/how-to-play.html" : "how-to-play.html";
+      if (railHolEl) railHolEl.href = lang === "en" ? "higher-or-lower/index.html?lang=en" : "higher-or-lower/index.html";
+      if (navHolEl) navHolEl.href = lang === "en" ? "higher-or-lower/index.html?lang=en" : "higher-or-lower/index.html";
+      if (navChartEl) navChartEl.href = lang === "en" ? "en/prices/price-chart.html" : "prices/price-map-chart.html";
       document.getElementById("title-meta").textContent = t.titleMeta;
       document.getElementById("hud-stage").innerHTML = t.stageLabel(currentIndex + 1);
       document.getElementById("actual-caption").textContent = t.actualCaption;
@@ -1708,6 +1729,8 @@ ${cause}
       document.getElementById("share-line-btn").textContent = t.shareLineBtn;
       document.getElementById("share-ig-btn").textContent = t.shareIgBtn;
       document.getElementById("copy-btn").textContent = t.copyBtn;
+      document.getElementById("nav-hol").textContent = t.navHol;
+      document.getElementById("nav-chart").textContent = t.navChart;
       document.getElementById("nav-howto").textContent = t.navHowto;
       document.getElementById("nav-prices").textContent = t.navPrices;
       document.getElementById("nav-contact").textContent = t.navContact;
@@ -2054,17 +2077,13 @@ ${cause}
       ctx.font = "800 84px Georgia, serif";
       ctx.fillText(scoreTxt, 56, 202);
 
-      // Try drawing mascot illustration with multiply blending (safe on https; skips quietly if tainted under file://)
+      // Draw transparent mascot illustration (safe on https; skips quietly if tainted under file://)
       try {
         const img = new Image();
-        img.src = lastIsClear ? "images/monkey_wait_bounce.jpg" : "images/monkey_wait_groove.jpg";
+        img.src = lastIsClear ? "images/monkey_wait_bounce.webp" : "images/monkey_wait_groove.webp";
         await new Promise((resolve) => { img.onload = resolve; img.onerror = resolve; });
         if (img.naturalWidth > 0) {
-          ctx.save();
-          ctx.globalCompositeOperation = "multiply";
-          ctx.filter = "brightness(1.06) contrast(1.06)";
           ctx.drawImage(img, W - 216, 62, 156, 156);
-          ctx.restore();
         }
       } catch (_) {}
 
