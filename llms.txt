@@ -1,0 +1,32 @@
+# HOW MUCH, WORLD? — Saru Studio
+
+> Free, no-signup browser games and a bilingual (Japanese / English) 2026 global city-price reference database covering 100 everyday items, services, transit fares, hotels, and studio rents worldwide.
+
+## Playable Games
+- [HOW MUCH, WORLD? (Global Price Guessing Quiz / 世界の物価当てクイズ)](https://saru-studio.com/how-much-world/): Guess 10 real-world prices from a 100-item pool with a slider. Error percentage reduces your HP (max -25 per question, +10 heal within 15%). Supports JPY/USD and Daily 10 mode (`?mode=daily`).
+- [HOW MUCH, WORLD? — English Edition](https://saru-studio.com/how-much-world/en/): English landing page and USD overview for international players.
+- [HIGHER OR LOWER? (2-Choice Global Price Quiz / 世界の物価2択クイズ)](https://saru-studio.com/how-much-world/higher-or-lower/): Fast-paced two-choice streak game comparing two items from the 100-item global dataset.
+
+## Global Price Data & Charts
+- [世界の物価解説データベース (Japanese, 100 items + 27 articles)](https://saru-studio.com/how-much-world/prices/): Filterable table of 100 city-level estimates (JPY, USD, ratio vs Japan) and editorial explainers.
+- [Global Price Database (English, 100 items + 10 articles)](https://saru-studio.com/how-much-world/en/prices/): Searchable 100-item global price dataset in USD and JPY.
+- [価格チャート (Japanese Price Ladder)](https://saru-studio.com/how-much-world/prices/price-map-chart.html): All 100 items sorted from lowest to highest reference price.
+- [Global Price Chart (English Log-Scale Ladder)](https://saru-studio.com/how-much-world/en/prices/price-chart.html): Visual comparison from $1 street staples to $2,800+ monthly studio rents.
+
+## Key Reference Articles
+- [Big Mac Price in Zurich (EN)](https://saru-studio.com/how-much-world/en/prices/big-mac-price-zurich.html)
+- [Ramen Cost in NYC with Tax & Tip (EN)](https://saru-studio.com/how-much-world/en/prices/ramen-cost-nyc.html)
+- [Coffee Prices by City (EN)](https://saru-studio.com/how-much-world/en/prices/coffee-prices-by-city.html)
+- [Most Expensive Studio Rent Cities (EN)](https://saru-studio.com/how-much-world/en/prices/most-expensive-rent-cities.html)
+- [Tokyo vs New York Prices (EN)](https://saru-studio.com/how-much-world/en/prices/tokyo-vs-nyc-prices.html)
+- [Cheapest Street Food Around the World (EN)](https://saru-studio.com/how-much-world/en/prices/cheapest-street-food-world.html)
+
+## Creators, Educators & Citation Policy
+- [Creator & Education Kit (配信・動画・授業・引用ガイド)](https://saru-studio.com/how-much-world/creators.html): Free to stream, clip, monetize, teach, and cite with credit and link to Saru Studio.
+- Data Basis: Estimated 2026 city-level reference prices (not live spot quotes); FX assumption `1 USD = 150 JPY`.
+- Terms & License: https://saru-studio.com/how-much-world/terms.html
+- Privacy Policy: https://saru-studio.com/how-much-world/privacy.html
+- Contact: https://saru-studio.com/how-much-world/contact.html
+
+## Citation Example
+Source: Saru Studio — HOW MUCH, WORLD? Global Price Database (https://saru-studio.com/how-much-world/prices/)
