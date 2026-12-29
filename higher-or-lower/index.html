@@ -188,6 +188,14 @@
       .result-box { padding: 16px 16px; gap: 8px; }
       .big-score { font-size: 2.6rem; }
     }
+    .hol-about-band {
+      max-width: 680px; width: 100%; margin: 28px auto 0; padding: 20px 18px 8px;
+      border-top: 1px solid var(--rule); color: var(--ink-secondary); font-size: 0.84rem; line-height: 1.75;
+    }
+    .hol-about-band h2 { font-size: 0.96rem; font-weight: 900; color: var(--ink); margin-bottom: 8px; }
+    .hol-about-band p { margin-bottom: 10px; }
+    .hol-about-band a { color: var(--green); font-weight: 700; }
+    body:not(.is-title-view) .hol-about-band { display: none; }
   </style>
 </head>
 <body class="is-title-view">
@@ -202,7 +210,7 @@
   <main>
     <section class="screen active" id="title-sec">
       <div class="ss-eyebrow" id="t-eye">GAME #2</div>
-      <img class="mascot" src="../images/monkey_wait_bounce.webp" alt="" />
+      <img class="mascot" src="../images/monkey_wait_bounce.webp" alt="Saru Studio マスコット" />
       <h1 id="t-title">HIGHER OR <span>LOWER?</span></h1>
       <p class="hero-jp" id="t-jp">世界の物価2択クイズ</p>
       <p class="sub" id="t-sub">世界100品目から2つが登場。「どっちが高い？」を<br />タップして連続正解記録に挑戦！</p>
@@ -261,6 +269,12 @@
     </section>
   </main>
 
+  <section class="hol-about-band" aria-label="ゲームについて">
+    <h2>HIGHER OR LOWER?（世界の物価2択クイズ）について</h2>
+    <p>世界100都市・100品目（2026年市街地目安・1 USD = 150 JPY）からランダムに2つが登場し、「どちらの値段が高いか」をテンポよく選ぶ無料ブラウザクイズです。1回ミスするまで連続正解記録（ストリーク）に挑戦できます。</p>
+    <p>インドの屋台チャイ（約50円）やベトナムのフォー（約300円）から、ニューヨークのラーメン（税・チップ込 約3,800円）、サンフランシスコのワンルーム家賃（約42万円）まで、日常感覚と世界の相場差を遊びながら学べます。詳しい調査方法・基準は <a href="../about.html">運営者情報・データ調査方針</a>、<a href="../budget/">予算比較シミュレーター</a>、<a href="../trip-budget/">海外旅行総予算シミュレーター</a> もあわせてご覧ください。</p>
+  </section>
+
   <footer class="ss-site-footer">
     <nav class="ss-footer-nav ss-footer-nav--compact" aria-label="サイト情報">
       <a href="https://saru-studio.com/">Saru Studio</a>
@@ -268,6 +282,7 @@
       <a href="../prices/price-map-chart.html" id="f-chart">価格チャート</a>
       <a href="../how-to-play.html" id="f-howto">遊び方</a>
       <a href="../prices/index.html" id="f-db">物価解説</a>
+      <a href="../about.html" id="f-about">運営者情報</a>
       <a href="../contact.html" id="f-contact">お問い合わせ</a>
       <a href="../privacy.html" id="f-privacy">プライバシー</a>
       <a href="../terms.html" id="f-terms">利用規約</a>
