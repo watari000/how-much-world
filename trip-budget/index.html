@@ -14,15 +14,15 @@
      crossorigin="anonymous"></script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>海外旅行 〇日間の総予算シミュレーター【2026年・12地域対応】｜Saru Studio</title>
-  <meta name="description" content="渡航先・泊数・人数・旅行スタイル（節約/標準/ゆったり）を選ぶだけで、海外旅行の宿泊費・食費・現地交通・観光・予備費・航空券概算まで一括試算できる無料シミュレーター。円/ドル切替・SNS共有対応。" />
+  <title>海外旅行 〇日間の総予算シミュレーター【隠れコスト・LINE共有・しおり画像対応】｜Saru Studio</title>
+  <meta name="description" content="渡航先・泊数・人数・旅行スタイルに加え、海外事務手数料・宿泊税/リゾートフィー・チップ・為替変動までON/OFFして本当の支払額を試算。条件そのままのURL共有（LINE/X）や4:5旅行予算しおり画像の生成もできる無料ツール。" />
   <meta name="theme-color" content="#f6f2ea" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="canonical" href="https://saru-studio.com/how-much-world/trip-budget/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
   <meta property="og:site_name" content="Saru Studio" />
-  <meta property="og:title" content="海外旅行 〇日間の総予算シミュレーター【2026年】" />
-  <meta property="og:description" content="韓国・台湾・タイ・ベトナム・ハワイ・NY・ロンドン・パリ・スイスなど12エリアの旅行予算を即試算！" />
+  <meta property="og:title" content="海外旅行 〇日間の総予算シミュレーター【隠れコスト・しおり画像対応】" />
+  <meta property="og:description" content="12エリアの宿泊・食費・交通・航空券に加え、カード手数料・宿泊税・リゾートフィー・チップ・為替±20%まで丸わかり。URL共有＆しおり画像保存OK！" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://saru-studio.com/how-much-world/trip-budget/" />
   <meta property="og:image" content="https://saru-studio.com/how-much-world/images/ogp.png" />
@@ -42,7 +42,7 @@
         "applicationCategory": "TravelApplication",
         "operatingSystem": "All",
         "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
-        "description": "12の海外人気エリア×泊数×人数×旅行スタイルで宿泊・食費・交通・観光・航空券概算を試算する無料シミュレーター。",
+        "description": "12の海外人気エリア×泊数×人数×旅行スタイル×隠れコスト（海外事務手数料・宿泊税・リゾートフィー・チップ・為替）でリアル予算を試算し、URL共有・4:5予算しおり画像を作成できる無料ツール。",
         "publisher": { "@type": "Organization", "name": "Saru Studio", "url": "https://saru-studio.com/" }
       },
       {
@@ -62,14 +62,15 @@
     .tb-card {
       background: var(--paper-card); border: 1.5px solid var(--ink); border-top: 4px solid var(--green);
       border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-card); margin-bottom: 24px;
-      max-width: 100%; min-width: 0;
+      max-width: 100%; min-width: 0; overflow-wrap: anywhere;
     }
+    h1 { font-size: clamp(1.48rem, 4vw, 2.2rem); }
     .tb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
     .tb-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .tb-field label {
       font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--ink-muted); letter-spacing: 0.06em;
     }
-    .tb-field select, .tb-field input[type="number"] {
+    .tb-field select {
       width: 100%; max-width: 100%; min-width: 0; font-family: var(--font-sans); font-size: 0.92rem; font-weight: 700;
       padding: 10px 12px; border: 1.5px solid var(--rule-strong); border-radius: 8px; background: #fff; color: var(--ink);
     }
@@ -79,40 +80,93 @@
       font-size: 0.84rem; font-weight: 700; color: var(--ink); cursor: pointer; text-align: center;
     }
     .style-btn.active { background: var(--green); color: #fff; border-color: var(--green-dark); box-shadow: 0 2px 0 var(--green-dark); }
-    .chk-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; font-size: 0.88rem; font-weight: 700; color: var(--ink-secondary); }
-    .chk-row input { width: 18px; height: 18px; accent-color: var(--green); }
+
+    /* Hidden cost switches */
+    .hidden-box {
+      margin-top: 16px; padding: 14px 16px; border-radius: var(--radius-md);
+      background: #fff9f8; border: 1.5px solid var(--red); border-left-width: 5px;
+    }
+    .hidden-title {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--red);
+      letter-spacing: 0.06em; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+    }
+    .chk-list { display: flex; flex-direction: column; gap: 9px; }
+    .chk-row {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+      font-size: 0.86rem; font-weight: 700; color: var(--ink-secondary); cursor: pointer;
+    }
+    .chk-left { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+    .chk-left input { width: 18px; height: 18px; accent-color: var(--green); margin-top: 2px; flex-shrink: 0; }
+    .chk-delta {
+      font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--red);
+      white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums;
+    }
+    .chk-delta.off { color: var(--ink-muted); }
 
     .tb-total-box {
       margin-top: 18px; padding: 18px; border-radius: var(--radius-md);
       background: var(--green-soft); border: 1.5px solid var(--green);
       display: flex; flex-direction: column; gap: 10px;
     }
+    .tb-total-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .tb-total-label { font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700; color: var(--green-dark); letter-spacing: 0.08em; }
+    .hidden-pill {
+      font-family: var(--font-mono); font-size: 0.74rem; font-weight: 700;
+      padding: 3px 10px; border-radius: 999px; background: var(--red-soft); color: var(--red);
+      border: 1px solid var(--red); white-space: nowrap;
+    }
     .tb-total-num {
-      font-family: var(--font-mono); font-size: clamp(1.9rem, 6vw, 2.7rem); font-weight: 700;
+      font-family: var(--font-mono); font-size: clamp(1.9rem, 6vw, 2.75rem); font-weight: 700;
       color: var(--green-dark); font-variant-numeric: tabular-nums; line-height: 1.1;
     }
     .tb-per-day { font-size: 0.88rem; font-weight: 700; color: var(--ink-secondary); }
-    .tb-bars { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+    .tb-bars { display: flex; flex-direction: column; gap: 9px; margin-top: 4px; }
     .bar-row { display: flex; flex-direction: column; gap: 4px; }
-    .bar-head { display: flex; justify-content: space-between; font-size: 0.84rem; font-weight: 700; color: var(--ink); gap: 8px; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 0.83rem; font-weight: 700; color: var(--ink); gap: 8px; }
     .bar-head span:last-child { font-family: var(--font-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
     .bar-track { height: 9px; background: rgba(20,83,60,0.12); border-radius: 999px; overflow: hidden; }
     .bar-fill { height: 100%; background: var(--green); border-radius: 999px; }
-    .bar-fill.alt { background: var(--red); }
+    .bar-fill.hidden-cost { background: var(--red); }
+    .bar-fill.flight { background: #b45309; }
     .tb-tip {
-      margin-top: 8px; padding: 12px 14px; background: var(--paper-card); border-left: 4px solid var(--green);
-      border-radius: 6px; font-size: 0.86rem; color: var(--ink-secondary); line-height: 1.65;
+      margin-top: 6px; padding: 12px 14px; background: var(--paper-card); border-left: 4px solid var(--green);
+      border-radius: 6px; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.65;
     }
-    .share-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
-    .btn-x { background: var(--ink); color: #fff; border: none; border-radius: 6px; padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .btn-copy { background: var(--paper-card); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 6px; padding: 7px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer; }
-    .toast-s { font-family: var(--font-mono); font-size: 0.78rem; color: var(--green-dark); font-weight: 700; }
+
+    /* Unified Share Bar */
+    .share-grid-top { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 8px; }
+    .share-grid-bot { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px; margin-top: 8px; }
+    .btn-s {
+      padding: 10px 8px; border-radius: 8px; font-size: 0.82rem; font-weight: 700;
+      cursor: pointer; border: none; text-align: center; white-space: nowrap;
+      font-family: var(--font-sans);
+    }
+    .btn-s.x { background: #1c1917; color: #fff; }
+    .btn-s.line { background: #06a752; color: #fff; }
+    .btn-s.card { background: #b8326a; color: #fff; }
+    .btn-s.copy { background: var(--paper-card); color: var(--ink); border: 1.5px solid var(--ink); }
+    .btn-s.quiz { background: var(--green); color: #fff; box-shadow: 0 2px 0 var(--green-dark); text-decoration: none; display: flex; align-items: center; justify-content: center; }
+    .btn-s.quiz:hover { background: #186247; text-decoration: none; }
+    .toast-s {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--green-dark);
+      font-weight: 700; min-height: 1.2em; margin-top: 2px;
+    }
+
+    /* Preview modal for 4:5 card */
+    .card-preview-wrap {
+      display: none; margin-top: 12px; padding: 14px; border-radius: var(--radius-md);
+      background: var(--paper-card); border: 1.5px solid var(--ink); text-align: center;
+    }
+    .card-preview-wrap.show { display: block; }
+    .card-preview-wrap img { max-width: 280px; width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--rule-strong); display: block; margin: 0 auto 10px; }
+    .card-preview-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
     @media (max-width: 600px) {
       .tb-grid { grid-template-columns: minmax(0, 1fr); }
       .tb-card { padding: 16px 14px; }
       .style-btn { font-size: 0.78rem; padding: 9px 4px; }
+      .btn-s { font-size: 0.76rem; padding: 10px 4px; }
+      .share-grid-bot { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -138,12 +192,12 @@
 
     <div class="page-hero">
       <div class="tb-top">
-        <div class="eyebrow" style="margin:0;">TRIP BUDGET SIMULATOR</div>
+        <div class="eyebrow" style="margin:0;">REAL TRIP BUDGET &amp; SHAREABLE CARD</div>
         <button type="button" class="ss-pill" id="langBtn">English ($)</button>
       </div>
-      <h1 id="h1Title">海外旅行 〇日間の総予算シミュレーター</h1>
+      <h1 id="h1Title">海外旅行 総予算シミュレーター</h1>
       <p class="lead" id="h1Lead">
-        渡航先・泊数・人数・旅行スタイルを選ぶだけで、<strong>宿泊・食費・現地交通・観光・予備費（＋往復航空券の目安）</strong>を2026年相場（<code>1 USD = 150 JPY</code>）で一括試算できます。
+        渡航先・泊数・人数・スタイルに加え、見落としやすい<strong>「隠れコスト（海外カード手数料・宿泊税/リゾートフィー・チップ・為替）」</strong>までON/OFFして本当の支払額を試算。<strong>条件そのままのURL共有（LINE/X）</strong>と<strong>4:5予算しおり画像</strong>作成にも対応しています。
       </p>
     </div>
 
@@ -163,66 +217,112 @@
         </div>
         <div class="tb-field">
           <label for="fxSel" id="lblFx">為替シミュレーション</label>
-          <select id="fxSel">
-            <option value="0.9">円高寄り（1ドル=135円想定 / -10%）</option>
-            <option value="1.0" selected>基準レート（1ドル=150円）</option>
-            <option value="1.1">円安寄り（1ドル=165円想定 / +10%）</option>
-          </select>
+          <select id="fxSel"></select>
         </div>
       </div>
 
       <div class="style-row" role="group" aria-label="旅行スタイル">
-        <button type="button" class="style-btn" data-style="budget" id="stBudget">節約（ローカル重視）</button>
-        <button type="button" class="style-btn active" data-style="mid" id="stMid">標準（バランス型）</button>
-        <button type="button" class="style-btn" data-style="comfort" id="stComfort">ゆったり（快適重視）</button>
+        <button type="button" class="style-btn" data-style="budget" id="stBudget">節約派</button>
+        <button type="button" class="style-btn active" data-style="mid" id="stMid">標準</button>
+        <button type="button" class="style-btn" data-style="comfort" id="stComfort">ゆったり派</button>
       </div>
 
-      <label class="chk-row">
-        <input type="checkbox" id="flightChk" checked />
-        <span id="lblFlight">日本発着の往復航空券（目安）を合計に含める</span>
-      </label>
+      <div class="hidden-box" aria-label="隠れコスト暴きスイッチ">
+        <div class="hidden-title">
+          <span id="hiddenHeading">⚠️ 見落としがちな「隠れコスト」スイッチ</span>
+          <span id="hiddenSumHead">+¥0</span>
+        </div>
+        <div class="chk-list">
+          <label class="chk-row">
+            <span class="chk-left">
+              <input type="checkbox" id="flightChk" checked />
+              <span id="lblFlight">往復航空券（目安）を含める</span>
+            </span>
+            <span class="chk-delta off" id="dFlight">—</span>
+          </label>
+          <label class="chk-row">
+            <span class="chk-left">
+              <input type="checkbox" id="taxChk" checked />
+              <span id="lblTax">宿泊税・リゾートフィー</span>
+            </span>
+            <span class="chk-delta" id="dTax">—</span>
+          </label>
+          <label class="chk-row">
+            <span class="chk-left">
+              <input type="checkbox" id="tipChk" checked />
+              <span id="lblTip">チップ・サービス料目安</span>
+            </span>
+            <span class="chk-delta" id="dTip">—</span>
+          </label>
+          <label class="chk-row">
+            <span class="chk-left">
+              <input type="checkbox" id="cardChk" checked />
+              <span id="lblCard">海外カード手数料 (+3.85%)</span>
+            </span>
+            <span class="chk-delta" id="dCard">—</span>
+          </label>
+        </div>
+      </div>
 
       <div class="tb-total-box">
-        <div class="tb-total-label" id="lblTotal">推定総予算（合計）</div>
+        <div class="tb-total-head">
+          <span class="tb-total-label" id="lblTotal">リアル推定総予算（合計）</span>
+          <span class="hidden-pill" id="hiddenPill">隠れコスト +¥0</span>
+        </div>
         <div class="tb-total-num" id="totalNum">—</div>
         <div class="tb-per-day" id="perDayText">—</div>
         <div class="tb-bars" id="barsWrap"></div>
         <div class="tb-tip" id="destTip"></div>
-        <div class="share-row">
-          <button type="button" class="btn-x" id="btnX">𝕏 で共有</button>
-          <button type="button" class="btn-copy" id="btnCopy">内訳をコピー</button>
-          <span class="toast-s" id="toastMsg" role="status" aria-live="polite"></span>
+
+        <div class="share-grid-top">
+          <button type="button" class="btn-s line" id="btnLine">LINE で送る</button>
+          <button type="button" class="btn-s x" id="btnX">𝕏 で共有</button>
+          <button type="button" class="btn-s card" id="btnCard">しおり画像作成</button>
+        </div>
+        <div class="share-grid-bot">
+          <button type="button" class="btn-s copy" id="btnCopy">条件URLをコピー</button>
+          <a class="btn-s quiz" id="btnQuiz" href="../index.html?q=BKK">この国の物価クイズへ →</a>
+        </div>
+        <div class="toast-s" id="toastMsg" role="status" aria-live="polite"></div>
+
+        <div class="card-preview-wrap" id="cardPreviewWrap">
+          <img id="cardPreviewImg" alt="旅行予算しおりカード" />
+          <div class="card-preview-actions">
+            <a id="cardDownloadLink" class="btn-s copy" download="saru-trip-budget.png" style="text-decoration:none;">PNG を保存</a>
+            <button type="button" id="cardShareBtn" class="btn-s line">画像を共有</button>
+            <button type="button" id="cardCloseBtn" class="btn-s copy">閉じる</button>
+          </div>
         </div>
       </div>
     </section>
 
     <div class="article-body">
-      <h2>12エリア別・1泊あたりの標準予算比較（1人・標準スタイル・航空券除く）</h2>
+      <h2>12エリア別・1泊あたりの標準予算比較（1人・標準・航空券除く）</h2>
       <p>
-        同じ「3泊4日」でも、東南アジアと欧米・ハワイでは<strong>宿泊費と外食費を中心に 3〜5倍の差</strong>が開きます。下の表は、本シミュレーターの「標準スタイル・1人・1ドル=150円」をベースにした早見表です。
+        同じ「3泊4日」でも、東南アジアと欧米・ハワイでは<strong>宿泊費・外食費・隠れコスト（宿泊税/リゾートフィー・チップ）を中心に 3〜5倍の差</strong>が開きます。下の表は「標準スタイル・1人・1ドル=150円」をベースにした早見表です。
       </p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>エリア</th><th>宿泊/泊</th><th>食費/日</th><th>交通/日</th><th>観光・雑費/日</th><th>航空券目安</th></tr></thead>
+          <thead><tr><th>エリア</th><th>宿泊/泊</th><th>食費/日</th><th>宿泊税等/室泊</th><th>チップ目安</th><th>航空券目安</th></tr></thead>
           <tbody id="refTbody"></tbody>
         </table>
       </div>
 
-      <h2>予算オーバーを防ぐ 4つの実践ルール</h2>
+      <h2>予算オーバーを防ぐ「隠れコスト」4つの実践ルール</h2>
       <ul>
-        <li><strong>為替は「+10%」で試算する</strong>：1ドル150円から165円へ振れるだけで、アメリカ・ハワイ旅行の現地出費はそのまま1割増えます。さらにクレジットカードの海外事務手数料（おおむね2〜3.85%）も見込んでおくと安心です。</li>
-        <li><strong>欧米のホテルは「税・リゾートフィー別」に注意</strong>：ニューヨーク・ラスベガス・ハワイなどでは、予約画面の金額に1泊あたり$30〜$50前後の施設料や宿泊税が後から加算されることがあります。</li>
-        <li><strong>食費のメリハリは「昼ローカル・夜だけレストラン」</strong>：シンガポールのホーカー、タイやベトナムの屋台街、ヨーロッパのベーカリーを上手に混ぜると、満足度を落とさず食費を3〜4割抑えられます。</li>
-        <li><strong>予備費は全体の10%を確保</strong>：急な配車利用、体調不良時の薬・診療、お土産の買い足しなど、想定外の出費を織り込んでおくと現地で焦らずに済みます。</li>
+        <li><strong>海外カード事務手数料は 2〜3.85% 見ておく</strong>：大手クレジットカードの海外決済手数料は改定により <code>3.85%</code> 程度まで上がっているカードが増えています。現地20万円決済なら約7,700円の差になります。</li>
+        <li><strong>欧米・ハワイのホテルは「税・リゾートフィー別」に注意</strong>：ニューヨーク・ラスベガス・ハワイなどでは、予約画面の金額に1泊あたり$30〜$55前後の施設料や宿泊税が後から加算されることがあります。</li>
+        <li><strong>チップは「国によって 0%〜18%」</strong>：台湾・韓国・シンガポール・ベトナム屋台は基本不要ですが、アメリカ・ハワイの着席外食は18%前後、タイや西欧は店によってサービス料10%前後が乗ります。</li>
+        <li><strong>同行者とは「条件URL」で同じ数字を見て相談する</strong>：「条件URLをコピー」または「LINE で送る」を使えば、開いた相手も同じ条件・隠れコスト設定で画面を触りながら予算を調整できます。</li>
       </ul>
 
       <h2>よくある質問</h2>
       <h3>Q. 航空券の目安はどの季節の相場ですか？</h3>
-      <p>GW・お盆・年末年始を除く通常期（オフ〜ショルダーシーズン）のエコノミー往復目安です。早期予約やLCC利用ならさらに下がり、繁忙期は1.5〜2倍以上になることがあります。</p>
-      <h3>Q. 2人旅行のとき、宿泊費は2倍になりますか？</h3>
-      <p>本シミュレーターでは、同室2名（ツイン・ダブル）を前提に<strong>奇数人数ごとの部屋数（<code>Math.ceil(人数 / 2)</code>）</strong>で宿泊費を自動計算しているため、2人で割ると1人あたりがぐっと現実的に安くなります。</p>
-      <h3>Q. チップは含まれていますか？</h3>
-      <p>はい。アメリカ・カナダ・ハワイでは、食費と現地交通に標準チップ（15〜20%程度）を加味した支払額ベースで試算しています。</p>
+      <p>GW・お盆・年末年始を除く通常期（オフ〜ショルダーシーズン）のエコノミー往復目安です。早期予約やLCC利用なら下がり、繁忙期は1.5〜2倍以上になることがあります。</p>
+      <h3>Q. 2人旅行のとき、宿泊費・宿泊税は2倍になりますか？</h3>
+      <p>宿泊費は同室2名（ツイン・ダブル）前提の<strong>部屋数（<code>Math.ceil(人数 / 2)</code>）</strong>で自動計算しています。欧州のシティタックスのように1人ごとの課金もあれば、ハワイのリゾートフィーのように1室ごとの課金もあるため、当ツールでは平均的な目安額を部屋数ベースで計上しています。</p>
+      <h3>Q. データの調査基準や更新頻度はどこで確認できますか？</h3>
+      <p><a href="../about.html">運営者情報・データ調査方法</a> に基準為替（1 USD = 150 JPY）、参照している公開統計、年2回の更新スケジュールを公開しています。</p>
 
       <div class="card-grid">
         <a class="article-card" href="../budget/">
@@ -267,74 +367,129 @@
 
   <script>
     const DESTS = [
-      { id: "tw", ja: "🇹🇼 台湾（台北・高雄）", en: "Taiwan (Taipei / Kaohsiung)", hotel: 12000, food: 4200, transit: 1200, act: 3500, flight: 45000, tipJa: "夜市と地下鉄を軸にすれば食費・交通費とも非常に優秀。タピオカや小籠包など名物が安く、初めての海外旅行にも最適です。", tipEn: "Night markets and MRT keep daily costs low. Street food and bubble tea offer huge value." },
-      { id: "kr", ja: "🇰🇷 韓国（ソウル・釜山）", en: "South Korea (Seoul / Busan)", hotel: 14000, food: 5500, transit: 1400, act: 4500, flight: 38000, tipJa: "航空券が最安クラスなので短期旅行のコスパは抜群。カフェ・美容・ショッピングの予算は別に確保しておくのがおすすめです。", tipEn: "Short flight keeps total cost low, though trendy cafes and shopping can add up fast." },
-      { id: "vn", ja: "🇻🇳 ベトナム（ホーチミン・ハノイ）", en: "Vietnam (HCMC / Hanoi)", hotel: 7500, food: 2400, transit: 900, act: 2800, flight: 58000, tipJa: "屋台のフォーやバインミーが200〜300円台。同額の予算でも欧米よりワンランク上のホテルに泊まりやすいのが魅力です。", tipEn: "Street pho and banh mi run $1–2. Your budget easily upgrades hotel comfort." },
-      { id: "th", ja: "🇹🇭 タイ（バンコク・チェンマイ）", en: "Thailand (Bangkok / Chiang Mai)", hotel: 9000, food: 3200, transit: 1300, act: 3800, flight: 62000, tipJa: "ローカル食堂と高級ルーフトップバーで最大50倍近い価格差。昼は屋台、夜だけ少し贅沢すると満足度が跳ね上がります。", tipEn: "Huge gap between street stalls and rooftop bars—mixing both maximizes trip value." },
-      { id: "sg", ja: "🇸🇬 シンガポール", en: "Singapore", hotel: 26000, food: 6500, transit: 1800, act: 7000, flight: 78000, tipJa: "宿泊費は高めですが、ホーカー（屋台街）を使えば1食650〜900円で絶品ランチが可能。MRTも清潔かつ格安です。", tipEn: "Hotels are steep, but hawker centers keep delicious meals around $4–6." },
-      { id: "id", ja: "🇮🇩 バリ島・インドネシア", en: "Bali, Indonesia", hotel: 10000, food: 3000, transit: 1500, act: 4500, flight: 75000, tipJa: "ローカルワルンと観光客向けビーチクラブで料金が大きく変わります。移動は配車アプリ基準で組むとトラブルを防げます。", tipEn: "Local warungs are very cheap compared to beach clubs; budget ride-hailing for transit." },
-      { id: "eu_s", ja: "🇪🇸 南欧（スペイン・イタリア・ポルトガル）", en: "Southern Europe (ES / IT / PT)", hotel: 22000, food: 7800, transit: 2200, act: 6500, flight: 170000, tipJa: "パン屋や立ち飲みエスプレッソは意外と日本に近い価格。観光施設の入場料は事前予約とまとめて確保しましょう。", tipEn: "Bakeries and espresso bars stay affordable; reserve popular museum tickets early." },
-      { id: "eu_w", ja: "🇬🇧🇫🇷 西欧（ロンドン・パリ）", en: "London / Paris", hotel: 32000, food: 10500, transit: 3200, act: 8000, flight: 195000, tipJa: "ホテルと外食の高さが最大の壁。スーパーのデリやランチセット、無料美術館を活用すると1日あたりを大幅に圧縮できます。", tipEn: "Lodging and dining dominate cost. Supermarket lunches and free museums help save big." },
-      { id: "nordic", ja: "🇨🇭🇳🇴 スイス・北欧", en: "Switzerland / Nordics", hotel: 40000, food: 13500, transit: 4200, act: 9000, flight: 215000, tipJa: "世界最高峰の物価帯。鉄道パスやスーパー食材（パン・チーズ・果物）を活用しないと食費だけで日本の2.5〜3倍かかります。", tipEn: "World-top prices. Rail passes and grocery picnics are essential to stay on budget." },
-      { id: "hnl", ja: "🇺🇸 ハワイ（ホノルル）", en: "Hawaii (Honolulu)", hotel: 48000, food: 12000, transit: 2600, act: 8500, flight: 145000, tipJa: "宿泊税＋リゾートフィー＋チップ18〜20%が積み上がります。プレートランチやコンドミニアム自炊を混ぜるのが定番対策。", tipEn: "Resort fees, taxes, and 18–20% tips add up fast. Mix in plate lunches and kitchen stays." },
-      { id: "us_nyc", ja: "🇺🇸 アメリカ本土（NY・LA・SF）", en: "US Mainland (NYC / LA / SF)", hotel: 45000, food: 13000, transit: 3200, act: 9500, flight: 180000, tipJa: "税・チップ込みの外食は日本の2.5〜3.8倍水準。空港移動はタクシーより鉄道・エアポートバスを選ぶと数千円〜1万円節約できます。", tipEn: "Tax + tips make dining 2.5–3.8x Japan. Public airport transit beats taxis easily." },
-      { id: "au", ja: "🇦🇺 オーストラリア（シドニー等）", en: "Australia (Sydney / Melbourne)", hotel: 26000, food: 9000, transit: 2400, act: 6500, flight: 125000, tipJa: "チップ文化が薄い点は安心ですが、カフェや外食・ヘアカット等の人件費は高め。フードコート活用がコツです。", tipEn: "No heavy tipping, though cafe/labor prices are elevated. Food courts help balance cost." },
+      { id: "tw", q: "TPE", ja: "🇹🇼 台湾（台北・高雄）", en: "Taiwan (Taipei / Kaohsiung)", hotel: 12000, food: 4200, transit: 1200, act: 3500, flight: 45000, taxNight: 0, tipRate: 0.0, tipLabelJa: "基本不要 (0%)", tipLabelEn: "0% (none)", tipJa: "夜市と地下鉄を軸にすれば食費・交通費とも非常に優秀。タピオカや小籠包など名物が安く、初めての海外旅行にも最適です。", tipEn: "Night markets and MRT keep daily costs low. Street food and bubble tea offer huge value." },
+      { id: "kr", q: "ICN", ja: "🇰🇷 韓国（ソウル・釜山）", en: "South Korea (Seoul / Busan)", hotel: 14000, food: 5500, transit: 1400, act: 4500, flight: 38000, taxNight: 0, tipRate: 0.0, tipLabelJa: "基本不要 (0%)", tipLabelEn: "0% (none)", tipJa: "航空券が最安クラスなので短期旅行のコスパは抜群。カフェ・美容・ショッピングの予算は別に確保しておくのがおすすめです。", tipEn: "Short flight keeps total cost low, though trendy cafes and shopping can add up fast." },
+      { id: "vn", q: "SGN", ja: "🇻🇳 ベトナム（ホーチミン・ハノイ）", en: "Vietnam (HCMC / Hanoi)", hotel: 7500, food: 2400, transit: 900, act: 2800, flight: 58000, taxNight: 0, tipRate: 0.05, tipLabelJa: "約5%（店のみ任意）", tipLabelEn: "~5% (optional)", tipJa: "屋台のフォーやバインミーが200〜300円台。同額の予算でも欧米よりワンランク上のホテルに泊まりやすいのが魅力です。", tipEn: "Street pho and banh mi run $1–2. Your budget easily upgrades hotel comfort." },
+      { id: "th", q: "BKK", ja: "🇹🇭 タイ（バンコク・チェンマイ）", en: "Thailand (Bangkok / Chiang Mai)", hotel: 9000, food: 3200, transit: 1300, act: 3800, flight: 62000, taxNight: 600, tipRate: 0.08, tipLabelJa: "約8%（++店目安）", tipLabelEn: "~8% (service chg)", tipJa: "ローカル食堂と高級ルーフトップバーで最大50倍近い価格差。昼は屋台、夜だけ少し贅沢すると満足度が跳ね上がります。", tipEn: "Huge gap between street stalls and rooftop bars—mixing both maximizes trip value." },
+      { id: "sg", q: "SIN", ja: "🇸🇬 シンガポール", en: "Singapore", hotel: 26000, food: 6500, transit: 1800, act: 7000, flight: 78000, taxNight: 2400, tipRate: 0.10, tipLabelJa: "約10%（サービス料）", tipLabelEn: "~10% (service chg)", tipJa: "宿泊費は高めですが、ホーカー（屋台街）を使えば1食650〜900円で絶品ランチが可能。MRTも清潔かつ格安です。", tipEn: "Hotels are steep, but hawker centers keep delicious meals around $4–6." },
+      { id: "id", q: "DPS", ja: "🇮🇩 バリ島・インドネシア", en: "Bali, Indonesia", hotel: 10000, food: 3000, transit: 1500, act: 4500, flight: 75000, taxNight: 1200, tipRate: 0.08, tipLabelJa: "約8%（店・送迎目安）", tipLabelEn: "~8% (service/tips)", tipJa: "ローカルワルンと観光客向けビーチクラブで料金が大きく変わります。移動は配車アプリ基準で組むとトラブルを防げます。", tipEn: "Local warungs are very cheap compared to beach clubs; budget ride-hailing for transit." },
+      { id: "eu_s", q: "BCN", ja: "🇪🇸 南欧（スペイン・イタリア・ポルトガル）", en: "Southern Europe (ES / IT / PT)", hotel: 22000, food: 7800, transit: 2200, act: 6500, flight: 170000, taxNight: 1800, tipRate: 0.05, tipLabelJa: "約5%（端数切り上げ）", tipLabelEn: "~5% (round up)", tipJa: "パン屋や立ち飲みエスプレッソは意外と日本に近い価格。市税が1人1泊数ユーロ現地払いになる点を見込んでおきましょう。", tipEn: "Bakeries and espresso bars stay affordable; expect small local city taxes at hotels." },
+      { id: "eu_w", q: "LHR", ja: "🇬🇧🇫🇷 西欧（ロンドン・パリ）", en: "London / Paris", hotel: 32000, food: 10500, transit: 3200, act: 8000, flight: 195000, taxNight: 2400, tipRate: 0.10, tipLabelJa: "約10%（任意サービス料）", tipLabelEn: "~10% (service chg)", tipJa: "ホテルと外食の高さが最大の壁。スーパーのデリやランチセット、無料美術館を活用すると1日あたりを大幅に圧縮できます。", tipEn: "Lodging and dining dominate cost. Supermarket lunches and free museums help save big." },
+      { id: "nordic", q: "ZRH", ja: "🇨🇭🇳🇴 スイス・北欧", en: "Switzerland / Nordics", hotel: 40000, food: 13500, transit: 4200, act: 9000, flight: 215000, taxNight: 2200, tipRate: 0.0, tipLabelJa: "基本不要 (0%)", tipLabelEn: "0% (included)", tipJa: "世界最高峰の物価帯。鉄道パスやスーパー食材（パン・チーズ・果物）を活用しないと食費だけで日本の2.5〜3倍かかります。", tipEn: "World-top prices. Rail passes and grocery picnics are essential to stay on budget." },
+      { id: "hnl", q: "HNL", ja: "🇺🇸 ハワイ（ホノルル）", en: "Hawaii (Honolulu)", hotel: 48000, food: 10200, transit: 2600, act: 8500, flight: 145000, taxNight: 7500, tipRate: 0.18, tipLabelJa: "約18%（チップ別加算）", tipLabelEn: "~18% (tip)", tipJa: "宿泊税＋リゾートフィー（1泊$35〜55目安）＋チップ18%が別で積み上がります。プレートランチや自炊を混ぜるのが定番対策。", tipEn: "Resort fees, taxes, and ~18% tips stack fast. Mix in plate lunches and kitchen stays." },
+      { id: "us_nyc", q: "JFK", ja: "🇺🇸 アメリカ本土（NY・LA・SF）", en: "US Mainland (NYC / LA / SF)", hotel: 45000, food: 11000, transit: 3200, act: 9500, flight: 180000, taxNight: 6500, tipRate: 0.18, tipLabelJa: "約18%（チップ別加算）", tipLabelEn: "~18% (tip)", tipJa: "本体価格に州税＋チップ18%が乗るため、外食は表示額×1.3倍で読むのが正解。空港移動は鉄道・バスを選ぶと大幅節約できます。", tipEn: "Tax + 18% tip makes dining ~1.3x menu price. Public airport transit beats taxis easily." },
+      { id: "au", q: "SYD", ja: "🇦🇺 オーストラリア（シドニー等）", en: "Australia (Sydney / Melbourne)", hotel: 26000, food: 9000, transit: 2400, act: 6500, flight: 125000, taxNight: 0, tipRate: 0.0, tipLabelJa: "基本不要 (0%)", tipLabelEn: "0% (none)", tipJa: "チップ文化が薄い点は安心ですが、カフェや外食・週末サーチャージ（+10〜15%）等の人件費は高め。フードコート活用がコツです。", tipEn: "No heavy tipping, though cafe/labor prices and Sunday surcharges are elevated." },
     ];
     const STYLE_MULT = {
       budget: { hotel: 0.62, food: 0.65, transit: 0.78, act: 0.65, flight: 0.85 },
       mid:    { hotel: 1.00, food: 1.00, transit: 1.00, act: 1.00, flight: 1.00 },
       comfort:{ hotel: 1.65, food: 1.55, transit: 1.35, act: 1.45, flight: 1.25 },
     };
+    const FX_OPTS = [
+      { v: "0.9", ja: "円高寄り（$1=135円 / -10%）", en: "Strong JPY ($1=¥135 / -10%)" },
+      { v: "1.0", ja: "基準レート（$1=150円）", en: "Baseline ($1=¥150)" },
+      { v: "1.1", ja: "円安寄り（$1=165円 / +10%）", en: "Weak JPY ($1=¥165 / +10%)" },
+      { v: "1.2", ja: "超円安想定（$1=180円 / +20%）", en: "Stress Test ($1=¥180 / +20%)" },
+    ];
 
     (function () {
-      let lang = "ja";
-      let style = "mid";
+      const qs = new URLSearchParams(location.search);
+      let lang = qs.get("lang") === "en" ? "en" : "ja";
+      let style = ["budget", "mid", "comfort"].includes(qs.get("s")) ? qs.get("s") : "mid";
+      let lastBlob = null;
+      let lastRes = null;
+
       const el = (id) => document.getElementById(id);
+      const roundYen = (n) => Math.round(n / 100) * 100;
       const fmt = (jpy) => lang === "ja"
-        ? "¥" + (Math.round(jpy / 100) * 100).toLocaleString("ja-JP")
+        ? "¥" + roundYen(jpy).toLocaleString("ja-JP")
         : "$" + Math.round(jpy / 150).toLocaleString("en-US");
 
-      function initSelects() {
-        el("destSel").innerHTML = "";
+      function showToast(msg) {
+        el("toastMsg").textContent = msg;
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => { el("toastMsg").textContent = ""; }, 2800);
+      }
+
+      function initSelects(useInitialQs = false) {
+        const dVal = (useInitialQs && DESTS.some((d) => d.id === qs.get("d"))) ? qs.get("d") : (el("destSel").value || "hnl");
+        el("destSel").textContent = "";
         DESTS.forEach((d) => {
           const o = document.createElement("option");
           o.value = d.id;
           o.textContent = lang === "ja" ? d.ja : d.en;
           el("destSel").appendChild(o);
         });
-        el("destSel").value = "th";
+        el("destSel").value = DESTS.some((d) => d.id === dVal) ? dVal : "hnl";
 
-        el("nightsSel").innerHTML = "";
+        const nParam = parseInt(qs.get("n"), 10);
+        const nVal = (useInitialQs && nParam >= 1 && nParam <= 14) ? String(nParam) : (el("nightsSel").value || "3");
+        el("nightsSel").textContent = "";
         for (let n = 1; n <= 14; n++) {
           const o = document.createElement("option");
           o.value = String(n);
-          o.textContent = lang === "ja" ? n + "泊" + (n + 1) + "日" : n + " nights (" + (n + 1) + " days)";
+          o.textContent = lang === "ja" ? n + "泊" + (n + 1) + "日" : n + "N / " + (n + 1) + "D";
           el("nightsSel").appendChild(o);
         }
-        el("nightsSel").value = "3";
+        el("nightsSel").value = nVal;
 
-        el("peopleSel").innerHTML = "";
+        const pParam = parseInt(qs.get("p"), 10);
+        const pVal = (useInitialQs && pParam >= 1 && pParam <= 6) ? String(pParam) : (el("peopleSel").value || "2");
+        el("peopleSel").textContent = "";
         for (let p = 1; p <= 6; p++) {
           const o = document.createElement("option");
           o.value = String(p);
           o.textContent = lang === "ja" ? p + "人" : p + (p === 1 ? " traveler" : " travelers");
           el("peopleSel").appendChild(o);
         }
-        el("peopleSel").value = "2";
+        el("peopleSel").value = pVal;
+
+        const fxParam = (useInitialQs && FX_OPTS.some((x) => x.v === qs.get("fx"))) ? qs.get("fx") : (el("fxSel").value || "1.0");
+        el("fxSel").textContent = "";
+        FX_OPTS.forEach((x) => {
+          const o = document.createElement("option");
+          o.value = x.v;
+          o.textContent = lang === "ja" ? x.ja : x.en;
+          el("fxSel").appendChild(o);
+        });
+        el("fxSel").value = fxParam;
+      }
+
+      // Apply initial query checkboxes once
+      if (qs.get("fl") === "0") el("flightChk").checked = false;
+      if (qs.get("tx") === "0") el("taxChk").checked = false;
+      if (qs.get("tp") === "0") el("tipChk").checked = false;
+      if (qs.get("cd") === "0") el("cardChk").checked = false;
+
+      function syncUrl() {
+        const u = new URL(location.href);
+        u.searchParams.set("d", el("destSel").value);
+        u.searchParams.set("n", el("nightsSel").value);
+        u.searchParams.set("p", el("peopleSel").value);
+        u.searchParams.set("s", style);
+        u.searchParams.set("fx", el("fxSel").value);
+        u.searchParams.set("fl", el("flightChk").checked ? "1" : "0");
+        u.searchParams.set("tx", el("taxChk").checked ? "1" : "0");
+        u.searchParams.set("tp", el("tipChk").checked ? "1" : "0");
+        u.searchParams.set("cd", el("cardChk").checked ? "1" : "0");
+        if (lang === "en") u.searchParams.set("lang", "en"); else u.searchParams.delete("lang");
+        history.replaceState(null, "", u.pathname + u.search);
+        return "https://saru-studio.com/how-much-world/trip-budget/" + u.search;
       }
 
       function renderRefTable() {
         const tb = el("refTbody");
-        tb.innerHTML = "";
+        tb.textContent = "";
         for (const d of DESTS) {
           const tr = document.createElement("tr");
           const vals = [
             lang === "ja" ? d.ja : d.en,
-            fmt(d.hotel), fmt(d.food), fmt(d.transit), fmt(d.act), fmt(d.flight),
+            fmt(d.hotel), fmt(d.food), d.taxNight ? fmt(d.taxNight) : "—",
+            lang === "ja" ? d.tipLabelJa : d.tipLabelEn, fmt(d.flight),
           ];
           vals.forEach((v, i) => {
             const td = document.createElement("td");
-            if (i > 0) td.className = "num";
+            if (i === 1 || i === 2 || i === 3 || i === 5) td.className = "num";
             td.textContent = v;
             tr.appendChild(td);
           });
@@ -351,16 +506,38 @@
         const m = STYLE_MULT[style];
         const rooms = Math.ceil(people / 2);
 
-        const hotel = d.hotel * m.hotel * nights * rooms * fx;
-        const food = d.food * m.food * days * people * fx;
-        const transit = d.transit * m.transit * days * people * fx;
-        const act = d.act * m.act * days * people * fx;
-        const flight = el("flightChk").checked ? d.flight * m.flight * people : 0;
-        const subtotal = hotel + food + transit + act;
-        const reserve = subtotal * 0.1;
-        const total = subtotal + reserve + flight;
-        const perPerson = total / people;
+        const hotel = roundYen(d.hotel * m.hotel * nights * rooms * fx);
+        const food = roundYen(d.food * m.food * days * people * fx);
+        const transit = roundYen(d.transit * m.transit * days * people * fx);
+        const act = roundYen(d.act * m.act * days * people * fx);
+        const baseSub = hotel + food + transit + act;
 
+        const flightPot = roundYen(d.flight * m.flight * people);
+        const taxPot = roundYen(d.taxNight * nights * rooms * fx);
+        const tipPot = roundYen(food * d.tipRate);
+        const cardPot = roundYen((baseSub + (el("taxChk").checked ? taxPot : 0) + (el("tipChk").checked ? tipPot : 0)) * 0.0385);
+
+        const flight = el("flightChk").checked ? flightPot : 0;
+        const tax = el("taxChk").checked ? taxPot : 0;
+        const tip = el("tipChk").checked ? tipPot : 0;
+        const cardFee = el("cardChk").checked ? cardPot : 0;
+        const hiddenTotal = tax + tip + cardFee;
+        const reserve = roundYen(baseSub * 0.10);
+        const total = baseSub + reserve + hiddenTotal + flight;
+        const perPerson = roundYen(total / people);
+
+        el("dFlight").textContent = flight > 0 ? "+" + fmt(flightPot) : "OFF";
+        el("dTax").textContent = taxPot > 0 ? (tax > 0 ? "+" + fmt(taxPot) : (lang === "ja" ? "OFF" : "OFF")) : (lang === "ja" ? "対象ほぼなし" : "Low / $0");
+        el("dTax").className = "chk-delta" + ((tax > 0 && taxPot > 0) ? "" : " off");
+
+        el("dTip").textContent = tipPot > 0 ? (tip > 0 ? "+" + fmt(tipPot) : "OFF") : (lang === "ja" ? "基本不要" : "None");
+        el("dTip").className = "chk-delta" + ((tip > 0 && tipPot > 0) ? "" : " off");
+
+        el("dCard").textContent = cardFee > 0 ? "+" + fmt(cardPot) : "OFF";
+        el("dCard").className = "chk-delta" + (cardFee > 0 ? "" : " off");
+
+        el("hiddenSumHead").textContent = (lang === "ja" ? "追加計: +" : "Added: +") + fmt(hiddenTotal);
+        el("hiddenPill").textContent = (lang === "ja" ? "隠れコスト +" : "Hidden +") + fmt(hiddenTotal);
         el("totalNum").textContent = fmt(total);
         el("perDayText").textContent = lang === "ja"
           ? "1人あたり " + fmt(perPerson) + "（部屋数 " + rooms + "室 / 予備費10%込）"
@@ -373,10 +550,11 @@
           { label: lang === "ja" ? "観光・雑費" : "Activities & Misc", val: act, cls: "" },
           { label: lang === "ja" ? "予備費（10%）" : "Buffer (10%)", val: reserve, cls: "" },
         ];
-        if (flight > 0) rows.push({ label: lang === "ja" ? "往復航空券（目安）" : "Round-trip Flights", val: flight, cls: "alt" });
+        if (hiddenTotal > 0) rows.push({ label: lang === "ja" ? "隠れコスト計（税/チップ/手数料）" : "Hidden (Tax / Tip / FX Fee)", val: hiddenTotal, cls: "hidden-cost" });
+        if (flight > 0) rows.push({ label: lang === "ja" ? "往復航空券（目安）" : "Round-trip Flights", val: flight, cls: "flight" });
 
         const wrap = el("barsWrap");
-        wrap.innerHTML = "";
+        wrap.textContent = "";
         for (const r of rows) {
           const pct = total > 0 ? (r.val / total) * 100 : 0;
           const row = document.createElement("div"); row.className = "bar-row";
@@ -391,18 +569,135 @@
           row.append(head, track);
           wrap.append(row);
         }
+
         el("destTip").textContent = (lang === "ja" ? "💡 節約・注意点：" + d.tipJa : "💡 Tip: " + d.tipEn);
-        return { d, nights, days, people, total, perPerson };
+        el("btnQuiz").href = "../index.html?q=" + encodeURIComponent(d.q) + (lang === "en" ? "&lang=en" : "");
+        const shortDest = (lang === "ja" ? d.ja : d.en).replace(/（.*?）/g, "").replace(/\(.*?\)/g, "").trim();
+        el("btnQuiz").textContent = lang === "ja" ? shortDest + " の物価クイズ →" : "Quiz: " + shortDest + " →";
+
+        const shareUrl = syncUrl();
+        lastRes = { d, nights, days, people, rooms, total, perPerson, hiddenTotal, rows, shareUrl };
+        return lastRes;
       }
 
-      function shareText() {
-        const res = calc();
-        const url = "https://saru-studio.com/how-much-world/trip-budget/";
-        return lang === "ja"
-          ? res.d.ja + " " + res.nights + "泊" + res.days + "日（" + res.people + "人）の推定総予算は " + fmt(res.total) + "（1人 " + fmt(res.perPerson) + "）！\n" + url
-          : res.d.en + " " + res.nights + "N/" + res.days + "D (" + res.people + " pax) est. budget: " + fmt(res.total) + " (" + fmt(res.perPerson) + "/person)\n" + url;
+      function buildShareText(withUrl = true) {
+        const r = lastRes || calc();
+        const styleName = lang === "ja"
+          ? { budget: "節約", mid: "標準", comfort: "ゆったり" }[style]
+          : { budget: "Budget", mid: "Standard", comfort: "Comfort" }[style];
+        const body = lang === "ja"
+          ? r.d.ja + " " + r.nights + "泊" + r.days + "日（" + r.people + "人・" + styleName + "）\nリアル総予算：" + fmt(r.total) + "（1人 " + fmt(r.perPerson) + "／隠れコスト +" + fmt(r.hiddenTotal) + "）"
+          : r.d.en + " " + r.nights + "N/" + r.days + "D (" + r.people + " pax, " + styleName + ")\nEst. Real Total: " + fmt(r.total) + " (" + fmt(r.perPerson) + "/person, hidden +" + fmt(r.hiddenTotal) + ")";
+        return withUrl ? body + "\n" + r.shareUrl : body;
       }
 
+      function drawBudgetCard() {
+        const r = lastRes || calc();
+        const cv = document.createElement("canvas");
+        cv.width = 720; cv.height = 900;
+        const ctx = cv.getContext("2d");
+
+        // Warm editorial paper bg
+        ctx.fillStyle = "#f6f2ea";
+        ctx.fillRect(0, 0, 720, 900);
+        ctx.fillStyle = "rgba(28,25,23,0.06)";
+        for (let y = 18; y < 900; y += 28) {
+          for (let x = 18; x < 720; x += 28) ctx.fillRect(x, y, 2, 2);
+        }
+        // Top accent stripe
+        ctx.fillStyle = "#14533c";
+        ctx.fillRect(0, 0, 720, 14);
+
+        // Card container
+        const rx = 38, ry = 50, rw = 644, rh = 770;
+        ctx.fillStyle = "#ede7db";
+        roundRect(ctx, rx + 6, ry + 6, rw, rh, 18); ctx.fill();
+        ctx.fillStyle = "#ffffff";
+        roundRect(ctx, rx, ry, rw, rh, 18); ctx.fill();
+        ctx.strokeStyle = "#1c1917"; ctx.lineWidth = 3;
+        roundRect(ctx, rx, ry, rw, rh, 18); ctx.stroke();
+
+        // Eyebrow & Brand
+        ctx.fillStyle = "#14533c";
+        ctx.font = '700 17px "IBM Plex Mono", monospace';
+        ctx.fillText("SARU STUDIO  |  TRIP BUDGET", rx + 34, ry + 48);
+
+        // Destination title
+        ctx.fillStyle = "#1c1917";
+        ctx.font = '900 32px "Noto Sans JP", sans-serif';
+        const dName = (lang === "ja" ? r.d.ja : r.d.en).replace(/[\u{1F1E6}-\u{1F1FF}]/gu, "").trim();
+        ctx.fillText(dName, rx + 34, ry + 102, rw - 68);
+
+        // Condition pill
+        const stLbl = lang === "ja" ? { budget: "節約", mid: "標準", comfort: "ゆったり" }[style] : style.toUpperCase();
+        const condTxt = lang === "ja"
+          ? r.nights + "泊" + r.days + "日 ／ " + r.people + "人（" + r.rooms + "室）／ " + stLbl
+          : r.nights + "N/" + r.days + "D  |  " + r.people + " pax (" + r.rooms + " rm)  |  " + stLbl;
+        ctx.fillStyle = "#ede7db";
+        roundRect(ctx, rx + 34, ry + 122, rw - 68, 40, 20); ctx.fill();
+        ctx.fillStyle = "#44403c";
+        ctx.font = '700 18px "Noto Sans JP", sans-serif';
+        ctx.fillText(condTxt, rx + 54, ry + 148, rw - 108);
+
+        // Main Total box
+        ctx.fillStyle = "#e4efe9";
+        roundRect(ctx, rx + 34, ry + 182, rw - 68, 134, 14); ctx.fill();
+        ctx.strokeStyle = "#14533c"; ctx.lineWidth = 2;
+        roundRect(ctx, rx + 34, ry + 182, rw - 68, 134, 14); ctx.stroke();
+
+        ctx.fillStyle = "#0d3a29";
+        ctx.font = '700 16px "Noto Sans JP", sans-serif';
+        ctx.fillText(lang === "ja" ? "リアル推定総予算（合計）" : "ESTIMATED REAL TOTAL", rx + 56, ry + 214);
+        ctx.font = '700 54px "IBM Plex Mono", monospace';
+        ctx.fillText(fmt(r.total), rx + 56, ry + 272);
+        ctx.fillStyle = "#1c1917";
+        ctx.font = '700 18px "Noto Sans JP", sans-serif';
+        ctx.fillText((lang === "ja" ? "1人 " : "Per person: ") + fmt(r.perPerson) + "  |  " + (lang === "ja" ? "隠れコスト +" : "Hidden +") + fmt(r.hiddenTotal), rx + 56, ry + 302, rw - 112);
+
+        // Breakdown bars
+        let y = ry + 356;
+        for (const row of r.rows) {
+          const pct = r.total > 0 ? row.val / r.total : 0;
+          ctx.fillStyle = "#1c1917";
+          ctx.font = '700 18px "Noto Sans JP", sans-serif';
+          ctx.textAlign = "left";
+          ctx.fillText(row.label, rx + 34, y);
+          ctx.textAlign = "right";
+          ctx.font = '700 18px "IBM Plex Mono", monospace';
+          ctx.fillText(fmt(row.val) + " (" + Math.round(pct * 100) + "%)", rx + rw - 34, y);
+          ctx.textAlign = "left";
+
+          ctx.fillStyle = "#ede7db";
+          roundRect(ctx, rx + 34, y + 10, rw - 68, 12, 6); ctx.fill();
+          ctx.fillStyle = row.cls === "hidden-cost" ? "#b93829" : (row.cls === "flight" ? "#b45309" : "#14533c");
+          roundRect(ctx, rx + 34, y + 10, Math.max(8, (rw - 68) * pct), 12, 6); ctx.fill();
+          y += 50;
+        }
+
+        // Bottom note
+        ctx.fillStyle = "#5f5953";
+        ctx.font = '500 14px "Noto Sans JP", sans-serif';
+        ctx.fillText(lang === "ja" ? "※2026年市街地目安（基準 $1=¥150）。最新レート・予約条件をご確認ください。" : "*2026 estimates ($1=¥150). Check live rates & booking terms.", rx + 34, ry + rh - 26, rw - 68);
+
+        // Footer watermark
+        ctx.fillStyle = "#1c1917";
+        ctx.textAlign = "center";
+        ctx.font = '700 19px "IBM Plex Mono", monospace';
+        ctx.fillText("saru-studio.com/how-much-world/trip-budget/", 360, 862);
+        return cv;
+      }
+
+      function roundRect(ctx, x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      // Event bindings
       document.querySelectorAll(".style-btn").forEach((b) => {
         b.addEventListener("click", () => {
           document.querySelectorAll(".style-btn").forEach((x) => x.classList.remove("active"));
@@ -411,45 +706,99 @@
           calc();
         });
       });
-      ["destSel", "nightsSel", "peopleSel", "fxSel", "flightChk"].forEach((id) => {
-        el(id).addEventListener("change", calc);
+      // Activate initial style pill
+      document.querySelectorAll(".style-btn").forEach((b) => b.classList.toggle("active", b.dataset.style === style));
+
+      ["destSel", "nightsSel", "peopleSel", "fxSel", "flightChk", "taxChk", "tipChk", "cardChk"].forEach((id) => {
+        el(id).addEventListener("change", () => {
+          calc();
+          el("cardPreviewWrap").classList.remove("show");
+        });
+      });
+
+      el("btnLine").addEventListener("click", () => {
+        const txt = buildShareText(true);
+        window.open("https://line.me/R/msg/text/?" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+        if (typeof gtag === "function") gtag("event", "trip_budget_share", { method: "line" });
       });
       el("btnX").addEventListener("click", () => {
-        window.open("https://x.com/intent/post?text=" + encodeURIComponent(shareText()), "_blank", "noopener,noreferrer");
+        const txt = buildShareText(true);
+        window.open("https://x.com/intent/post?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
         if (typeof gtag === "function") gtag("event", "trip_budget_share", { method: "x" });
       });
       el("btnCopy").addEventListener("click", async () => {
-        try { await navigator.clipboard.writeText(shareText()); } catch {}
-        el("toastMsg").textContent = lang === "ja" ? "結果とURLをコピーしました！" : "Copied result & link!";
-        setTimeout(() => { el("toastMsg").textContent = ""; }, 2600);
+        const r = lastRes || calc();
+        try { await navigator.clipboard.writeText(r.shareUrl); } catch {}
+        showToast(lang === "ja" ? "条件入りURLをコピーしました！" : "Copied shareable link!");
+        if (typeof gtag === "function") gtag("event", "trip_budget_share", { method: "copy_url" });
       });
-      el("langBtn").addEventListener("click", () => {
-        const curDest = el("destSel").value;
-        const curN = el("nightsSel").value;
-        const curP = el("peopleSel").value;
-        lang = lang === "ja" ? "en" : "ja";
+      el("btnCard").addEventListener("click", () => {
+        const cv = drawBudgetCard();
+        const dataUrl = cv.toDataURL("image/png");
+        el("cardPreviewImg").src = dataUrl;
+        el("cardDownloadLink").href = dataUrl;
+        el("cardDownloadLink").download = "saru-trip-" + el("destSel").value + ".png";
+        el("cardPreviewWrap").classList.add("show");
+        cv.toBlob((blob) => { lastBlob = blob; }, "image/png");
+        showToast(lang === "ja" ? "4:5 しおり画像を作成しました！" : "4:5 budget card ready!");
+        if (typeof gtag === "function") gtag("event", "trip_budget_share", { method: "card_png" });
+      });
+      el("cardShareBtn").addEventListener("click", async () => {
+        if (lastBlob && navigator.canShare) {
+          const f = new File([lastBlob], "saru-trip-" + el("destSel").value + ".png", { type: "image/png" });
+          if (navigator.canShare({ files: [f] })) {
+            try { await navigator.share({ files: [f], text: buildShareText(true) }); return; } catch {}
+          }
+        }
+        el("cardDownloadLink").click();
+        showToast(lang === "ja" ? "画像を保存しました！LINE/Instagramで添付できます" : "Saved PNG! Share on LINE/Instagram.");
+      });
+      el("cardCloseBtn").addEventListener("click", () => {
+        el("cardPreviewWrap").classList.remove("show");
+      });
+
+      function syncLangUI() {
         document.documentElement.lang = lang;
         el("langBtn").textContent = lang === "ja" ? "English ($)" : "日本語 (¥)";
-        el("h1Title").textContent = lang === "ja" ? "海外旅行 〇日間の総予算シミュレーター" : "International Trip Budget Calculator";
+        el("h1Title").textContent = lang === "ja" ? "海外旅行 総予算シミュレーター" : "International Trip Budget Calculator";
+        el("h1Lead").textContent = lang === "ja"
+          ? "渡航先・泊数・人数・スタイルに加え、見落としやすい「隠れコスト（海外カード手数料・宿泊税/リゾートフィー・チップ・為替）」までON/OFFして本当の支払額を試算。条件そのままのURL共有（LINE/X）と4:5予算しおり画像作成にも対応しています。"
+          : "Estimate real trip totals across 12 destinations—including toggleable hidden costs (foreign card fee, hotel tax / resort fees, tipping, and FX swings). Share your exact setup via URL or save a 4:5 PNG budget card.";
         el("lblDest").textContent = lang === "ja" ? "渡航先エリア" : "DESTINATION";
         el("lblNights").textContent = lang === "ja" ? "泊数（旅行日数）" : "DURATION";
         el("lblPeople").textContent = lang === "ja" ? "旅行人数" : "TRAVELERS";
         el("lblFx").textContent = lang === "ja" ? "為替シミュレーション" : "FX SCENARIO";
-        el("stBudget").textContent = lang === "ja" ? "節約（ローカル重視）" : "Budget";
-        el("stMid").textContent = lang === "ja" ? "標準（バランス型）" : "Standard";
-        el("stComfort").textContent = lang === "ja" ? "ゆったり（快適重視）" : "Comfort";
-        el("lblFlight").textContent = lang === "ja" ? "日本発着の往復航空券（目安）を合計に含める" : "Include estimated round-trip flights";
-        el("lblTotal").textContent = lang === "ja" ? "推定総予算（合計）" : "ESTIMATED TOTAL";
+        el("stBudget").textContent = lang === "ja" ? "節約派" : "Budget";
+        el("stMid").textContent = lang === "ja" ? "標準" : "Standard";
+        el("stComfort").textContent = lang === "ja" ? "ゆったり派" : "Comfort";
+        el("hiddenHeading").textContent = lang === "ja" ? "⚠️ 見落としがちな「隠れコスト」スイッチ" : "⚠️ Hidden-Cost Reality Switches";
+        el("lblFlight").textContent = lang === "ja" ? "往復航空券（目安）を含める" : "Round-trip flights (est.)";
+        el("lblTax").textContent = lang === "ja" ? "宿泊税・リゾートフィー" : "Hotel tax / resort fees";
+        el("lblTip").textContent = lang === "ja" ? "チップ・サービス料目安" : "Tips / service charge";
+        el("lblCard").textContent = lang === "ja" ? "海外カード手数料 (+3.85%)" : "Foreign card fee (+3.85%)";
+        el("lblTotal").textContent = lang === "ja" ? "リアル推定総予算（合計）" : "ESTIMATED REAL TOTAL";
+        el("btnLine").textContent = lang === "ja" ? "LINE で送る" : "LINE";
         el("btnX").textContent = lang === "ja" ? "𝕏 で共有" : "Share on 𝕏";
-        el("btnCopy").textContent = lang === "ja" ? "内訳をコピー" : "Copy summary";
+        el("btnCard").textContent = lang === "ja" ? "しおり画像作成" : "4:5 Card PNG";
+        el("btnCopy").textContent = lang === "ja" ? "条件URLをコピー" : "Copy link";
+        el("cardDownloadLink").textContent = lang === "ja" ? "PNG を保存" : "Save PNG";
+        el("cardShareBtn").textContent = lang === "ja" ? "画像を共有" : "Share PNG";
+        el("cardCloseBtn").textContent = lang === "ja" ? "閉じる" : "Close";
         document.querySelectorAll("[data-ja]").forEach((a) => { a.textContent = lang === "ja" ? a.dataset.ja : a.dataset.en; });
+      }
+
+      el("langBtn").addEventListener("click", () => {
+        const curD = el("destSel").value, curN = el("nightsSel").value, curP = el("peopleSel").value, curFx = el("fxSel").value;
+        lang = lang === "ja" ? "en" : "ja";
+        syncLangUI();
         initSelects();
-        el("destSel").value = curDest; el("nightsSel").value = curN; el("peopleSel").value = curP;
+        el("destSel").value = curD; el("nightsSel").value = curN; el("peopleSel").value = curP; el("fxSel").value = curFx;
         renderRefTable();
         calc();
       });
 
-      initSelects();
+      syncLangUI();
+      initSelects(true);
       renderRefTable();
       calc();
     })();
