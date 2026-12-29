@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-JXJXJRSG4C"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-JXJXJRSG4C');
+  </script>
+  <!-- Google AdSense -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4285653555710904"
+     crossorigin="anonymous"></script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1万円（$67）で世界で何が買える？100都市比較シミュレーター｜Saru Studio</title>
+  <meta name="description" content="予算1万円（または$67）を世界の100都市・品目で比べると何が何個・何杯買える？インドのチャイ200杯、ベトナムのフォー33杯、ボストンのロブスターロール1.8個まで動かして比較できる無料シミュレーター。" />
+  <meta name="theme-color" content="#f6f2ea" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <link rel="canonical" href="https://saru-studio.com/how-much-world/budget/" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314533c'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-weight='700' text-anchor='middle' fill='%23f6f2ea'%3E%3F%3C/text%3E%3C/svg%3E" />
+  <meta property="og:site_name" content="Saru Studio" />
+  <meta property="og:title" content="1万円（$67）で世界で何が買える？100都市比較シミュレーター" />
+  <meta property="og:description" content="予算をスライダーで動かすと、世界100品目の買える個数・杯数が一目で比較できる無料シミュレーター。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saru-studio.com/how-much-world/budget/" />
+  <meta property="og:image" content="https://saru-studio.com/how-much-world/images/ogp.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "1万円（$67）で世界で何が買える？100都市比較シミュレーター",
+    "url": "https://saru-studio.com/how-much-world/budget/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "All",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+    "description": "予算を指定して世界100都市の飲食・サービス・ホテル・家賃を何個・何杯買えるか比較できる無料インタラクティブツール。",
+    "publisher": { "@type": "Organization", "name": "Saru Studio", "url": "https://saru-studio.com/" }
+  }
+  </script>
+  <style>
+    .sim-panel, .vs-box, .buy-card, .insight-strip, .vs-result {
+      max-width: 100%; min-width: 0; overflow-wrap: anywhere;
+    }
+    html, body { overflow-x: hidden; }
+    .sim-top-row {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    .sim-panel {
+      background: var(--paper-card);
+      border: 1.5px solid var(--ink);
+      border-top: 4px solid var(--green);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 24px;
+    }
+    .sim-amount-row {
+      display: flex; align-items: baseline; justify-content: space-between;
+      flex-wrap: wrap; gap: 10px; margin-bottom: 12px;
+    }
+    .sim-amount-label {
+      font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+      letter-spacing: 0.08em; color: var(--ink-muted);
+    }
+    .sim-amount-value {
+      font-family: var(--font-mono); font-size: clamp(1.85rem, 6vw, 2.5rem);
+      font-weight: 700; color: var(--green); font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .sim-slider {
+      width: 100%; accent-color: var(--green); height: 28px; cursor: pointer; margin: 4px 0 12px;
+    }
+    .preset-row {
+      display: flex; flex-wrap: wrap; gap: 8px;
+    }
+    .preset-btn {
+      font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+      padding: 7px 12px; border-radius: var(--radius-pill);
+      border: 1.5px solid var(--rule-strong); background: var(--paper);
+      color: var(--ink); cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .preset-btn:hover { border-color: var(--green); }
+    .preset-btn.active {
+      background: var(--green); color: #fff; border-color: var(--green-dark);
+      box-shadow: 0 2px 0 var(--green-dark);
+    }
+    .insight-strip {
+      margin-top: 16px; padding: 14px 16px;
+      background: var(--green-soft); border: 1.5px solid var(--green);
+      border-radius: var(--radius-md);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .insight-text {
+      font-size: 0.96rem; font-weight: 700; color: var(--ink); line-height: 1.65;
+    }
+    .insight-text strong { color: var(--green-dark); font-family: var(--font-mono); }
+    .insight-text strong.red { color: var(--red); }
+    .share-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .btn-share-x {
+      background: var(--ink); color: #fff; border: none; border-radius: var(--radius-sm);
+      padding: 8px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-share-copy {
+      background: var(--paper-card); color: var(--ink); border: 1.5px solid var(--ink);
+      border-radius: var(--radius-sm); padding: 7px 14px; font-size: 0.82rem; font-weight: 700; cursor: pointer;
+    }
+    .toast-inline {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--green-dark); font-weight: 700;
+    }
+
+    /* 1-vs-1 Comparator */
+    .vs-box {
+      background: var(--paper-card); border: 1.5px solid var(--ink);
+      border-radius: var(--radius-lg); padding: 18px 20px; margin-bottom: 26px;
+      box-shadow: var(--shadow-card);
+    }
+    .vs-box h2 {
+      font-size: 1.08rem; font-weight: 900; margin: 0 0 12px; padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .vs-controls {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 10px; align-items: center;
+    }
+    .vs-controls select {
+      width: 100%; max-width: 100%; min-width: 0; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 700;
+      padding: 9px 10px; border: 1.5px solid var(--rule-strong); border-radius: 8px;
+      background: #fff; color: var(--ink);
+    }
+    .vs-mid {
+      font-family: var(--font-serif); font-weight: 800; font-size: 0.95rem;
+      color: var(--paper); background: var(--ink); border-radius: 999px;
+      width: 34px; height: 34px; display: flex; align-items: center; justify-content: center;
+    }
+    .vs-result {
+      margin-top: 14px; padding: 12px 14px; border-radius: var(--radius-md);
+      background: var(--paper-tint); font-size: 0.96rem; font-weight: 700;
+      text-align: center; line-height: 1.6;
+    }
+    .vs-result .big {
+      font-family: var(--font-mono); font-size: 1.35rem; color: var(--red); margin: 0 4px;
+    }
+    @media (max-width: 640px) {
+      .vs-controls { grid-template-columns: minmax(0, 1fr); }
+      .vs-mid { margin: 0 auto; }
+      .sim-panel, .vs-box { padding: 16px 14px; }
+      .filter-bar input, .filter-bar select { width: 100%; flex: 1 1 100%; max-width: 100%; min-width: 0; }
+      .filter-count { margin-left: 0; }
+    }
+
+    /* Filters & Grid */
+    .filter-bar {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 16px;
+    }
+    .filter-bar input, .filter-bar select {
+      font-family: var(--font-sans); font-size: 0.88rem; padding: 9px 12px;
+      border: 1.5px solid var(--rule-strong); border-radius: 8px; background: #fff; color: var(--ink);
+    }
+    .filter-bar input { flex: 1 1 200px; }
+    .filter-count {
+      font-family: var(--font-mono); font-size: 0.78rem; color: var(--ink-muted); margin-left: auto;
+    }
+    .buy-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 14px;
+    }
+    .buy-card {
+      background: var(--paper-card); border: 1.5px solid var(--rule-strong);
+      border-top: 3px solid var(--ink); border-radius: var(--radius-md);
+      padding: 14px 16px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .buy-card.cheap { border-top-color: var(--green); }
+    .buy-card.expensive { border-top-color: var(--red); }
+    .buy-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+    }
+    .buy-loc {
+      font-size: 0.76rem; font-weight: 700; color: var(--ink-muted); line-height: 1.3;
+    }
+    .buy-unit-price {
+      font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+      color: var(--ink-secondary); background: var(--paper-tint);
+      padding: 2px 7px; border-radius: 4px; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    .buy-item {
+      font-size: 0.96rem; font-weight: 900; color: var(--ink); line-height: 1.35;
+    }
+    .buy-qty-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 8px;
+    }
+    .buy-qty {
+      font-family: var(--font-mono); font-size: 1.55rem; font-weight: 700;
+      color: var(--green); font-variant-numeric: tabular-nums; line-height: 1.1;
+    }
+    .buy-card.expensive .buy-qty { color: var(--red); }
+    .buy-ratio {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
+      padding: 2px 7px; border-radius: 4px; background: var(--paper); border: 1px solid var(--rule);
+      color: var(--ink-secondary); white-space: nowrap;
+    }
+    .buy-bar {
+      width: 100%; height: 7px; border-radius: 999px; background: var(--paper-tint); overflow: hidden;
+    }
+    .buy-bar-fill {
+      height: 100%; border-radius: 999px; background: var(--green);
+    }
+    .buy-card.expensive .buy-bar-fill { background: var(--red); }
+    .buy-comment {
+      font-size: 0.8rem; color: var(--ink-secondary); line-height: 1.5; margin: 0;
+    }
+    .cta-pair {
+      display: flex; flex-wrap: wrap; gap: 12px; margin-top: 36px; justify-content: center;
+    }
+    .btn-ghost-lg {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 13px 22px; border-radius: var(--radius-md);
+      background: var(--paper-card); color: var(--ink); border: 1.5px solid var(--ink);
+      font-weight: 900; font-size: 0.94rem; text-decoration: none;
+      box-shadow: 0 3px 0 var(--paper-tint);
+    }
+    .btn-ghost-lg:hover { background: var(--paper-tint); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="../index.html">HOW MUCH,<span>WORLD?</span></a>
+      <nav class="header-nav" aria-label="メインナビゲーション">
+        <a href="../how-to-play.html" data-ja="遊び方" data-en="How to Play">遊び方</a>
+        <a href="../prices/index.html" data-ja="物価解説" data-en="Price Guide">物価解説</a>
+        <a href="../higher-or-lower/index.html" data-ja="2択クイズ" data-en="2-Choice Quiz">2択クイズ</a>
+        <a class="btn-play-sm" href="../index.html" data-ja="遊ぶ" data-en="Play">遊ぶ</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <nav class="breadcrumb" aria-label="パンくずリスト">
+      <a href="../index.html" data-ja="トップ" data-en="Home">トップ</a>
+      <span>/</span>
+      <span data-ja="予算比較シミュレーター" data-en="Budget Simulator">予算比較シミュレーター</span>
+    </nav>
+
+    <div class="page-hero">
+      <div class="sim-top-row">
+        <div class="eyebrow" style="margin:0;" id="eyebrowText">INTERACTIVE SIMULATOR</div>
+        <button type="button" class="ss-pill" id="langToggle" aria-label="Switch language">English ($)</button>
+      </div>
+      <h1 id="pageTitle">1万円で世界で何が買える？</h1>
+      <p class="lead" id="pageLead">
+        予算を動かすだけで、世界<strong>100都市・100品目</strong>が「何個・何杯・何泊」買えるかを一括計算。
+        2026年市街地目安（<code>1 USD = 150 JPY</code>）をもとにした無料シミュレーターです。
+      </p>
+    </div>
+
+    <section class="sim-panel" aria-label="予算シミュレーター">
+      <div class="sim-amount-row">
+        <span class="sim-amount-label" id="budgetLabel">YOUR BUDGET / 予算</span>
+        <strong class="sim-amount-value" id="budgetValue">¥10,000</strong>
+      </div>
+      <input type="range" id="budgetSlider" class="sim-slider" min="500" max="100000" step="500" value="10000" aria-label="予算スライダー" />
+      <div class="preset-row" id="presetRow"></div>
+      <div class="insight-strip">
+        <div class="insight-text" id="insightText"></div>
+        <div class="share-row">
+          <button type="button" class="btn-share-x" id="shareXBtn">𝕏 で共有</button>
+          <button type="button" class="btn-share-copy" id="copyBtn">結果をコピー</button>
+          <span class="toast-inline" id="copyToast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="vs-box" aria-label="2品目比較ツール">
+      <h2 id="vsHeading">⚖️ 1つ分で、別の国だと何個分？</h2>
+      <div class="vs-controls">
+        <select id="vsA" aria-label="比較元"></select>
+        <div class="vs-mid">VS</div>
+        <select id="vsB" aria-label="比較先"></select>
+      </div>
+      <div class="vs-result" id="vsResult"></div>
+    </section>
+
+    <section aria-label="100品目一覧">
+      <div class="filter-bar">
+        <input type="search" id="searchInput" placeholder="都市・国・品目で検索（例：ラーメン、ハワイ、台湾）" aria-label="検索" />
+        <select id="catSelect" aria-label="カテゴリ絞り込み">
+          <option value="all">すべて</option>
+          <option value="food">飲食</option>
+          <option value="service">サービス・体験</option>
+          <option value="rent">ホテル・家賃</option>
+        </select>
+        <select id="sortSelect" aria-label="並び替え">
+          <option value="many">たくさん買える順</option>
+          <option value="few">少ない順（高物価）</option>
+          <option value="gap">日本との倍率ギャップ順</option>
+        </select>
+        <span class="filter-count" id="filterCount">100 / 100</span>
+      </div>
+      <div class="buy-grid" id="buyGrid"></div>
+    </section>
+
+    <div class="cta-pair">
+      <a class="ss-btn-primary" href="../index.html" id="ctaGame1">ゲームを始める →</a>
+      <a class="btn-ghost-lg" href="../higher-or-lower/index.html" id="ctaGame2">世界の物価2択クイズへ →</a>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <nav class="footer-links" aria-label="フッターナビゲーション">
+        <a href="https://saru-studio.com/">Saru Studio</a>
+        <a href="../index.html" data-ja="物価当てクイズ" data-en="Price Guess">物価当てクイズ</a>
+        <a class="ss-nav-chip" href="../higher-or-lower/index.html" data-ja="2択クイズ" data-en="2-Choice Quiz">2択クイズ</a>
+        <a href="../prices/price-map-chart.html" data-ja="価格チャート" data-en="Price Chart">価格チャート</a>
+        <a href="../how-to-play.html" data-ja="遊び方" data-en="How to Play">遊び方</a>
+        <a href="../prices/index.html" data-ja="物価解説" data-en="Price Guide">物価解説</a>
+        <a href="../contact.html" data-ja="お問い合わせ" data-en="Contact">お問い合わせ</a>
+        <a href="../privacy.html" data-ja="プライバシー" data-en="Privacy">プライバシー</a>
+        <a href="../terms.html" data-ja="利用規約" data-en="Terms">利用規約</a>
+      </nav>
+      <p class="footer-copy">&copy; 2026 Saru Studio</p>
+    </div>
+  </footer>
+
+  <script>
+    const ITEMS = [{"code":"BKK","emoji":"💧","cat":"food","locJa":"🇹🇭 タイ・バンコク","locEn":"🇹🇭 Bangkok, Thailand","itemJa":"コンビニの500mlの水 1本","itemEn":"500ml bottled water","refJa":"約110円","refEn":"~$2","commentJa":"コンビニの水はかなりお手頃。","commentEn":"Convenience store water is very affordable.","jpy":50,"usd":1,"ratio":0.45,"uJa":"本","uEn":"x"},{"code":"SGN","emoji":"🍜","cat":"food","locJa":"🇻🇳 ベトナム・ホーチミン","locEn":"🇻🇳 Ho Chi Minh, Vietnam","itemJa":"屋台のフォー 1杯","itemEn":"Bowl of street pho","refJa":"約1,000円","refEn":"~$12","commentJa":"ローカル屋台なら今もかなりリーズナブル。","commentEn":"Local street stalls remain super reasonable.","jpy":300,"usd":2,"ratio":0.3,"uJa":"杯","uEn":"x"},{"code":"BER","emoji":"🍺","cat":"food","locJa":"🇩🇪 ドイツ・ベルリン","locEn":"🇩🇪 Berlin, Germany","itemJa":"スーパーの500mlビール","itemEn":"500ml store beer","refJa":"約250円","refEn":"~$3","commentJa":"スーパーのビールは水と同じくらい安いことも。","commentEn":"Supermarket beer can rival the price of water.","jpy":200,"usd":1,"ratio":0.8,"uJa":"杯","uEn":"x"},{"code":"TPE","emoji":"🧋","cat":"food","locJa":"🇹🇼 台湾・台北","locEn":"🇹🇼 Taipei, Taiwan","itemJa":"タピオカミルクティー 1杯","itemEn":"Bubble milk tea","refJa":"約600円","refEn":"~$5","commentJa":"本場では毎日のドリンク感覚で手頃に買える。","commentEn":"In Taipei it's an everyday affordable drink.","jpy":300,"usd":2,"ratio":0.5,"uJa":"杯","uEn":"x"},{"code":"KUL","emoji":"🍛","cat":"food","locJa":"🇲🇾 マレーシア・クアラルンプール","locEn":"🇲🇾 Kuala Lumpur, Malaysia","itemJa":"食堂のナシゴレン 1皿","itemEn":"Local nasi goreng","refJa":"約900円","refEn":"~$12","commentJa":"ローカル食堂は旅行者の強い味方。","commentEn":"Local eateries keep daily meals very cheap.","jpy":250,"usd":2,"ratio":0.28,"uJa":"皿","uEn":"x"},{"code":"MEX","emoji":"🌮","cat":"food","locJa":"🇲🇽 メキシコ・メキシコシティ","locEn":"🇲🇽 Mexico City, Mexico","itemJa":"屋台のタコス 1個","itemEn":"Single street taco","refJa":"約350円","refEn":"~$4","commentJa":"街角の屋台なら小銭感覚で何個も食べられる。","commentEn":"Street-corner tacos are still pocket-change food.","jpy":150,"usd":1,"ratio":0.43,"uJa":"個","uEn":"x"},{"code":"IST","emoji":"🥖","cat":"food","locJa":"🇹🇷 トルコ・イスタンブール","locEn":"🇹🇷 Istanbul, Turkey","itemJa":"屋台のサバサンド 1本","itemEn":"Street fish sandwich","refJa":"約700円","refEn":"~$8","commentJa":"インフレが続くトルコでも屋台はまだ手頃。","commentEn":"Despite inflation, street eats stay fairly accessible.","jpy":450,"usd":3,"ratio":0.64,"uJa":"本","uEn":"x"},{"code":"MNL","emoji":"🍗","cat":"food","locJa":"🇵🇭 フィリピン・マニラ","locEn":"🇵🇭 Manila, Philippines","itemJa":"定番ファストフードのチキンセット","itemEn":"Fast-food chicken meal","refJa":"約850円","refEn":"~$9","commentJa":"現地チェーンのセットは日本の約半額水準。","commentEn":"Local chains run roughly half the price of Japan.","jpy":400,"usd":3,"ratio":0.47,"uJa":"食","uEn":"x"},{"code":"BCN","emoji":"🥐","cat":"food","locJa":"🇪🇸 スペイン・バルセロナ","locEn":"🇪🇸 Barcelona, Spain","itemJa":"街のパン屋のクロワッサン","itemEn":"Bakery croissant","refJa":"約280円","refEn":"~$4","commentJa":"欧州でもベーカリー単品のパンは意外と日本に近い。","commentEn":"Bakery staples in Spain remain surprisingly close to Japan.","jpy":300,"usd":2,"ratio":1.07,"uJa":"個","uEn":"x"},{"code":"SIN","emoji":"🍚","cat":"food","locJa":"🇸🇬 シンガポール・中心部","locEn":"🇸🇬 Singapore","itemJa":"ホーカーのチキンライス 1皿","itemEn":"Hawker chicken rice","refJa":"約950円","refEn":"~$14","commentJa":"高物価都市でも屋台街だけは別世界の安さ。","commentEn":"Even in a pricey city, hawker centers keep lunch cheap.","jpy":650,"usd":4,"ratio":0.68,"uJa":"皿","uEn":"x"},{"code":"CNX","emoji":"🥭","cat":"food","locJa":"🇹🇭 タイ・チェンマイ","locEn":"🇹🇭 Chiang Mai, Thailand","itemJa":"屋台のマンゴーもち米","itemEn":"Mango sticky rice","refJa":"約700円","refEn":"~$8","commentJa":"北部はバンコクよりさらにローカル価格。","commentEn":"Northern Thailand keeps street desserts very affordable.","jpy":300,"usd":2,"ratio":0.43,"uJa":"個","uEn":"x"},{"code":"HAN","emoji":"🥪","cat":"food","locJa":"🇻🇳 ベトナム・ハノイ","locEn":"🇻🇳 Hanoi, Vietnam","itemJa":"路上のバインミー 1本","itemEn":"Street banh mi","refJa":"約650円","refEn":"~$9","commentJa":"焼きたてフランスパンに具だくさんでこの値段。","commentEn":"Crispy baguette packed with fillings for pocket change.","jpy":200,"usd":1,"ratio":0.31,"uJa":"本","uEn":"x"},{"code":"DPS","emoji":"🥥","cat":"food","locJa":"🇮🇩 インドネシア・バリ","locEn":"🇮🇩 Bali, Indonesia","itemJa":"ワルンのナシチャンプル","itemEn":"Warung nasi campur","refJa":"約950円","refEn":"~$12","commentJa":"観光客向け店を外せばぐっと手頃。","commentEn":"Local warungs serve hearty plates at very low prices.","jpy":350,"usd":2,"ratio":0.37,"uJa":"皿","uEn":"x"},{"code":"JKT","emoji":"🥤","cat":"food","locJa":"🇮🇩 インドネシア・ジャカルタ","locEn":"🇮🇩 Jakarta, Indonesia","itemJa":"コンビニの500mlコーラ","itemEn":"500ml bottled cola","refJa":"約160円","refEn":"~$3","commentJa":"炭酸飲料は日本より少し安め。","commentEn":"Bottled soda costs noticeably less than in Japan.","jpy":80,"usd":1,"ratio":0.5,"uJa":"本","uEn":"x"},{"code":"DEL","emoji":"🫓","cat":"food","locJa":"🇮🇳 インド・ニューデリー","locEn":"🇮🇳 New Delhi, India","itemJa":"ローカル食堂のカレー定食","itemEn":"Local thali set","refJa":"約1,000円","refEn":"~$14","commentJa":"地元向けの食堂なら満足感たっぷりの価格。","commentEn":"Local eateries serve filling thalis at rock-bottom prices.","jpy":250,"usd":2,"ratio":0.25,"uJa":"皿","uEn":"x"},{"code":"BOM","emoji":"☕","cat":"food","locJa":"🇮🇳 インド・ムンバイ","locEn":"🇮🇳 Mumbai, India","itemJa":"屋台のマサラチャイ 1杯","itemEn":"Street masala chai","refJa":"約400円","refEn":"~$4","commentJa":"街角のチャイは日常のエネルギー源。","commentEn":"Roadside chai is an iconic bargain pick-me-up.","jpy":50,"usd":1,"ratio":0.13,"uJa":"杯","uEn":"x"},{"code":"KHH","emoji":"🥟","cat":"food","locJa":"🇹🇼 台湾・高雄","locEn":"🇹🇼 Kaohsiung, Taiwan","itemJa":"屋台のルーロー飯（小）","itemEn":"Small braised pork rice","refJa":"約550円","refEn":"~$8","commentJa":"南部は台北以上に財布にやさしい。","commentEn":"Southern Taiwan offers even friendlier street-food prices.","jpy":200,"usd":1,"ratio":0.36,"uJa":"杯","uEn":"x"},{"code":"PEN","emoji":"🍜","cat":"food","locJa":"🇲🇾 マレーシア・ペナン","locEn":"🇲🇾 Penang, Malaysia","itemJa":"屋台の焼きそば（チャークイティオ）","itemEn":"Street char kway teow","refJa":"約800円","refEn":"~$12","commentJa":"グルメの島は味もコスパも最強クラス。","commentEn":"Malaysia's food capital stays famously affordable.","jpy":300,"usd":2,"ratio":0.38,"uJa":"皿","uEn":"x"},{"code":"CEB","emoji":"💧","cat":"food","locJa":"🇵🇭 フィリピン・セブ","locEn":"🇵🇭 Cebu, Philippines","itemJa":"スーパーの1Lの水 1本","itemEn":"1L bottled water","refJa":"約140円","refEn":"~$2","commentJa":"南国リゾートでもスーパーの飲料は安い。","commentEn":"Supermarket essentials stay cheap even near resorts.","jpy":70,"usd":1,"ratio":0.5,"uJa":"本","uEn":"x"},{"code":"SHA","emoji":"🥟","cat":"food","locJa":"🇨🇳 中国・上海","locEn":"🇨🇳 Shanghai, China","itemJa":"地元店の焼き小籠包 4個","itemEn":"4 pan-fried soup buns","refJa":"約600円","refEn":"~$8","commentJa":"大都市でもローカル朝食は驚くほどお手頃。","commentEn":"Neighborhood breakfast shops remain remarkably affordable.","jpy":250,"usd":2,"ratio":0.42,"uJa":"皿","uEn":"x"},{"code":"PEK","emoji":"🚇","cat":"service","locJa":"🇨🇳 中国・北京","locEn":"🇨🇳 Beijing, China","itemJa":"地下鉄の初乗り運賃","itemEn":"Subway base fare","refJa":"約180円","refEn":"~$3","commentJa":"公共交通の安さは世界トップクラス。","commentEn":"Beijing's metro ranks among the cheapest in the world.","jpy":60,"usd":1,"ratio":0.33,"uJa":"回","uEn":"x"},{"code":"PUS","emoji":"🐟","cat":"food","locJa":"🇰🇷 韓国・釜山","locEn":"🇰🇷 Busan, South Korea","itemJa":"屋台のトッポッキ 1皿","itemEn":"Street tteokbokki","refJa":"約500円","refEn":"~$6","commentJa":"港町の市場屋台ならまだ気軽に楽しめる。","commentEn":"Market stalls keep classic spicy snacks approachable.","jpy":450,"usd":3,"ratio":0.9,"uJa":"皿","uEn":"x"},{"code":"LIS","emoji":"🧁","cat":"food","locJa":"🇵🇹 ポルトガル・リスボン","locEn":"🇵🇹 Lisbon, Portugal","itemJa":"名物のエッグタルト 1個","itemEn":"Pastel de nata (1 pc)","refJa":"約320円","refEn":"~$4","commentJa":"西欧の中でもポルトガルのおやつは親しみやすい。","commentEn":"Lisbon's signature pastry is still gentle on wallets.","jpy":250,"usd":2,"ratio":0.78,"uJa":"個","uEn":"x"},{"code":"NAP","emoji":"☕","cat":"food","locJa":"🇮🇹 イタリア・ナポリ","locEn":"🇮🇹 Naples, Italy","itemJa":"バールの立飲エスプレッソ","itemEn":"Standing espresso","refJa":"約350円","refEn":"~$4","commentJa":"発祥の地では今も日常価格の1杯。","commentEn":"In espresso's hometown, it remains a quick bargain.","jpy":200,"usd":1,"ratio":0.57,"uJa":"杯","uEn":"x"},{"code":"PRG","emoji":"🍺","cat":"food","locJa":"🇨🇿 チェコ・プラハ","locEn":"🇨🇿 Prague, Czechia","itemJa":"パブの生ビール 500ml","itemEn":"Pub draft beer (500ml)","refJa":"約600円","refEn":"~$7","commentJa":"ビール消費量世界一の国はパブでも安い。","commentEn":"The world's beer capital keeps pint prices low.","jpy":450,"usd":3,"ratio":0.75,"uJa":"杯","uEn":"x"},{"code":"BUD","emoji":"🥐","cat":"food","locJa":"🇭🇺 ハンガリー・ブダペスト","locEn":"🇭🇺 Budapest, Hungary","itemJa":"パン屋のデニッシュ 1個","itemEn":"Bakery pastry","refJa":"約300円","refEn":"~$4","commentJa":"中欧のベーカリーは日本と近く買いやすい。","commentEn":"Central European bakeries feel familiar in price.","jpy":250,"usd":2,"ratio":0.83,"uJa":"個","uEn":"x"},{"code":"WAW","emoji":"🥟","cat":"food","locJa":"🇵🇱 ポーランド・ワルシャワ","locEn":"🇵🇱 Warsaw, Poland","itemJa":"食堂のピエロギ 1皿","itemEn":"Plate of pierogi","refJa":"約950円","refEn":"~$13","commentJa":"地元のミルクバーなら今もボリューム満点で安い。","commentEn":"Traditional milk bars keep classic meals modest.","jpy":750,"usd":5,"ratio":0.79,"uJa":"皿","uEn":"x"},{"code":"ATH","emoji":"🥙","cat":"food","locJa":"🇬🇷 ギリシャ・アテネ","locEn":"🇬🇷 Athens, Greece","itemJa":"街角のギロス（ピタパン）","itemEn":"Street gyros wrap","refJa":"約800円","refEn":"~$11","commentJa":"欧州旅行でコスパ抜群の定番ファストフード。","commentEn":"A beloved budget staple across Athens.","jpy":600,"usd":4,"ratio":0.75,"uJa":"個","uEn":"x"},{"code":"CAI","emoji":"🥙","cat":"food","locJa":"🇪🇬 エジプト・カイロ","locEn":"🇪🇬 Cairo, Egypt","itemJa":"国民食コシャリ 1杯","itemEn":"Bowl of koshary","refJa":"約800円","refEn":"~$10","commentJa":"炭水化物たっぷりの国民食は圧倒的お手頃さ。","commentEn":"Egypt's iconic comfort dish is astonishingly cheap.","jpy":150,"usd":1,"ratio":0.19,"uJa":"杯","uEn":"x"},{"code":"RAK","emoji":"🍊","cat":"food","locJa":"🇲🇦 モロッコ・マラケシュ","locEn":"🇲🇦 Marrakech, Morocco","itemJa":"屋台の搾りたてオレンジジュース","itemEn":"Fresh orange juice","refJa":"約500円","refEn":"~$6","commentJa":"名物広場のジュースは旅の定番ごほうび。","commentEn":"Fresh-squeezed juice in the square costs very little.","jpy":150,"usd":1,"ratio":0.3,"uJa":"杯","uEn":"x"},{"code":"BOG","emoji":"☕","cat":"food","locJa":"🇨🇴 コロンビア・ボゴタ","locEn":"🇨🇴 Bogota, Colombia","itemJa":"街のコーヒーショップのドリップ","itemEn":"Local drip coffee","refJa":"約380円","refEn":"~$4","commentJa":"コーヒー産出国ならではのうれしい日常価格。","commentEn":"Enjoying coffee in a grower country stays very gentle.","jpy":200,"usd":1,"ratio":0.53,"uJa":"杯","uEn":"x"},{"code":"LIM","emoji":"🍋","cat":"food","locJa":"🇵🇪 ペルー・リマ","locEn":"🇵🇪 Lima, Peru","itemJa":"地元食堂のランチ定食（メニュー）","itemEn":"Local lunch set (menu)","refJa":"約1,000円","refEn":"~$14","commentJa":"スープとメイン付きの昼定食はコスパ最高。","commentEn":"Two-course weekday lunches are a great local deal.","jpy":600,"usd":4,"ratio":0.6,"uJa":"皿","uEn":"x"},{"code":"GIG","emoji":"🥤","cat":"food","locJa":"🇧🇷 ブラジル・リオ","locEn":"🇧🇷 Rio de Janeiro, Brazil","itemJa":"ビーチのココナッツジュース","itemEn":"Beach coconut water","refJa":"約600円","refEn":"~$6","commentJa":"ビーチの屋台で丸ごと飲む南国価格。","commentEn":"A fresh coconut right on the beach is still cheap.","jpy":300,"usd":2,"ratio":0.5,"uJa":"杯","uEn":"x"},{"code":"CPT","emoji":"☕","cat":"food","locJa":"🇿🇦 南アフリカ・ケープタウン","locEn":"🇿🇦 Cape Town, South Africa","itemJa":"カフェのカプチーノ 1杯","itemEn":"Cafe cappuccino","refJa":"約450円","refEn":"~$5","commentJa":"おしゃれなカフェでも日本より少し安め。","commentEn":"Stylish cafes run slightly below Japan's prices.","jpy":350,"usd":2,"ratio":0.78,"uJa":"杯","uEn":"x"},{"code":"SEL","emoji":"🚕","cat":"service","locJa":"🇰🇷 韓国・ソウル","locEn":"🇰🇷 Seoul, South Korea","itemJa":"タクシーの初乗り運賃","itemEn":"Taxi base fare","refJa":"約500円","refEn":"~$4","commentJa":"近年値上がりし、日本とかなり近い水準に。","commentEn":"Recent hikes brought it close to major Asian cities.","jpy":550,"usd":4,"ratio":1.1,"uJa":"回","uEn":"x"},{"code":"LHR","emoji":"☕","cat":"food","locJa":"🇬🇧 イギリス・ロンドン","locEn":"🇬🇧 London, UK","itemJa":"街のカフェのラテ 1杯","itemEn":"Cafe latte (regular)","refJa":"約450円","refEn":"~$5","commentJa":"円安と物価高で毎日のコーヒーも贅沢品に。","commentEn":"A daily coffee quickly becomes a small luxury.","jpy":850,"usd":6,"ratio":1.89,"uJa":"杯","uEn":"x"},{"code":"ZRH","emoji":"🍔","cat":"food","locJa":"🇨🇭 スイス・チューリッヒ","locEn":"🇨🇭 Zurich, Switzerland","itemJa":"ビッグマック単品 1個","itemEn":"Big Mac (a la carte)","refJa":"約480円","refEn":"~$6","commentJa":"世界最高峰の物価を象徴する定番メニュー。","commentEn":"The classic benchmark for sky-high living costs.","jpy":1350,"usd":9,"ratio":2.81,"uJa":"個","uEn":"x"},{"code":"OSL","emoji":"🎬","cat":"service","locJa":"🇳🇴 ノルウェー・オスロ","locEn":"🇳🇴 Oslo, Norway","itemJa":"映画館の大人チケット","itemEn":"Adult movie ticket","refJa":"約2,000円","refEn":"~$15","commentJa":"北欧は娯楽費もしっかり高め。","commentEn":"Entertainment in the Nordics carries a steep tag.","jpy":2500,"usd":17,"ratio":1.25,"uJa":"回","uEn":"x"},{"code":"FCO","emoji":"🍨","cat":"food","locJa":"🇮🇹 イタリア・ローマ","locEn":"🇮🇹 Rome, Italy","itemJa":"ジェラート（カップ2種）","itemEn":"Gelato (2-scoop cup)","refJa":"約550円","refEn":"~$6","commentJa":"観光エリア中心部だと少しずつ値上がり傾向。","commentEn":"Central spots near landmarks nudge prices upward.","jpy":650,"usd":4,"ratio":1.18,"uJa":"個","uEn":"x"},{"code":"CDG","emoji":"🚇","cat":"service","locJa":"🇫🇷 フランス・パリ","locEn":"🇫🇷 Paris, France","itemJa":"地下鉄メトロ 1回券","itemEn":"Single Metro ticket","refJa":"約210円","refEn":"~$3","commentJa":"均一料金への改定で旅行者には少し割高に。","commentEn":"Unified fares make short hops pricier than Japan.","jpy":400,"usd":3,"ratio":1.9,"uJa":"回","uEn":"x"},{"code":"HKG","emoji":"🥢","cat":"food","locJa":"🇭🇰 香港・市街地","locEn":"🇭🇰 Hong Kong","itemJa":"茶餐廳（食堂）のランチ","itemEn":"Cha chaan teng lunch","refJa":"約1,000円","refEn":"~$15","commentJa":"かつての安さはなく、日本と並ぶかやや高め。","commentEn":"No longer bargain-bin—now comparable to or above Japan.","jpy":1100,"usd":7,"ratio":1.1,"uJa":"食","uEn":"x"},{"code":"DXB","emoji":"🥤","cat":"food","locJa":"🇦🇪 UAE・ドバイ","locEn":"🇦🇪 Dubai, UAE","itemJa":"カフェのトールラテ 1杯","itemEn":"Tall cafe latte","refJa":"約490円","refEn":"~$6","commentJa":"モール内のカフェは東京の約1.8倍の水準。","commentEn":"Mall coffee runs roughly double Japan's chains.","jpy":900,"usd":6,"ratio":1.84,"uJa":"杯","uEn":"x"},{"code":"YVR","emoji":"🥪","cat":"food","locJa":"🇨🇦 カナダ・バンクーバー","locEn":"🇨🇦 Vancouver, Canada","itemJa":"ベーカリーのサンドイッチ","itemEn":"Bakery sandwich","refJa":"約450円","refEn":"~$10","commentJa":"軽食でもしっかり外食価格になる北米の現実。","commentEn":"Even a grab-and-go sandwich costs a full meal price.","jpy":1800,"usd":12,"ratio":4,"uJa":"個","uEn":"x"},{"code":"HNL","emoji":"🥣","cat":"food","locJa":"🇺🇸 アメリカ・ホノルル","locEn":"🇺🇸 Honolulu, Hawaii","itemJa":"アサイボウル 1個","itemEn":"Acai bowl","refJa":"約1,200円","refEn":"~$12","commentJa":"リゾート価格＋円安で朝食からなかなかの破壊力。","commentEn":"Resort demand puts breakfast firmly in splurge territory.","jpy":2400,"usd":16,"ratio":2,"uJa":"杯","uEn":"x"},{"code":"MEL","emoji":"☕","cat":"food","locJa":"🇦🇺 オーストラリア・メルボルン","locEn":"🇦🇺 Melbourne, Australia","itemJa":"カフェのフラットホワイト","itemEn":"Flat white coffee","refJa":"約480円","refEn":"~$5","commentJa":"コーヒー文化の聖地は質も高いが価格も高め。","commentEn":"World-class coffee culture comes with Aussie pricing.","jpy":650,"usd":4,"ratio":1.35,"uJa":"個","uEn":"x"},{"code":"AKL","emoji":"🐟","cat":"food","locJa":"🇳🇿 ニュージーランド・オークランド","locEn":"🇳🇿 Auckland, New Zealand","itemJa":"フィッシュ＆チップス 1人前","itemEn":"Fish & chips serving","refJa":"約950円","refEn":"~$14","commentJa":"テイクアウト定番でも円換算するとしっかり高め。","commentEn":"Even classic takeout feels pricier in yen.","jpy":1500,"usd":10,"ratio":1.58,"uJa":"個","uEn":"x"},{"code":"MAD","emoji":"🍻","cat":"food","locJa":"🇪🇸 スペイン・マドリード","locEn":"🇪🇸 Madrid, Spain","itemJa":"バルの生ビール 1杯","itemEn":"Bar draft beer","refJa":"約600円","refEn":"~$7","commentJa":"バル文化の街は中心部でも日本に近い安心感。","commentEn":"Neighborhood bars keep a glass of beer reasonable.","jpy":650,"usd":4,"ratio":1.08,"uJa":"杯","uEn":"x"},{"code":"MXP","emoji":"🍕","cat":"food","locJa":"🇮🇹 イタリア・ミラノ","locEn":"🇮🇹 Milan, Italy","itemJa":"ピッツェリアのマルゲリータ","itemEn":"Margherita pizza","refJa":"約1,400円","refEn":"~$18","commentJa":"北イタリアの大都市は外食がややお高め。","commentEn":"Northern Italy's fashion capital prices dining higher.","jpy":2100,"usd":14,"ratio":1.5,"uJa":"皿","uEn":"x"},{"code":"MUC","emoji":"🥨","cat":"food","locJa":"🇩🇪 ドイツ・ミュンヘン","locEn":"🇩🇪 Munich, Germany","itemJa":"ビアホールのビール 1L","itemEn":"1L beer hall stein","refJa":"約1,200円","refEn":"~$14","commentJa":"ジョッキ1リットルで頼むと迫力もお値段も倍増。","commentEn":"A full liter mug packs both volume and price.","jpy":1900,"usd":13,"ratio":1.58,"uJa":"杯","uEn":"x"},{"code":"VIE","emoji":"🍰","cat":"food","locJa":"🇦🇹 オーストリア・ウィーン","locEn":"🇦🇹 Vienna, Austria","itemJa":"老舗カフェのケーキ 1個","itemEn":"Traditional cafe cake","refJa":"約650円","refEn":"~$8","commentJa":"歴史あるカフェの空間代込みの価格。","commentEn":"Historic coffeehouse charm comes with higher tabs.","jpy":1100,"usd":7,"ratio":1.69,"uJa":"個","uEn":"x"},{"code":"BRU","emoji":"🧇","cat":"food","locJa":"🇧🇪 ベルギー・ブリュッセル","locEn":"🇧🇪 Brussels, Belgium","itemJa":"街角のベルギーワッフル（トッピング込）","itemEn":"Belgian waffle w/ topping","refJa":"約550円","refEn":"~$7","commentJa":"観光地のトッピング付きは意外としっかりする。","commentEn":"Loaded tourist-square waffles climb fast.","jpy":950,"usd":6,"ratio":1.73,"uJa":"個","uEn":"x"},{"code":"ARN","emoji":"☕","cat":"food","locJa":"🇸🇪 スウェーデン・ストックホルム","locEn":"🇸🇪 Stockholm, Sweden","itemJa":"フィーカ（ラテ＋シナモンロール）","itemEn":"Latte + cinnamon bun","refJa":"約850円","refEn":"~$10","commentJa":"北欧のカフェ休憩は日本のランチ並み。","commentEn":"A classic Swedish coffee break rivals a full lunch.","jpy":1500,"usd":10,"ratio":1.76,"uJa":"杯","uEn":"x"},{"code":"HEL","emoji":"🚌","cat":"service","locJa":"🇫🇮 フィンランド・ヘルシンキ","locEn":"🇫🇮 Helsinki, Finland","itemJa":"市電・バスの1回券","itemEn":"Single transit ticket","refJa":"約220円","refEn":"~$3","commentJa":"北欧の公共交通は短距離でも高めに感じやすい。","commentEn":"Nordic transit costs noticeably more per ride.","jpy":550,"usd":4,"ratio":2.5,"uJa":"回","uEn":"x"},{"code":"MAN","emoji":"🍔","cat":"food","locJa":"🇬🇧 イギリス・マンチェスター","locEn":"🇬🇧 Manchester, UK","itemJa":"ファストフードのセット","itemEn":"Fast-food combo meal","refJa":"約800円","refEn":"~$10","commentJa":"ロンドンより安くても日本と比べると割高。","commentEn":"Cheaper than London, yet still above Japan.","jpy":1500,"usd":10,"ratio":1.88,"uJa":"食","uEn":"x"},{"code":"EDI","emoji":"🎬","cat":"service","locJa":"🇬🇧 イギリス・エディンバラ","locEn":"🇬🇧 Edinburgh, UK","itemJa":"映画館の大人チケット","itemEn":"Adult movie ticket","refJa":"約2,000円","refEn":"~$15","commentJa":"イギリスの映画館は日本の水準に近いことが多い。","commentEn":"Cinema tickets sit fairly close to Japan's pricing.","jpy":2200,"usd":15,"ratio":1.1,"uJa":"回","uEn":"x"},{"code":"ORD","emoji":"🌭","cat":"food","locJa":"🇺🇸 アメリカ・シカゴ","locEn":"🇺🇸 Chicago, USA","itemJa":"名物ホットドッグ＋飲み物","itemEn":"Hot dog + drink","refJa":"約650円","refEn":"~$8","commentJa":"軽食のつもりで頼むと千円超えは当たり前。","commentEn":"Even a casual dog and soda easily tops $10.","jpy":1650,"usd":11,"ratio":2.54,"uJa":"個","uEn":"x"},{"code":"SEA","emoji":"☕","cat":"food","locJa":"🇺🇸 アメリカ・シアトル","locEn":"🇺🇸 Seattle, USA","itemJa":"カフェのトールラテ（税込）","itemEn":"Tall cafe latte (w/ tax)","refJa":"約490円","refEn":"~$6","commentJa":"スタバ発祥地でも円安だと1杯が重たい。","commentEn":"In the home of major coffee chains, lattes aren't cheap.","jpy":950,"usd":6,"ratio":1.94,"uJa":"杯","uEn":"x"},{"code":"MIA","emoji":"🍹","cat":"food","locJa":"🇺🇸 アメリカ・マイアミ","locEn":"🇺🇸 Miami, USA","itemJa":"カフェのスムージー 1杯","itemEn":"Cafe smoothie","refJa":"約600円","refEn":"~$8","commentJa":"ビーチ都市のヘルシー系ドリンクは強気価格。","commentEn":"Coastal resort vibes push smoothie prices skyward.","jpy":1500,"usd":10,"ratio":2.5,"uJa":"杯","uEn":"x"},{"code":"LAS","emoji":"🍔","cat":"food","locJa":"🇺🇸 アメリカ・ラスベガス","locEn":"🇺🇸 Las Vegas, USA","itemJa":"大通りのハンバーガー単品","itemEn":"Strip burger (a la carte)","refJa":"約800円","refEn":"~$12","commentJa":"観光エリアのど真ん中は強気の価格設定。","commentEn":"Prime tourist strip pricing adds a hefty premium.","jpy":2200,"usd":15,"ratio":2.75,"uJa":"個","uEn":"x"},{"code":"YUL","emoji":"🥯","cat":"food","locJa":"🇨🇦 カナダ・モントリオール","locEn":"🇨🇦 Montreal, Canada","itemJa":"カフェのベーグル＋コーヒー","itemEn":"Bagel + coffee","refJa":"約700円","refEn":"~$9","commentJa":"朝食セットでもカナダの主要都市は少し高め。","commentEn":"Even a simple bagel breakfast adds up quickly.","jpy":1200,"usd":8,"ratio":1.71,"uJa":"杯","uEn":"x"},{"code":"DOH","emoji":"🚇","cat":"service","locJa":"🇶🇦 カタール・ドーハ","locEn":"🇶🇦 Doha, Qatar","itemJa":"地下鉄メトロの1日乗車券","itemEn":"Metro day pass","refJa":"約800円","refEn":"~$8","commentJa":"近代的な地下鉄なのに運賃は意外とリーズナブル。","commentEn":"A sleek modern metro with surprisingly low fares.","jpy":300,"usd":2,"ratio":0.38,"uJa":"回","uEn":"x"},{"code":"TLV","emoji":"🥙","cat":"food","locJa":"🇮🇱 イスラエル・テルアビブ","locEn":"🇮🇱 Tel Aviv, Israel","itemJa":"街角のファラフェルサンド","itemEn":"Street falafel pita","refJa":"約800円","refEn":"~$11","commentJa":"中東屈指の高物価都市では屋台でもお高め。","commentEn":"One of the region's priciest cities lifts street eats.","jpy":1400,"usd":9,"ratio":1.75,"uJa":"個","uEn":"x"},{"code":"MFM","emoji":"🥧","cat":"food","locJa":"🇲🇴 マカオ・市街地","locEn":"🇲🇴 Macau","itemJa":"カフェのドリンク＋エッグタルト","itemEn":"Drink + egg tart","refJa":"約750円","refEn":"~$9","commentJa":"観光エリアのカフェはおやつでもやや高め。","commentEn":"Tourist cafe stops sit slightly above Japan.","jpy":1050,"usd":7,"ratio":1.4,"uJa":"個","uEn":"x"},{"code":"SCL","emoji":"🚇","cat":"service","locJa":"🇨🇱 チリ・サンティアゴ","locEn":"🇨🇱 Santiago, Chile","itemJa":"地下鉄の片道運賃","itemEn":"Single metro ride","refJa":"約200円","refEn":"~$3","commentJa":"南米の中ではインフラが整い運賃も比較的手頃。","commentEn":"Clean, reliable transit at a fairly low fare.","jpy":150,"usd":1,"ratio":0.75,"uJa":"回","uEn":"x"},{"code":"EZE","emoji":"🥩","cat":"food","locJa":"🇦🇷 アルゼンチン・ブエノスアイレス","locEn":"🇦🇷 Buenos Aires, Argentina","itemJa":"レストランのステーキ 1皿","itemEn":"Steakhouse plate","refJa":"約2,800円","refEn":"~$30","commentJa":"牛肉大国らしく質に対する満足度が高い。","commentEn":"Famous beef culture delivers serious value per plate.","jpy":3200,"usd":21,"ratio":1.14,"uJa":"皿","uEn":"x"},{"code":"GRU","emoji":"🍱","cat":"food","locJa":"🇧🇷 ブラジル・サンパウロ","locEn":"🇧🇷 Sao Paulo, Brazil","itemJa":"ビジネス街の量り売りランチ","itemEn":"Pay-by-weight lunch","refJa":"約1,000円","refEn":"~$15","commentJa":"南米最大の経済都市は平日ランチも高めになりやすい。","commentEn":"Business-district buffets add up faster than expected.","jpy":1400,"usd":9,"ratio":1.4,"uJa":"食","uEn":"x"},{"code":"BNE","emoji":"🎬","cat":"service","locJa":"🇦🇺 オーストラリア・ブリスベン","locEn":"🇦🇺 Brisbane, Australia","itemJa":"映画館の大人チケット","itemEn":"Adult movie ticket","refJa":"約2,000円","refEn":"~$15","commentJa":"シドニーと同じくサービス・娯楽費は少し強気。","commentEn":"Entertainment runs slightly higher than in Japan.","jpy":2400,"usd":16,"ratio":1.2,"uJa":"回","uEn":"x"},{"code":"JFK","emoji":"🍥","cat":"food","locJa":"🇺🇸 アメリカ・ニューヨーク","locEn":"🇺🇸 New York, USA","itemJa":"ラーメン1杯（税・チップ込）","itemEn":"Ramen (tax + tip)","refJa":"約1,000円","refEn":"~$18","commentJa":"税金＋チップまで合わせると驚きの価格に。","commentEn":"Tax and tip push the total way higher than expected.","jpy":3800,"usd":25,"ratio":3.8,"uJa":"杯","uEn":"x"},{"code":"SYD","emoji":"💇","cat":"service","locJa":"🇦🇺 オーストラリア・シドニー","locEn":"🇦🇺 Sydney, Australia","itemJa":"美容院の男性カット代","itemEn":"Men's haircut","refJa":"約4,000円","refEn":"~$35","commentJa":"人件費が高い国ほどサービス料が跳ね上がる。","commentEn":"High labor costs make personal services pricey.","jpy":6500,"usd":43,"ratio":1.63,"uJa":"回","uEn":"x"},{"code":"SFO","emoji":"🏙️","cat":"rent","locJa":"🇺🇸 アメリカ・サンフランシスコ","locEn":"🇺🇸 San Francisco, USA","itemJa":"都会のワンルーム月家賃","itemEn":"City studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"日本感覚で家賃を調べると目玉が飛び出るエリア。","commentEn":"A single studio here easily rivals a luxury home elsewhere.","jpy":420000,"usd":2800,"ratio":5.25,"uJa":"か月","uEn":"mo"},{"code":"KEF","emoji":"🍲","cat":"food","locJa":"🇮🇸 アイスランド・レイキャビク","locEn":"🇮🇸 Reykjavik, Iceland","itemJa":"レストランのラムスープ 1杯","itemEn":"Restaurant lamb soup","refJa":"約1,200円","refEn":"~$14","commentJa":"島国×高賃金の組み合わせでスープ1杯でも堂々の価格。","commentEn":"Island logistics plus high wages lift even humble soup.","jpy":3500,"usd":23,"ratio":2.92,"uJa":"杯","uEn":"x"},{"code":"CPH","emoji":"🍽️","cat":"food","locJa":"🇩🇰 デンマーク・コペンハーゲン","locEn":"🇩🇰 Copenhagen, Denmark","itemJa":"カフェのランチセット","itemEn":"Cafe lunch set","refJa":"約1,200円","refEn":"~$16","commentJa":"北欧の外食は高い消費税と人件費がダイレクトに乗る。","commentEn":"High VAT and wages make dining out a serious budget item.","jpy":3300,"usd":22,"ratio":2.75,"uJa":"食","uEn":"x"},{"code":"GVA","emoji":"🧀","cat":"food","locJa":"🇨🇭 スイス・ジュネーブ","locEn":"🇨🇭 Geneva, Switzerland","itemJa":"チーズフォンデュ 1人前","itemEn":"Cheese fondue (per person)","refJa":"約2,500円","refEn":"~$28","commentJa":"名物料理をレストランで食べるとお会計に震えることも。","commentEn":"Iconic local dishes come with iconic Swiss bills.","jpy":6000,"usd":40,"ratio":2.4,"uJa":"個","uEn":"x"},{"code":"LAX","emoji":"🚗","cat":"service","locJa":"🇺🇸 アメリカ・ロサンゼルス","locEn":"🇺🇸 Los Angeles, USA","itemJa":"空港→市内の配車（Uber等）","itemEn":"Airport-to-city rideshare","refJa":"約4,500円","refEn":"~$35","commentJa":"距離＋チップ＋混雑料金で想像以上に跳ね上がる。","commentEn":"Distance, tip, and surge pricing quickly add up.","jpy":9500,"usd":63,"ratio":2.11,"uJa":"回","uEn":"x"},{"code":"AMS","emoji":"🏨","cat":"rent","locJa":"🇳🇱 オランダ・アムステルダム","locEn":"🇳🇱 Amsterdam, Netherlands","itemJa":"中心部の普通ホテル 1泊","itemEn":"Mid-range hotel (1 night)","refJa":"約15,000円","refEn":"~$180","commentJa":"欧州人気都市の宿代は観光シーズン外でも高止まり。","commentEn":"Popular European hubs stay pricey even off-peak.","jpy":38000,"usd":250,"ratio":2.53,"uJa":"泊","uEn":"nights"},{"code":"YYZ","emoji":"🏢","cat":"rent","locJa":"🇨🇦 カナダ・トロント","locEn":"🇨🇦 Toronto, Canada","itemJa":"都会のワンルーム月家賃","itemEn":"Downtown studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"人口増加と住宅不足でカナダ主要都市も家賃が高騰。","commentEn":"Tight housing supply keeps Canadian rents elevated.","jpy":280000,"usd":1900,"ratio":3.5,"uJa":"か月","uEn":"mo"},{"code":"DUB","emoji":"🏠","cat":"rent","locJa":"🇮🇪 アイルランド・ダブリン","locEn":"🇮🇪 Dublin, Ireland","itemJa":"都会のワンルーム月家賃","itemEn":"City studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"テック企業の欧州拠点が集まり、欧州でも屈指の家賃水準。","commentEn":"Europe's tech hub status drives some of the highest rents.","jpy":330000,"usd":2200,"ratio":4.13,"uJa":"か月","uEn":"mo"},{"code":"LCY","emoji":"🏢","cat":"rent","locJa":"🇬🇧 イギリス・ロンドン","locEn":"🇬🇧 London, UK","itemJa":"都会のワンルーム月家賃","itemEn":"Central studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"家賃の高さは欧州でも常にトップクラス。","commentEn":"London studio rents consistently rank among Europe's highest.","jpy":380000,"usd":2500,"ratio":4.75,"uJa":"か月","uEn":"mo"},{"code":"NYC","emoji":"🏨","cat":"rent","locJa":"🇺🇸 アメリカ・ニューヨーク","locEn":"🇺🇸 New York, USA","itemJa":"マンハッタン普通ホテル 1泊","itemEn":"Manhattan hotel (1 night)","refJa":"約18,000円","refEn":"~$200","commentJa":"税金も乗って、ビジネスホテル感覚では泊まれない。","commentEn":"Even modest rooms command serious nightly rates.","jpy":48000,"usd":320,"ratio":2.67,"uJa":"泊","uEn":"nights"},{"code":"BOS","emoji":"🦞","cat":"food","locJa":"🇺🇸 アメリカ・ボストン","locEn":"🇺🇸 Boston, USA","itemJa":"ロブスターロール 1個（税・チップ込）","itemEn":"Lobster roll (tax + tip)","refJa":"約1,800円","refEn":"~$22","commentJa":"名物サンドも本場レストランではごちそう価格。","commentEn":"New England's iconic roll comes with a splurge bill.","jpy":5400,"usd":36,"ratio":3,"uJa":"個","uEn":"x"},{"code":"OGG","emoji":"🏨","cat":"rent","locJa":"🇺🇸 アメリカ・ホノルル","locEn":"🇺🇸 Honolulu, Hawaii","itemJa":"ワイキキ周辺ホテル 1泊","itemEn":"Waikiki hotel (1 night)","refJa":"約18,000円","refEn":"~$200","commentJa":"リゾートフィーと税金も加わる人気エリア。","commentEn":"Resort fees and taxes lift beachfront stays dramatically.","jpy":52000,"usd":350,"ratio":2.89,"uJa":"泊","uEn":"nights"},{"code":"SAN","emoji":"💇","cat":"service","locJa":"🇺🇸 アメリカ・サンディエゴ","locEn":"🇺🇸 San Diego, USA","itemJa":"美容院の男性カット（チップ込）","itemEn":"Men's haircut (w/ tip)","refJa":"約4,000円","refEn":"~$35","commentJa":"アメリカのヘアカットはチップ込みで見積もろう。","commentEn":"Don't forget the tip when budgeting a US trim.","jpy":7500,"usd":50,"ratio":1.88,"uJa":"回","uEn":"x"},{"code":"BSL","emoji":"💇","cat":"service","locJa":"🇨🇭 スイス・チューリッヒ","locEn":"🇨🇭 Zurich, Switzerland","itemJa":"美容院の男性カット代","itemEn":"Men's haircut","refJa":"約4,000円","refEn":"~$35","commentJa":"スイスでは髪を切るだけでも1万円超えが普通。","commentEn":"Even a standard haircut easily crosses $70 in Zurich.","jpy":11000,"usd":73,"ratio":2.75,"uJa":"回","uEn":"x"},{"code":"BRN","emoji":"🏨","cat":"rent","locJa":"🇨🇭 スイス・ベルン","locEn":"🇨🇭 Bern, Switzerland","itemJa":"中心部の普通ホテル 1泊","itemEn":"Mid-range hotel (1 night)","refJa":"約15,000円","refEn":"~$180","commentJa":"スイスの宿はシンプルでも安心のハイプライス。","commentEn":"Clean, quiet Swiss hotels still carry hefty rates.","jpy":42000,"usd":280,"ratio":2.8,"uJa":"泊","uEn":"nights"},{"code":"ORY","emoji":"🏨","cat":"rent","locJa":"🇫🇷 フランス・パリ","locEn":"🇫🇷 Paris, France","itemJa":"中心部の普通ホテル 1泊","itemEn":"Central Paris hotel (1 night)","refJa":"約15,000円","refEn":"~$180","commentJa":"世界有数の観光都市なので小さめ部屋でも高額。","commentEn":"Compact rooms still command major-capital pricing.","jpy":36000,"usd":240,"ratio":2.4,"uJa":"泊","uEn":"nights"},{"code":"NCE","emoji":"🍽️","cat":"food","locJa":"🇫🇷 フランス・ニース","locEn":"🇫🇷 Nice, France","itemJa":"海沿いレストランのディナー 1人","itemEn":"Seafront dinner (1 person)","refJa":"約4,000円","refEn":"~$45","commentJa":"南仏コート・ダジュールは雰囲気込みのお値段。","commentEn":"Riviera views add noticeable polish to the bill.","jpy":8500,"usd":57,"ratio":2.13,"uJa":"食","uEn":"x"},{"code":"MCM","emoji":"☕","cat":"food","locJa":"🇲🇨 モナコ・モンテカルロ","locEn":"🇲🇨 Monte Carlo, Monaco","itemJa":"高級広場カフェのエスプレッソ","itemEn":"Square-side espresso","refJa":"約450円","refEn":"~$5","commentJa":"世界屈指の富豪が集まる広場は1杯の桁が違う。","commentEn":"People-watching on the famous square costs a premium.","jpy":1400,"usd":9,"ratio":3.11,"uJa":"杯","uEn":"x"},{"code":"LUX","emoji":"🏠","cat":"rent","locJa":"🇱🇺 ルクセンブルク・市街地","locEn":"🇱🇺 Luxembourg City","itemJa":"都会のワンルーム月家賃","itemEn":"City studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"所得水準が非常に高い小国の不動産事情。","commentEn":"One of the richest nations brings steep city rents.","jpy":300000,"usd":2000,"ratio":3.75,"uJa":"か月","uEn":"mo"},{"code":"BGO","emoji":"🍣","cat":"food","locJa":"🇳🇴 ノルウェー・ベルゲン","locEn":"🇳🇴 Bergen, Norway","itemJa":"魚市場のシーフードプレート","itemEn":"Fish market seafood plate","refJa":"約2,500円","refEn":"~$26","commentJa":"港町で食べる新鮮な海鮮でも北欧価格。","commentEn":"Even beside the fishing harbor, Norway stays pricey.","jpy":5200,"usd":35,"ratio":2.08,"uJa":"皿","uEn":"x"},{"code":"GOT","emoji":"🏋️","cat":"service","locJa":"🇸🇪 スウェーデン・ヨーテボリ","locEn":"🇸🇪 Gothenburg, Sweden","itemJa":"一般的なジムの月額会費","itemEn":"Monthly gym membership","refJa":"約7,000円","refEn":"~$45","commentJa":"健康意識の高い北欧は施設も料金もしっかりめ。","commentEn":"Quality Nordic gyms sit slightly above Japan's average.","jpy":7500,"usd":50,"ratio":1.07,"uJa":"か月","uEn":"mo"},{"code":"FRA","emoji":"🚕","cat":"service","locJa":"🇩🇪 ドイツ・フランクフルト","locEn":"🇩🇪 Frankfurt, Germany","itemJa":"空港→中央駅のタクシー","itemEn":"Airport-to-city taxi","refJa":"約4,500円","refEn":"~$35","commentJa":"欧州の空港タクシーは電車よりかなり割高。","commentEn":"Taking a cab instead of the train gets costly fast.","jpy":7000,"usd":47,"ratio":1.56,"uJa":"回","uEn":"x"},{"code":"VCE","emoji":"🛶","cat":"service","locJa":"🇮🇹 イタリア・ベネチア","locEn":"🇮🇹 Venice, Italy","itemJa":"ゴンドラ貸切（昼・30分目安）","itemEn":"Gondola ride (30 min)","refJa":"約7,000円","refEn":"~$65","commentJa":"公式料金が決まっている世界有数の観光体験。","commentEn":"Fixed official fares make this a memorable splurge.","jpy":15000,"usd":100,"ratio":2.14,"uJa":"回","uEn":"x"},{"code":"SIN2","emoji":"🏠","cat":"rent","locJa":"🇸🇬 シンガポール・中心部","locEn":"🇸🇬 Singapore","itemJa":"都会のワンルーム月家賃","itemEn":"City studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"屋台は安いのに家賃は世界トップクラスの二極化都市。","commentEn":"Cheap hawker lunches contrast sharply with brutal rents.","jpy":360000,"usd":2400,"ratio":4.5,"uJa":"か月","uEn":"mo"},{"code":"SIN3","emoji":"🍹","cat":"food","locJa":"🇸🇬 シンガポール・マリーナ地区","locEn":"🇸🇬 Marina Bay, Singapore","itemJa":"高層バーのカクテル 1杯","itemEn":"Rooftop bar cocktail","refJa":"約1,800円","refEn":"~$18","commentJa":"お酒への税金が高いので夜景代込みで強気に。","commentEn":"High alcohol taxes plus skyline views mean steep tabs.","jpy":4200,"usd":28,"ratio":2.33,"uJa":"杯","uEn":"x"},{"code":"HKG2","emoji":"🏠","cat":"rent","locJa":"🇭🇰 香港・市街地","locEn":"🇭🇰 Hong Kong","itemJa":"都会のワンルーム月家賃","itemEn":"City studio rent","refJa":"約8万円","refEn":"~$1,800","commentJa":"コンパクトな間取りでも家賃水準は驚異的。","commentEn":"Even tiny flats carry sky-high monthly rents.","jpy":290000,"usd":1950,"ratio":3.63,"uJa":"か月","uEn":"mo"},{"code":"DXB2","emoji":"🏨","cat":"rent","locJa":"🇦🇪 UAE・ドバイ","locEn":"🇦🇪 Dubai, UAE","itemJa":"市街地の4つ星ホテル 1泊","itemEn":"4-star city hotel (1 night)","refJa":"約18,000円","refEn":"~$190","commentJa":"季節変動は大きいが人気時期はかなり高騰。","commentEn":"Winter high season drives luxury-tier nightly rates.","jpy":32000,"usd":210,"ratio":1.78,"uJa":"泊","uEn":"nights"},{"code":"PER","emoji":"🚗","cat":"service","locJa":"🇦🇺 オーストラリア・パース","locEn":"🇦🇺 Perth, Australia","itemJa":"空港→市内のタクシー","itemEn":"Airport-to-city taxi","refJa":"約4,500円","refEn":"~$35","commentJa":"広大な豪州は長距離移動の車代も大きめ。","commentEn":"Sprawling distances push cab rides up quickly.","jpy":5500,"usd":37,"ratio":1.22,"uJa":"回","uEn":"x"},{"code":"ZQN","emoji":"🏨","cat":"rent","locJa":"🇳🇿 ニュージーランド・クイーンズタウン","locEn":"🇳🇿 Queenstown, New Zealand","itemJa":"湖畔エリアの普通ホテル 1泊","itemEn":"Lake-town hotel (1 night)","refJa":"約15,000円","refEn":"~$180","commentJa":"世界有数の絶景リゾートは宿の争奪戦。","commentEn":"Year-round mountain tourism keeps rooms expensive.","jpy":31000,"usd":210,"ratio":2.07,"uJa":"泊","uEn":"nights"},{"code":"BKK2","emoji":"🍹","cat":"food","locJa":"🇹🇭 タイ・バンコク","locEn":"🇹🇭 Bangkok, Thailand","itemJa":"高級ルーフトップバーのカクテル","itemEn":"Luxury rooftop cocktail","refJa":"約1,800円","refEn":"~$18","commentJa":"水は50円なのに高層バーでは東京超えのギャップ。","commentEn":"50-yen water, 2,600-yen cocktails—classic contrast.","jpy":2600,"usd":17,"ratio":1.44,"uJa":"杯","uEn":"x"},{"code":"TPE2","emoji":"🏨","cat":"rent","locJa":"🇹🇼 台湾・台北","locEn":"🇹🇼 Taipei, Taiwan","itemJa":"中心部の普通ビジネスホテル 1泊","itemEn":"Central city hotel (1 night)","refJa":"約12,000円","refEn":"~$130","commentJa":"屋台は安くても宿泊費は近年しっかり上昇中。","commentEn":"Street food stays cheap while hotels keep climbing.","jpy":16000,"usd":107,"ratio":1.33,"uJa":"泊","uEn":"nights"}];
+    (function () {
+      const qs = new URLSearchParams(location.search);
+      let lang = qs.get("lang") === "en" ? "en" : (qs.get("lang") === "ja" ? "ja" : "ja");
+      let budgetJpy = 10000;
+      let budgetUsd = 67;
+      let sharedOnce = false;
+
+      const presetsJa = [1000, 3000, 5000, 10000, 30000, 100000];
+      const presetsEn = [10, 20, 50, 67, 100, 500];
+
+      const el = (id) => document.getElementById(id);
+      const slider = el("budgetSlider");
+      const presetRow = el("presetRow");
+      const buyGrid = el("buyGrid");
+      const searchInput = el("searchInput");
+      const catSelect = el("catSelect");
+      const sortSelect = el("sortSelect");
+      const vsA = el("vsA");
+      const vsB = el("vsB");
+
+      function fmtMoney(n) {
+        return lang === "ja" ? "¥" + Math.round(n).toLocaleString("ja-JP") : "$" + Math.round(n).toLocaleString("en-US");
+      }
+      function getBudget() { return lang === "ja" ? budgetJpy : budgetUsd; }
+      function getPrice(it) { return lang === "ja" ? it.jpy : it.usd; }
+      function fmtQty(raw, it) {
+        if (raw >= 10) return Math.floor(raw).toLocaleString() + (lang === "ja" ? it.uJa : (it.uEn === "nights" ? " nights" : (it.uEn === "mo" ? " mo" : "x")));
+        if (raw >= 1) return raw.toFixed(1).replace(/\.0$/, "") + (lang === "ja" ? it.uJa : (it.uEn === "nights" ? " nights" : (it.uEn === "mo" ? " mo" : "x")));
+        return raw.toFixed(2) + (lang === "ja" ? it.uJa : "x");
+      }
+      function clear(node) { while (node.firstChild) node.removeChild(node.firstChild); }
+
+      function renderPresets() {
+        clear(presetRow);
+        const list = lang === "ja" ? presetsJa : presetsEn;
+        const cur = getBudget();
+        for (const v of list) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "preset-btn" + (cur === v ? " active" : "");
+          b.textContent = fmtMoney(v);
+          b.addEventListener("click", () => {
+            if (lang === "ja") budgetJpy = v; else budgetUsd = v;
+            slider.value = String(v);
+            renderAll();
+            if (typeof gtag === "function") gtag("event", "budget_change", { value: v, currency: lang === "ja" ? "JPY" : "USD" });
+          });
+          presetRow.appendChild(b);
+        }
+      }
+
+      function getShortLabel(it) {
+        const loc = (lang === "ja" ? it.locJa : it.locEn).replace(/^.*?・/, "");
+        const item = (lang === "ja" ? it.itemJa : it.itemEn).replace(/（.*?）/g, "");
+        return loc + " / " + item;
+      }
+      function populateVsSelects() {
+        const prevA = vsA.value || "BOS";
+        const prevB = vsB.value || "SGN";
+        clear(vsA); clear(vsB);
+        const sorted = [...ITEMS].sort((a, b) => getPrice(b) - getPrice(a));
+        for (const it of sorted) {
+          const label = getShortLabel(it) + " (" + fmtMoney(getPrice(it)) + ")";
+          const oa = document.createElement("option"); oa.value = it.code; oa.textContent = label; vsA.appendChild(oa);
+          const ob = document.createElement("option"); ob.value = it.code; ob.textContent = label; vsB.appendChild(ob);
+        }
+        vsA.value = sorted.some(x => x.code === prevA) ? prevA : "BOS";
+        vsB.value = sorted.some(x => x.code === prevB) ? prevB : "SGN";
+      }
+
+      function renderVs() {
+        const a = ITEMS.find(x => x.code === vsA.value) || ITEMS[0];
+        const b = ITEMS.find(x => x.code === vsB.value) || ITEMS[1];
+        const pa = getPrice(a), pb = getPrice(b);
+        const ratio = pb > 0 ? pa / pb : 0;
+        const rStr = ratio >= 10 ? Math.round(ratio).toLocaleString() : ratio.toFixed(1).replace(/\.0$/, "");
+        const box = el("vsResult");
+        clear(box);
+        if (lang === "ja") {
+          box.append(document.createTextNode(a.itemJa + "（" + fmtMoney(pa) + "）1つ分で、"));
+          box.append(document.createElement("br"));
+          box.append(document.createTextNode(b.locJa + "「" + b.itemJa + "」が "));
+          const sp = document.createElement("span"); sp.className = "big"; sp.textContent = rStr + b.uJa;
+          box.append(sp);
+          box.append(document.createTextNode(" 分！"));
+        } else {
+          box.append(document.createTextNode("1x " + a.itemEn + " (" + fmtMoney(pa) + ") = "));
+          const sp = document.createElement("span"); sp.className = "big"; sp.textContent = rStr + "x";
+          box.append(sp);
+          box.append(document.createTextNode(" " + b.itemEn + " in " + b.locEn));
+        }
+      }
+
+      function getShareText() {
+        const b = getBudget();
+        const food = ITEMS.filter(x => x.cat === "food");
+        const best = [...food].sort((x, y) => getPrice(x) - getPrice(y))[0];
+        const worst = [...food].sort((x, y) => getPrice(y) - getPrice(x))[0];
+        const bestQty = fmtQty(b / getPrice(best), best);
+        const worstQty = fmtQty(b / getPrice(worst), worst);
+        const url = "https://saru-studio.com/how-much-world/budget/" + (lang === "en" ? "?lang=en" : "");
+        return lang === "ja"
+          ? fmtMoney(b) + "あれば、世界では…" + best.locJa + "の" + best.itemJa + "が" + bestQty + "！" + worst.locJa + "の" + worst.itemJa + "は" + worstQty + "分！\n世界の物価100品目シミュレーター\n" + url
+          : "With " + fmtMoney(b) + ", you can buy " + bestQty + " " + best.itemEn + " (" + best.locEn + ") vs " + worstQty + " " + worst.itemEn + " (" + worst.locEn + ")!\n" + url;
+      }
+
+      function renderInsight() {
+        const b = getBudget();
+        const food = ITEMS.filter(x => x.cat === "food");
+        const best = [...food].sort((x, y) => getPrice(x) - getPrice(y))[0];
+        const worst = [...food].sort((x, y) => getPrice(y) - getPrice(x))[0];
+        const node = el("insightText");
+        clear(node);
+        if (lang === "ja") {
+          node.append(document.createTextNode(fmtMoney(b) + " あれば飲食だけでも… " + best.locJa + "の" + best.itemJa + "は "));
+          const s1 = document.createElement("strong"); s1.textContent = fmtQty(b / getPrice(best), best);
+          node.append(s1);
+          node.append(document.createTextNode("、一方 " + worst.locJa + "の" + worst.itemJa + "は "));
+          const s2 = document.createElement("strong"); s2.className = "red"; s2.textContent = fmtQty(b / getPrice(worst), worst);
+          node.append(s2);
+          node.append(document.createTextNode(" 分！"));
+        } else {
+          node.append(document.createTextNode("With " + fmtMoney(b) + " in food alone: "));
+          const s1 = document.createElement("strong"); s1.textContent = fmtQty(b / getPrice(best), best);
+          node.append(s1);
+          node.append(document.createTextNode(" " + best.itemEn + " (" + best.locEn + ") vs "));
+          const s2 = document.createElement("strong"); s2.className = "red"; s2.textContent = fmtQty(b / getPrice(worst), worst);
+          node.append(s2);
+          node.append(document.createTextNode(" " + worst.itemEn + " (" + worst.locEn + ")."));
+        }
+      }
+
+      function renderGrid() {
+        const b = getBudget();
+        const q = searchInput.value.trim().toLowerCase();
+        const cat = catSelect.value;
+        const sort = sortSelect.value;
+
+        let list = ITEMS.filter((it) => {
+          if (cat !== "all" && it.cat !== cat) return false;
+          if (!q) return true;
+          return (it.locJa + " " + it.locEn + " " + it.itemJa + " " + it.itemEn + " " + it.code).toLowerCase().includes(q);
+        });
+
+        list.sort((a, bItem) => {
+          if (sort === "few") return getPrice(bItem) - getPrice(a);
+          if (sort === "gap") return Math.abs(Math.log(bItem.ratio || 1)) - Math.abs(Math.log(a.ratio || 1));
+          return getPrice(a) - getPrice(bItem);
+        });
+
+        el("filterCount").textContent = list.length + " / " + ITEMS.length + (lang === "ja" ? "件" : " items");
+        clear(buyGrid);
+        const maxQty = Math.max(1, ...list.map(x => b / getPrice(x)));
+
+        for (const it of list) {
+          const price = getPrice(it);
+          const qty = b / price;
+          const card = document.createElement("article");
+          card.className = "buy-card " + (it.ratio < 0.8 ? "cheap" : (it.ratio >= 2 ? "expensive" : ""));
+
+          const head = document.createElement("div"); head.className = "buy-head";
+          const loc = document.createElement("span"); loc.className = "buy-loc"; loc.textContent = lang === "ja" ? it.locJa : it.locEn;
+          const up = document.createElement("span"); up.className = "buy-unit-price"; up.textContent = fmtMoney(price);
+          head.append(loc, up);
+
+          const title = document.createElement("div"); title.className = "buy-item";
+          title.textContent = it.emoji + " " + (lang === "ja" ? it.itemJa : it.itemEn);
+
+          const qr = document.createElement("div"); qr.className = "buy-qty-row";
+          const qv = document.createElement("span"); qv.className = "buy-qty"; qv.textContent = fmtQty(qty, it);
+          const rv = document.createElement("span"); rv.className = "buy-ratio";
+          rv.textContent = lang === "ja" ? ("日本比 " + it.ratio.toFixed(1) + "倍") : ("JP: " + it.ratio.toFixed(1) + "x");
+          qr.append(qv, rv);
+
+          const bar = document.createElement("div"); bar.className = "buy-bar";
+          const fill = document.createElement("div"); fill.className = "buy-bar-fill";
+          fill.style.width = Math.max(3, Math.min(100, (Math.log10(qty + 1) / Math.log10(maxQty + 1)) * 100)).toFixed(1) + "%";
+          bar.append(fill);
+
+          const cmt = document.createElement("p"); cmt.className = "buy-comment";
+          cmt.textContent = lang === "ja" ? it.commentJa : it.commentEn;
+
+          card.append(head, title, qr, bar, cmt);
+          buyGrid.appendChild(card);
+        }
+      }
+
+      function syncLangText() {
+        document.documentElement.lang = lang;
+        el("langToggle").textContent = lang === "ja" ? "English ($)" : "日本語 (¥)";
+        el("pageTitle").textContent = lang === "ja" ? "1万円で世界で何が買える？" : "What Does $67 Buy Around the World?";
+        el("pageLead").textContent = lang === "ja"
+          ? "予算を動かすだけで、世界100都市・100品目が「何個・何杯・何泊」買えるかを一括計算。2026年市街地目安（1 USD = 150 JPY）をもとにした無料シミュレーターです。"
+          : "Drag the budget slider to see how many items, bowls, haircuts, or hotel nights your money buys across 100 global benchmarks (2026 estimates, 1 USD = 150 JPY).";
+        el("budgetLabel").textContent = lang === "ja" ? "予算（円）" : "YOUR BUDGET (USD)";
+        el("vsHeading").textContent = lang === "ja" ? "⚖️ 1つ分で、別の国だと何個分？" : "⚖️ 1 Item vs Another Country";
+        el("shareXBtn").textContent = lang === "ja" ? "𝕏 で共有" : "Share on 𝕏";
+        el("copyBtn").textContent = lang === "ja" ? "結果をコピー" : "Copy result";
+        searchInput.placeholder = lang === "ja" ? "都市・国・品目で検索（例：ラーメン、ハワイ、台湾）" : "Search city, country, or item (e.g., ramen, Zurich)";
+        catSelect.options[0].textContent = lang === "ja" ? "すべて" : "All";
+        catSelect.options[1].textContent = lang === "ja" ? "飲食" : "Food & Drink";
+        catSelect.options[2].textContent = lang === "ja" ? "サービス・体験" : "Services";
+        catSelect.options[3].textContent = lang === "ja" ? "ホテル・家賃" : "Stay & Rent";
+        sortSelect.options[0].textContent = lang === "ja" ? "たくさん買える順" : "Most you can buy";
+        sortSelect.options[1].textContent = lang === "ja" ? "少ない順（高物価）" : "Fewest (priciest)";
+        sortSelect.options[2].textContent = lang === "ja" ? "日本との倍率ギャップ順" : "Biggest gap vs Japan";
+        el("ctaGame1").textContent = lang === "ja" ? "ゲームを始める →" : "PLAY NOW →";
+        el("ctaGame2").textContent = lang === "ja" ? "世界の物価2択クイズへ →" : "Try 2-Choice Quiz →";
+        document.querySelectorAll("[data-ja]").forEach((a) => {
+          a.textContent = lang === "ja" ? a.dataset.ja : a.dataset.en;
+        });
+        if (lang === "ja") {
+          slider.min = "500"; slider.max = "100000"; slider.step = "500"; slider.value = String(budgetJpy);
+        } else {
+          slider.min = "5"; slider.max = "1000"; slider.step = "1"; slider.value = String(budgetUsd);
+        }
+      }
+
+      function renderAll() {
+        el("budgetValue").textContent = fmtMoney(getBudget());
+        renderPresets();
+        renderInsight();
+        renderVs();
+        renderGrid();
+      }
+
+      el("langToggle").addEventListener("click", () => {
+        lang = lang === "ja" ? "en" : "ja";
+        syncLangText();
+        populateVsSelects();
+        renderAll();
+        if (typeof gtag === "function") gtag("event", "lang_switch", { lang, page: "budget" });
+      });
+
+      slider.addEventListener("input", () => {
+        if (lang === "ja") budgetJpy = Number(slider.value);
+        else budgetUsd = Number(slider.value);
+        renderAll();
+      });
+      searchInput.addEventListener("input", renderGrid);
+      catSelect.addEventListener("change", renderGrid);
+      sortSelect.addEventListener("change", renderGrid);
+      vsA.addEventListener("change", renderVs);
+      vsB.addEventListener("change", renderVs);
+
+      el("shareXBtn").addEventListener("click", () => {
+        const txt = getShareText();
+        window.open("https://x.com/intent/post?text=" + encodeURIComponent(txt), "_blank", "noopener,noreferrer");
+        if (typeof gtag === "function") gtag("event", "budget_share", { method: "x" });
+      });
+      el("copyBtn").addEventListener("click", async () => {
+        const txt = getShareText();
+        try { await navigator.clipboard.writeText(txt); } catch {}
+        el("copyToast").textContent = lang === "ja" ? "結果とURLをコピーしました！" : "Copied result & link!";
+        setTimeout(() => { el("copyToast").textContent = ""; }, 2600);
+        if (typeof gtag === "function") gtag("event", "budget_share", { method: "copy" });
+      });
+
+      syncLangText();
+      populateVsSelects();
+      renderAll();
+    })();
+  </script>
+</body>
+</html>
