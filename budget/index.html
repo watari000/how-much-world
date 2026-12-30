@@ -319,7 +319,7 @@
       <h3>Q. 表示価格は税込・チップ込ですか？</h3>
       <p>アメリカ・カナダ等のチップ文化圏では、外食や対面サービスについて売上税と標準チップ（15〜20%）を加味した最終支払額を目安にしています。詳しい基準・参照元は <a href="../about.html">運営者情報・データ調査方法</a> に公開しています。</p>
       <h3>Q. 海外旅行の宿泊費も含めて数日分を計算できますか？</h3>
-      <p>はい。<a href="../trip-budget/">海外旅行 〇日間の総予算シミュレーター</a> を使えば、12の人気エリア別に泊数・人数・旅行スタイル・航空券有無・為替変動（±10%）を含めた総額を試算できます。</p>
+      <p>はい。<a href="../trip-budget/">海外旅行 〇日間の総予算シミュレーター</a> を使えば、日本を含む13の人気エリア別に出発地・泊数・人数・旅行スタイル・航空券有無・隠れコスト・為替変動を含めた総額を試算できます。</p>
     </section>
 
     <div class="cta-pair">
@@ -352,11 +352,11 @@
       const qs = new URLSearchParams(location.search);
       let lang = qs.get("lang") === "en" ? "en" : (qs.get("lang") === "ja" ? "ja" : "ja");
       let budgetJpy = 10000;
-      let budgetUsd = 67;
+      let budgetUsd = 100;
       let sharedOnce = false;
 
       const presetsJa = [1000, 3000, 5000, 10000, 30000, 100000];
-      const presetsEn = [10, 20, 50, 67, 100, 500];
+      const presetsEn = [10, 20, 50, 100, 200, 500];
 
       const el = (id) => document.getElementById(id);
       const slider = el("budgetSlider");
@@ -519,7 +519,7 @@
           const qr = document.createElement("div"); qr.className = "buy-qty-row";
           const qv = document.createElement("span"); qv.className = "buy-qty"; qv.textContent = fmtQty(qty, it);
           const rv = document.createElement("span"); rv.className = "buy-ratio";
-          rv.textContent = lang === "ja" ? ("日本比 " + it.ratio.toFixed(1) + "倍") : ("JP: " + it.ratio.toFixed(1) + "x");
+          rv.textContent = lang === "ja" ? ("日本比 " + it.ratio.toFixed(1) + "倍") : ("vs JP: " + it.ratio.toFixed(1) + "x");
           qr.append(qv, rv);
 
           const bar = document.createElement("div"); bar.className = "buy-bar";
@@ -538,7 +538,7 @@
       function syncLangText() {
         document.documentElement.lang = lang;
         el("langToggle").textContent = lang === "ja" ? "English ($)" : "日本語 (¥)";
-        el("pageTitle").textContent = lang === "ja" ? "1万円で世界で何が買える？" : "What Does $67 Buy Around the World?";
+        el("pageTitle").textContent = lang === "ja" ? "1万円で世界で何が買える？" : "What Does $100 Buy Around the World?";
         el("pageLead").textContent = lang === "ja"
           ? "予算を動かすだけで、世界100都市・100品目が「何個・何杯・何泊」買えるかを一括計算。2026年市街地目安（1 USD = 150 JPY）をもとにした無料シミュレーターです。"
           : "Drag the budget slider to see how many items, bowls, haircuts, or hotel nights your money buys across 100 global benchmarks (2026 estimates, 1 USD = 150 JPY).";
